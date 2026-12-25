@@ -33,7 +33,7 @@ const Row = ({ handleRevertBuy, setTeamCalc, row, currentAuction, currentBid }) 
     if (currentBid > balAfterBid) {
     console.log("ISALLOWED", row.balanceAmount, false)
     return (
-      <React.Fragment>
+      <React.Fragment key={row.teamId}>
         <TableRow style={{backgroundColor: 'rgba(127, 29, 29, 0.2)'}} sx={{ '& > *': { borderBottom: 'unset' } }}>
           <TableCell>
             <IconButton
@@ -69,7 +69,7 @@ const Row = ({ handleRevertBuy, setTeamCalc, row, currentAuction, currentBid }) 
                   </TableHead>
                   <TableBody>
                     {row.history.map((historyRow) => (
-                      <TableRow key={historyRow.date}>
+                      <TableRow key={historyRow.playerId || `${historyRow.playerName}-${historyRow.boughtFor}`}>
                         <TableCell style={{fontSize: 13}} component="th" scope="row">{historyRow.playerName}</TableCell>
                         <TableCell style={{fontSize: 13}}>{convertNumbers(convertNumbers(historyRow.boughtFor))}</TableCell>
                         <TableCell align="right">{historyRow.boughtFor !== 0 ? <Button onClick={() => handleResetBuy(row, historyRow)} variant="contained">Revert Buy</Button> : <></>}</TableCell>
@@ -89,7 +89,7 @@ const Row = ({ handleRevertBuy, setTeamCalc, row, currentAuction, currentBid }) 
   } else {
     console.log("ISALLOWED", row.teamName, true)
     return (
-      <React.Fragment>
+      <React.Fragment key={row.teamId}>
         <TableRow sx={{ '& > *': { borderBottom: 'unset' } }}>
           <TableCell>
             <IconButton
@@ -174,7 +174,7 @@ const ExpandableTable = ({handleRevertBuy, teamCalc, intialRows, currentAuction,
         </TableHead>
         <TableBody>
           {rows.map((row) => (
-            <Row handleRevertBuy={handleRevertBuy} teamCalc={teamCalc} key={row.name} row={row} currentAuction={currentAuction} currentBid={currentBid}/>
+            <Row handleRevertBuy={handleRevertBuy} teamCalc={teamCalc} key={row.teamId} row={row} currentAuction={currentAuction} currentBid={currentBid}/>
           ))}
         </TableBody>
       </Table>

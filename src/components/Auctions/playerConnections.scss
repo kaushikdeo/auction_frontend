@@ -1,16 +1,129 @@
-.profile-image--cover {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;  
-    object-fit: cover;
-    object-position: center right;
+.connections-panel .search-bar-container {
+  margin-bottom: 12px;
+}
+
+.connections-panel .search-input {
+  background: #141414;
+  color: #eee;
+  border: 1px solid #333;
+}
+
+.connections-panel .search-result {
+  color: #ccc;
+  padding: 8px 12px;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+}
+
+.connections-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1200px;
+}
+
+.connections-panel {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.connections-section-title {
+  margin: 0 0 16px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.connections-table-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+
+  .connections-section-title {
+    margin-bottom: 0;
+  }
+}
+
+.connections-import-meta {
+  margin-bottom: 12px;
+  color: #aaa;
+}
+
+.connections-dropzone {
+  border: 1px dashed #444;
+  border-radius: 8px;
+  padding: 28px;
+  text-align: center;
+  cursor: pointer;
+  color: #bbb;
+  transition: border-color 0.2s, background 0.2s;
+
+  &--active,
+  &:hover {
+    border-color: #666;
+    background: rgba(255, 255, 255, 0.03);
+  }
+}
+
+.connections-empty {
+  color: #888;
+  margin: 0;
+}
+
+.connections-error {
+  color: #f88;
+}
+
+.connections-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.connections-avatar-fallback {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #5a4a8a;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.connections-name {
+  color: #fff;
+  font-weight: 500;
+}
+
+.connections-table {
+  .ant-table {
+    background: transparent;
+    color: #ddd;
   }
 
-  .headerStylesConnections {
-    display: flex;
-    flex-direction: row;
+  .ant-table-thead > tr > th {
+    background: #141414 !important;
+    color: #aaa !important;
+    border-bottom: 1px solid #333 !important;
   }
-  .connectionDropdpwnStyles {
-    margin-top: 1%;
-    margin-left: 1%;
+
+  .ant-table-tbody > tr > td {
+    border-bottom: 1px solid #2a2a2a !important;
   }
+
+  .ant-table-tbody > tr:hover > td {
+    background: rgba(255, 255, 255, 0.03) !important;
+  }
+}

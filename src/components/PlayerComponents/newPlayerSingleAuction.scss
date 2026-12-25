@@ -26,6 +26,17 @@ $accent-gold: #b45309;  // Amber 700
         margin: 0;
     }
 
+    .auction-floor-notice {
+        background-color: rgba($accent-gold, 0.12);
+        border: 1px solid rgba($accent-gold, 0.45);
+        color: $text-primary;
+        padding: 12px 16px;
+        border-radius: 8px;
+        font-size: 14px;
+        line-height: 1.45;
+        margin-bottom: 24px;
+    }
+
     h2 {
         color: $text-secondary;
         font-size: 12px;

@@ -56,6 +56,10 @@
     font-weight: 500;
     cursor: pointer;
     border: 1px solid transparent;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
 
     &:hover {
         background: rgba(255, 255, 255, 0.03);
@@ -248,16 +252,25 @@
             color: #ffffff;
         }
 
-        .configure-button {
+        .auction-card-actions {
             opacity: 1;
         }
     }
 }
 
-.configure-button {
+.auction-card-actions {
     position: absolute;
     top: 12px;
     right: 12px;
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.configure-button,
+.delete-auction-button {
     width: 36px;
     height: 36px;
     background: rgba(255, 255, 255, 0.05);
@@ -268,9 +281,8 @@
     justify-content: center;
     cursor: pointer;
     transition: all 0.2s ease;
-    z-index: 10;
-    opacity: 0;
     color: #888888;
+    padding: 0;
 
     &:hover {
         background: rgba(255, 255, 255, 0.1);
@@ -287,6 +299,12 @@
         width: 20px;
         height: 20px;
     }
+}
+
+.delete-auction-button:hover {
+    border-color: rgba(170, 102, 102, 0.6);
+    color: #cc7777;
+    background: rgba(170, 102, 102, 0.12);
 }
 
 .auction-card-header {
@@ -597,6 +615,22 @@
     }
 }
 
+.delete-modal-description {
+    margin: 0 0 8px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #a8a8a8;
+
+    strong {
+        color: #e8e8e8;
+        font-weight: 600;
+    }
+}
+
+.delete-auction-modal {
+    max-width: 440px;
+}
+
 .btn-save {
     background: linear-gradient(135deg, #4a4a4a 0%, #3a3a3a 100%);
     color: #ffffff;
@@ -609,6 +643,31 @@
 
     &:active:not(:disabled) {
         transform: scale(0.98);
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+.btn-danger {
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: rgba(170, 102, 102, 0.2);
+    color: #e8b4b4;
+    border: 1px solid rgba(170, 102, 102, 0.45);
+
+    &:hover:not(:disabled) {
+        background: rgba(170, 102, 102, 0.35);
+        border-color: rgba(204, 119, 119, 0.6);
+        color: #ffffff;
     }
 
     &:disabled {
@@ -632,7 +691,8 @@
         flex-direction: column;
 
         .btn-cancel,
-        .btn-save {
+        .btn-save,
+        .btn-danger {
             width: 100%;
         }
     }

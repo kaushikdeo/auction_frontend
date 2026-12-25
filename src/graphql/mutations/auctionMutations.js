@@ -78,3 +78,9 @@ mutation UpdateAuction($updateAuctionInput: UpdateAuctionInput!) {
   }
 }
 `
+
+export const SOFT_DELETE_AUCTION = gql`
+mutation SoftDeleteAuction($auctionId: ID!) {
+  softDeleteAuction(auctionId: $auctionId)
+}
+`

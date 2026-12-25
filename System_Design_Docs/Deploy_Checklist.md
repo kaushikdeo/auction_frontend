@@ -1,0 +1,40 @@
+# Deploy checklist (auction app)
+
+## Local gate
+
+```bash
+# terminal 1 — auction_backend
+npm run compile && npm start
+
+# terminal 2 — auction_frontend
+npm start
+
+# terminal 3
+cd auction_frontend && npm run verify:local && npm run test:audit
+```
+
+## Render (`auction_backend`)
+
+1. Wake or recreate the web service; root `render.yaml` defines build/start.
+2. Dashboard env (required by `src/config/index.ts`): `SERVER_PORT` (4000), `JWT_SECRET`, `MONGO_*`, `REDIS_*`.
+3. Confirm `GET https://<host>/health` → `{"health":"OK"}`.
+4. Confirm `POST https://<host>/graphql` with `{ __typename }`.
+
+## Netlify (`auction_frontend`)
+
+1. Build: `npm run build` (see `netlify.toml`).
+2. API URLs: committed `.env.production` or Netlify env vars (`REACT_APP_GRAPHQL_HTTP_URL`, `REACT_APP_GRAPHQL_WS_URL`, `REACT_APP_API_BASE_URL`).
+3. Redeploy after URL changes (CRA bakes env at build time).
+
+## GitHub Actions (audit)
+
+Repository **variables**: `AUDIT_BASE_URL`, `AUDIT_GRAPHQL_URL`  
+**secrets**: `AUDIT_AUCTIONEER_EMAIL`, `AUDIT_AUCTIONEER_PASSWORD`, (+ captain/viewer optional)
+
+Run **App audit (Playwright)** manually after deploy.
+
+## Secrets in git
+
+Never commit `auction_backend/.env` or variants. Use `.env.example` only in repo.
+
+If `JWT_SECRET` or DB passwords were pushed historically, rotate in Render/Mongo/Redis and issue new tokens.

@@ -56,6 +56,10 @@
     font-weight: 500;
     cursor: pointer;
     border: 1px solid transparent;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
 
     &:hover {
         background: rgba(255, 255, 255, 0.03);

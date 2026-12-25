@@ -29,6 +29,25 @@ mutation AddConnections($userIds: [String]) {
 }
 `
 
+export const REMOVE_CONNECTION = gql`
+mutation RemoveConnection($connectionUserId: ID!) {
+  removeConnection(connectionUserId: $connectionUserId)
+}
+`
+
+export const UPDATE_USER_INFO = gql`
+mutation UpdateUserinfo($additionalUserInfoInput: AdditionalUserInfoInput) {
+  updateUserinfo(additionalUserInfoInput: $additionalUserInfoInput) {
+    userId
+    age
+    gender
+    battingHand
+    bowlingStyle
+    role
+  }
+}
+`
+
 export const UPLOAD_USER_IMAGE = gql`
 mutation UploadUserImage($imageUrl: String!) {
   uploadUserImage(imageUrl: $imageUrl)

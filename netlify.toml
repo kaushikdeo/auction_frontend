@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build"
+  publish = "build"
+
+[build.environment]
+  NODE_VERSION = "20"
+  CI = "false"
+
+# Set REACT_APP_GRAPHQL_HTTP_URL, REACT_APP_GRAPHQL_WS_URL, REACT_APP_API_BASE_URL
+# in the Netlify UI if they differ from .env.production.

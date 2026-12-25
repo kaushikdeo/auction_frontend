@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import './newAuction.scss'
 import { 
-  Layout, 
   Form, 
   Input, 
   Space, 
@@ -18,16 +17,22 @@ import {
  } from "antd";
  import Dropzone from 'react-dropzone'
 import { InfoCircleOutlined, LoadingOutlined, SmileOutlined, SolutionOutlined, UserOutlined, TeamOutlined, BarsOutlined, DownOutlined, CheckOutlined, CloseOutlined } from '@ant-design/icons';
-import { useMutation, useQuery } from "@apollo/client";
+import { useMutation, useQuery, useLazyQuery } from "@apollo/client";
 import { useNavigate } from "react-router-dom";
+import { saveAs } from "file-saver";
+import { toast } from "react-toastify";
 import { ADD_NEW_AUCTION } from "../../graphql/mutations/auctionMutations";
-import { GET_LOGGED_IN_USER } from "../../graphql/queries/userQueries";
+import { GET_LOGGED_IN_USER, SEARCH_USERS_BY_EMAIL } from "../../graphql/queries/userQueries";
 import AddConnections from "../User/AddConnections";
 import AddPlayers from "./AddPlayers";
 import UserProfileUploadWidget from "../UtilityComponents/UserProfileUploadWidget";
 import { useAuthContext } from "../../hooks/useAuthContext";
+import { parseTeamsExcel, downloadTeamsExcelTemplate } from "../../utils/parseTeamsExcel";
+import { parsePlayersExcel, downloadPlayersExcelTemplate } from "../../utils/parsePlayersExcel";
+import { uploadConnectionsExcel } from "../../utils/uploadConnectionsExcel";
+import AuctioneerLayout from "../Dashbaord/AuctioneerLayout";
 
-const { Content } = Layout;
+const STEP_SUBTITLES = ["Basic details", "Teams", "Players"];
 
 const NewAuction = () => {
   const { user, dispatch } = useAuthContext();
@@ -195,6 +200,7 @@ const NewAuction = () => {
   const navigate = useNavigate();
   const [addNewAuction, { data, loading, error }] =
     useMutation(ADD_NEW_AUCTION);
+  const [searchUsers] = useLazyQuery(SEARCH_USERS_BY_EMAIL);
   const {
     data: loggedInUserData,
     loading: loggedInUserLoading,
@@ -234,6 +240,9 @@ const NewAuction = () => {
   const [buckets, setBuckets] = useState('');
   const [selectedUsers, setSelectedUsers] = useState([]);
   const [searchInput, setSearchInput] = useState("");
+  const [excelUploading, setExcelUploading] = useState(false);
+  const [playersExcelUploading, setPlayersExcelUploading] = useState(false);
+  const [connectionsExcelUploading, setConnectionsExcelUploading] = useState(false);
 
   const handleMenuClick = (e) => {
     setCurrentSelection(e);
@@ -258,6 +267,7 @@ const NewAuction = () => {
   const addNewTeam = () => {
     let initTeams = [...teams];
     let newTeam = {
+      key: `${teamName}-${teamCaptain.userId}-${initTeams.length}`,
       teamName,
       teamCaptain: `${teamCaptain.firstName} ${teamCaptain.lastName}`,
       teamCaptainUserId: teamCaptain.userId,
@@ -271,6 +281,214 @@ const NewAuction = () => {
     setTeamDescription("");
     setSearchInput("");
   }
+
+  const resolveCaptain = async (identifier) => {
+    const value = (identifier || "").trim();
+    if (!value) return null;
+
+    const connectionUsers = (loggedInUser?.connections || [])
+      .map((conn) => conn?.user)
+      .filter(Boolean);
+
+    const matchByEmail = (users, email) =>
+      users.find((user) => user?.email?.toLowerCase() === email);
+
+    const matchByName = (users, name) =>
+      users.filter(
+        (user) =>
+          `${user?.firstName || ""} ${user?.lastName || ""}`.trim().toLowerCase() === name
+      );
+
+    if (value.includes("@")) {
+      const email = value.toLowerCase();
+      const fromConnections = matchByEmail(connectionUsers, email);
+      if (fromConnections) return fromConnections;
+
+      const result = await searchUsers({ variables: { email: value } });
+      return matchByEmail(result?.data?.searchUsers || [], email) || null;
+    }
+
+    const name = value.toLowerCase();
+    const connectionMatches = matchByName(connectionUsers, name);
+    if (connectionMatches.length === 1) return connectionMatches[0];
+    if (connectionMatches.length > 1) return null;
+
+    const result = await searchUsers({ variables: { email: value } });
+    const searchMatches = matchByName(result?.data?.searchUsers || [], name);
+    return searchMatches.length === 1 ? searchMatches[0] : null;
+  };
+
+  const handleDownloadTeamsTemplate = async () => {
+    try {
+      const buffer = await downloadTeamsExcelTemplate();
+      saveAs(
+        new Blob([buffer], {
+          type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        }),
+        "teams-template.xlsx"
+      );
+    } catch (err) {
+      toast.error("Failed to download the teams template.");
+    }
+  };
+
+  const handleTeamsExcelUpload = async (file) => {
+    if (!file) return;
+    const fileName = file.name?.toLowerCase() || "";
+    if (!fileName.endsWith(".xlsx")) {
+      toast.error("Upload an .xlsx Excel file.");
+      return;
+    }
+
+    setExcelUploading(true);
+    try {
+      const rows = await parseTeamsExcel(file);
+      const nextTeams = [...teams];
+      const usedNames = new Set(nextTeams.map((team) => team.teamName.trim().toLowerCase()));
+      const usedCaptains = new Set(nextTeams.map((team) => team.teamCaptainUserId));
+      const skipped = [];
+
+      for (const row of rows) {
+        if (!row.teamName || !row.captain) {
+          skipped.push(`Row ${row.rowNumber}: Team Name and Team Captain are required.`);
+          continue;
+        }
+
+        const nameKey = row.teamName.toLowerCase();
+        if (usedNames.has(nameKey)) {
+          skipped.push(`Row ${row.rowNumber}: Team "${row.teamName}" already exists.`);
+          continue;
+        }
+
+        const captainUser = await resolveCaptain(row.captain);
+        if (!captainUser?.userId) {
+          skipped.push(`Row ${row.rowNumber}: Captain "${row.captain}" was not found.`);
+          continue;
+        }
+
+        if (usedCaptains.has(captainUser.userId)) {
+          skipped.push(`Row ${row.rowNumber}: Captain "${row.captain}" is already assigned.`);
+          continue;
+        }
+
+        nextTeams.push({
+          key: `${row.teamName}-${captainUser.userId}-${nextTeams.length}`,
+          teamName: row.teamName,
+          teamCaptain: `${captainUser.firstName} ${captainUser.lastName}`,
+          teamCaptainUserId: captainUser.userId,
+          teamDescription: row.teamDescription,
+        });
+        usedNames.add(nameKey);
+        usedCaptains.add(captainUser.userId);
+      }
+
+      const addedCount = nextTeams.length - teams.length;
+      setTeams(nextTeams);
+
+      if (addedCount) {
+        toast.success(`${addedCount} team${addedCount === 1 ? "" : "s"} added from Excel.`);
+      }
+      if (skipped.length) {
+        toast.warning(skipped.slice(0, 3).join(" "));
+      }
+      if (!addedCount && !skipped.length) {
+        toast.warning("No teams were added from the Excel file.");
+      }
+    } catch (err) {
+      toast.error(err?.message || "Failed to read the Excel file.");
+    } finally {
+      setExcelUploading(false);
+    }
+  };
+
+  const connectionUserToRow = (connUser, index) => ({
+    key: index + 1,
+    userId: connUser.userId,
+    name: `${connUser.firstName} ${connUser.lastName}`,
+    email: connUser.email,
+    tags: connUser.role,
+    profileImage: connUser.imageUrl,
+  });
+
+  const resolvePlayerByEmail = async (email) => {
+    const normalized = (email || "").trim().toLowerCase();
+    if (!normalized) return null;
+    const connectionUsers = (loggedInUser?.connections || [])
+      .map((conn) => conn?.user)
+      .filter(Boolean);
+    const fromConnections = connectionUsers.find((u) => u?.email?.toLowerCase() === normalized);
+    if (fromConnections) return fromConnections;
+    const result = await searchUsers({ variables: { email: normalized } });
+    return (result?.data?.searchUsers || []).find((u) => u?.email?.toLowerCase() === normalized) || null;
+  };
+
+  const handleDownloadPlayersTemplate = async () => {
+    try {
+      const blob = await downloadPlayersExcelTemplate();
+      saveAs(blob, "players-auction-template.xlsx");
+    } catch {
+      toast.error("Failed to download the players template.");
+    }
+  };
+
+  const handlePlayersExcelUpload = async (file) => {
+    if (!file) return;
+    const fileName = file.name?.toLowerCase() || "";
+    if (!fileName.endsWith(".xlsx")) {
+      toast.error("Upload an .xlsx Excel file.");
+      return;
+    }
+    setPlayersExcelUploading(true);
+    try {
+      const rows = await parsePlayersExcel(file);
+      const nextBucket = [...playerBucket];
+      const inBucket = new Set(nextBucket.map((p) => p.userId));
+      const skipped = [];
+      let added = 0;
+
+      for (const row of rows) {
+        const playerUser = await resolvePlayerByEmail(row.email);
+        if (!playerUser?.userId) {
+          skipped.push(`Row ${row.rowNumber}: "${row.email}" not found in connections.`);
+          continue;
+        }
+        if (inBucket.has(playerUser.userId)) {
+          skipped.push(`Row ${row.rowNumber}: "${row.email}" is already in the auction list.`);
+          continue;
+        }
+        nextBucket.push(connectionUserToRow(playerUser, nextBucket.length + 1));
+        inBucket.add(playerUser.userId);
+        added += 1;
+      }
+
+      setPlayerBucket(nextBucket);
+      if (added) toast.success(`${added} player${added === 1 ? "" : "s"} added from Excel.`);
+      if (skipped.length) toast.warning(skipped.slice(0, 3).join(" "));
+      if (!added && !skipped.length) toast.warning("No players were added from the Excel file.");
+    } catch (err) {
+      toast.error(err?.message || "Failed to read the Excel file.");
+    } finally {
+      setPlayersExcelUploading(false);
+    }
+  };
+
+  const handleConnectionsMasterUpload = async (file) => {
+    if (!file || !loggedInUser?.userId) return;
+    const bucketName = (buckets || "").trim() || "PoolA";
+    setConnectionsExcelUploading(true);
+    try {
+      await uploadConnectionsExcel(file, {
+        auctioneerUserId: loggedInUser.userId,
+        bucketName,
+      });
+      await refetch();
+      toast.success("Connections updated from Master spreadsheet. Refetch applied.");
+    } catch (err) {
+      toast.error(err?.message || "Connections upload failed.");
+    } finally {
+      setConnectionsExcelUploading(false);
+    }
+  };
    
   const onOkStart = (value) => {
     console.log('onOk: ', value);
@@ -301,15 +519,8 @@ const NewAuction = () => {
   }
 
   const removeAllToBucket = () => {
-    // let initialSelectedUsers = [...selectedUsers];
-    // let allPlayers = [...initialSelectedUsers, ...playerBucket];
-    // const unique = [...new Set(allPlayers.map(item => item.userId))];
-    // const uniqueArray = [...new Map(allPlayers.map(obj => [obj.userId, obj])).values()];
-    // console.log("KJNXSKJNXSKJNX", uniqueArray);
-    // if (initialSelectedUsers?.length !== 0) {
-    //   setPlayerBucket(uniqueArray);
-    //   setSelectedUsers([])
-    // }
+    setPlayerBucket([]);
+    toast.info('Player selection cleared.');
   }
 
   const removeFromBucket = (rec) => {
@@ -506,7 +717,7 @@ const NewAuction = () => {
           <div className="innerTitle"><h4>Auction Duration Details</h4></div>
           <div className="inputLineStyles">
             <DatePicker className="datetimeInputStyles" placeholder="Start Date and Time" showTime onChange={onChangeStart} onOk={onOkStart} />
-            <DatePicker className="datetimeInputStyles" placeholder="End Date and Time" showTime onChange={onChangeStart} onOk={onOkStart} />
+            <DatePicker className="datetimeInputStyles" placeholder="End Date and Time" showTime onChange={onChangeEnd} onOk={onOkEnd} />
           </div>
           </div>
           <div className="button">
@@ -557,6 +768,43 @@ const NewAuction = () => {
               <div className="button">
                 <input type="button" value='Add Team' onClick={() => addNewTeam() } />
               </div>
+              <div className="excelUploadSection">
+                <div className="excelUploadHeader">
+                  <span className="details">Upload Teams Excel</span>
+                  <button
+                    type="button"
+                    className="templateLink"
+                    onClick={handleDownloadTeamsTemplate}
+                  >
+                    Download Template
+                  </button>
+                </div>
+                <Dropzone
+                  accept={{
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"],
+                  }}
+                  multiple={false}
+                  disabled={excelUploading}
+                  onDrop={(acceptedFiles) => handleTeamsExcelUpload(acceptedFiles[0])}
+                >
+                  {({ getRootProps, getInputProps, isDragActive }) => (
+                    <section
+                      className={`dropzoneSection${isDragActive ? " dropzoneActive" : ""}`}
+                      {...getRootProps()}
+                    >
+                      <input {...getInputProps()} />
+                      <p className="dropZonepText">
+                        {excelUploading
+                          ? "Reading Excel..."
+                          : "Drop an .xlsx file here, or click to upload"}
+                      </p>
+                      <p className="dropZoneHint">
+                        Columns: Team Name, Team Captain Email, Team Description
+                      </p>
+                    </section>
+                  )}
+                </Dropzone>
+              </div>
               <div className="tableTitle">{`Teams Added (${teams.length})`}</div>
               <Table columns={teamsTableColumnsInit} dataSource={teams} />
               <div className="button">
@@ -570,6 +818,64 @@ const NewAuction = () => {
       return (
         <div className="formContainer">
           <div className="title">Players Bucket</div>
+          <div className="excelUploadSection playersExcelSection">
+            <div className="excelUploadHeader">
+              <span className="details">Add players to this auction (.xlsx)</span>
+              <button type="button" className="templateLink" onClick={handleDownloadPlayersTemplate}>
+                Download Template
+              </button>
+            </div>
+            <Dropzone
+              accept={{
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"],
+              }}
+              multiple={false}
+              disabled={playersExcelUploading}
+              onDrop={(acceptedFiles) => handlePlayersExcelUpload(acceptedFiles[0])}
+            >
+              {({ getRootProps, getInputProps, isDragActive }) => (
+                <section
+                  className={`dropzoneSection${isDragActive ? " dropzoneActive" : ""}`}
+                  {...getRootProps()}
+                >
+                  <input {...getInputProps()} />
+                  <p className="dropZonepText">
+                    {playersExcelUploading
+                      ? "Reading Excel..."
+                      : "Drop players list (.xlsx) — resolves by Email from your connections"}
+                  </p>
+                  <p className="dropZoneHint">Columns: Email (required), Full Name (optional)</p>
+                </section>
+              )}
+            </Dropzone>
+          </div>
+          <div className="excelUploadSection connectionsExcelSection">
+            <div className="excelUploadHeader">
+              <span className="details">Import connections (legacy Master sheet)</span>
+            </div>
+            <Dropzone
+              accept={{
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"],
+              }}
+              multiple={false}
+              disabled={connectionsExcelUploading}
+              onDrop={(acceptedFiles) => handleConnectionsMasterUpload(acceptedFiles[0])}
+            >
+              {({ getRootProps, getInputProps, isDragActive }) => (
+                <section
+                  className={`dropzoneSection${isDragActive ? " dropzoneActive" : ""}`}
+                  {...getRootProps()}
+                >
+                  <input {...getInputProps()} />
+                  <p className="dropZonepText">
+                    {connectionsExcelUploading
+                      ? "Uploading to connections..."
+                      : `POST /excel_upload — bucket: ${(buckets || "").trim() || "PoolA"}`}
+                  </p>
+                </section>
+              )}
+            </Dropzone>
+          </div>
           <div className="player-actions-toolbar">
             <Space wrap>
               <Button className="action-btn" onClick={() => refetchConnections() }>Refetch Connections</Button>
@@ -661,35 +967,43 @@ const NewAuction = () => {
       setLoggedInUser(loggedInUserData.getMe);
     }
   }, [loggedInUserData, loggedInUserLoading, loggedInUserError, currentSelection]);
+  const stepSubtitle = `Step ${currentStep + 1} of 3 — ${STEP_SUBTITLES[currentStep] || ""}`;
+
   return (
-    <div className="newAuctionContainer">
-      <div className="innterAuctionContainer">
-        <Steps
-          current={currentStep}
-          className="stepsStyles"
-          onChange={onStepChange}
-          items={[
-            {
-              title: 'Basic Details',
-              status: currentStep > 0 ? 'finish' : 'progress',
-              icon: <SolutionOutlined />,
-            },
-            {
-              title: 'Teams',
-              status: currentStep > 1 ? 'finish' : 'progress',
-              icon: <BarsOutlined />,
-            },
-            {
-              title: 'Players',
-              status: currentStep > 2 ? 'finish' : 'progress',
-              icon: <TeamOutlined />,
-            },
-          ]}
-        />
-        {renderStepsForms()}
+    <AuctioneerLayout
+      activeNav="newAuction"
+      title="Create auction"
+      subtitle={stepSubtitle}
+    >
+      <div className="newAuctionContainer newAuctionContainer--in-shell">
+        <div className="innterAuctionContainer">
+          <Steps
+            current={currentStep}
+            className="stepsStyles"
+            onChange={onStepChange}
+            items={[
+              {
+                title: 'Basic Details',
+                status: currentStep > 0 ? 'finish' : 'progress',
+                icon: <SolutionOutlined />,
+              },
+              {
+                title: 'Teams',
+                status: currentStep > 1 ? 'finish' : 'progress',
+                icon: <BarsOutlined />,
+              },
+              {
+                title: 'Players',
+                status: currentStep > 2 ? 'finish' : 'progress',
+                icon: <TeamOutlined />,
+              },
+            ]}
+          />
+          {renderStepsForms()}
+        </div>
       </div>
-    </div>
-  )
+    </AuctioneerLayout>
+  );
 };
 
 export default NewAuction;

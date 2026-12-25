@@ -1,0 +1,42 @@
+name: App audit (Playwright)
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '**'
+
+jobs:
+  e2e-audit:
+    runs-on: ubuntu-latest
+    if: ${{ vars.AUDIT_BASE_URL != '' }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Playwright browser
+        run: npx playwright install chromium
+      - name: Run app audit
+        run: npm run test:audit
+        env:
+          PLAYWRIGHT_BASE_URL: ${{ vars.AUDIT_BASE_URL }}
+          AUDIT_GRAPHQL_URL: ${{ vars.AUDIT_GRAPHQL_URL }}
+          AUDIT_API_BASE_URL: ${{ vars.AUDIT_API_BASE_URL }}
+          AUDIT_AUCTIONEER_EMAIL: ${{ secrets.AUDIT_AUCTIONEER_EMAIL }}
+          AUDIT_AUCTIONEER_PASSWORD: ${{ secrets.AUDIT_AUCTIONEER_PASSWORD }}
+          AUDIT_CAPTAIN_EMAIL: ${{ secrets.AUDIT_CAPTAIN_EMAIL }}
+          AUDIT_CAPTAIN_PASSWORD: ${{ secrets.AUDIT_CAPTAIN_PASSWORD }}
+          AUDIT_VIEWER_EMAIL: ${{ secrets.AUDIT_VIEWER_EMAIL }}
+          AUDIT_VIEWER_PASSWORD: ${{ secrets.AUDIT_VIEWER_PASSWORD }}
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-audit-artifacts
+          path: |
+            e2e/artifacts/test-results
+            e2e/artifacts/screenshots

@@ -4,16 +4,19 @@ import { useAuthContext } from "../../hooks/useAuthContext";
 import LoadingPage from "../UtilityComponents/LoadingPage";
 
 const PrivateRoutes = () => {
-  const { user, dispatch } = useAuthContext();
-  let auth = getItem("auth_token")
-  console.log("user.user", user)
-  if(user && user.user) {
-    return (
-        auth ? <Outlet/> : <Navigate to='/login'/>
-      )
-  } else {
-    return <LoadingPage />
+  const { user, authLoading } = useAuthContext();
+  const authToken = getItem("auth_token");
+
+  if (!authToken) {
+    return <Navigate to="/login" replace />;
   }
+  if (user?.user) {
+    return <Outlet />;
+  }
+  if (authLoading) {
+    return <LoadingPage />;
+  }
+  return <Navigate to="/login" replace />;
 };
 
 export default PrivateRoutes;

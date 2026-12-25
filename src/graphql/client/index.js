@@ -4,15 +4,14 @@ import { getMainDefinition } from '@apollo/client/utilities';
 import { createClient } from 'graphql-ws';
 import { setContext } from '@apollo/client/link/context';
 import { getItem } from '../../utils/localStore';
+import { getGraphqlHttpUrl, getGraphqlWsUrl } from '../../utils/apiConfig';
 
 const httpLink = createHttpLink({
-    uri: 'https://auctions-backend.onrender.com/graphql',
-    // uri: 'http://localhost:4000/graphql',
+    uri: getGraphqlHttpUrl(),
   });
 
   const wsLink = new GraphQLWsLink(createClient({
-    url: 'wss://auctions-backend.onrender.com/graphql',
-    // url: 'ws://localhost:4000/graphql',
+    url: getGraphqlWsUrl(),
     options: {
       reconnect: true,
     },
@@ -32,9 +31,8 @@ const authLink = setContext((_, { headers }) => {
 
   const splitLink = split(
     ({ query }) => {
-      const {kind, operation} = getMainDefinition(query);
-      console.log("-----------------------------------", query, kind, operation )
-      return (kind === 'OperationDefinition' && operation === 'subscription');
+      const { kind, operation } = getMainDefinition(query);
+      return kind === 'OperationDefinition' && operation === 'subscription';
     },
     wsLink,
     authLink.concat(httpLink),

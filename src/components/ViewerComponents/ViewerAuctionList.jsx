@@ -1,19 +1,14 @@
 import React, { useEffect, useState, memo } from 'react';
-import { Layout } from 'antd';
 import { useQuery } from '@apollo/client';
 import { useNavigate } from 'react-router-dom';
-import { clearItem } from '../../utils/localStore'
 import { GET_VIEWER_AUCTIONS } from '../../graphql/queries/userQueries';
 import dayjs from 'dayjs';
-import { useAuthContext } from '../../hooks/useAuthContext';
+import ViewerLayout from './ViewerLayout';
 import './ViewerDashboard.scss'
-
-const { Content } = Layout;
 
 const ViewerAuctionList = () => {
     const [currentTab, setCurrentTab] = useState('current');
     const navigate = useNavigate();
-    const { user, dispatch } = useAuthContext();
     const [fetchedAuction, setFetchedAuctions] = useState([]);
     const { data: viewerAuctionData, loading: viewerAuctionLoading, error: viewerAuctionError } = useQuery(GET_VIEWER_AUCTIONS);
 
@@ -22,12 +17,6 @@ const ViewerAuctionList = () => {
             setFetchedAuctions(viewerAuctionData.getViewerAuctions)
         }
     }, [viewerAuctionData, viewerAuctionLoading, viewerAuctionError])
-    
-    const handleLogout = () => {
-        clearItem("auth_token")
-        dispatch({ type: 'LOGOUT', payload: { user: null } })
-        navigate("/");
-    }
 
     const handleSingleAuction = (auctionId) => {
         navigate(`/viewerAuction/${auctionId}`)
@@ -79,56 +68,11 @@ const ViewerAuctionList = () => {
     };
 
     return (
-        <Content className="viewer-dashboard">
-            <div className="dashboard-sidebar">
-                <div className="sidebar-header">
-                    <h2 className="sidebar-logo">Fantasy Hammer</h2>
-                </div>
-                <nav className="sidebar-nav">
-                    <a href="#" className="nav-item active">
-                        <svg className="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                            <rect x="3" y="3" width="7" height="7"/>
-                            <rect x="14" y="3" width="7" height="7"/>
-                            <rect x="14" y="14" width="7" height="7"/>
-                            <rect x="3" y="14" width="7" height="7"/>
-                        </svg>
-                        <span>Auctions</span>
-                    </a>
-                    
-                    <a onClick={handleLogout} className="nav-item nav-logout">
-                        <svg className="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-                            <polyline points="16 17 21 12 16 7"/>
-                            <line x1="21" y1="12" x2="9" y2="12"/>
-                        </svg>
-                        <span>Logout</span>
-                    </a>
-                </nav>
-            </div>
-
-            <div className="dashboard-main">
-                <div className="dashboard-header">
-                    <div className="header-content">
-                        <div>
-                            <h1 className="header-title">Viewer Dashboard</h1>
-                            <p className="header-subtitle">View available auctions</p>
-                        </div>
-                        <div className="header-user">
-                            <span className="user-name">
-                                {user && user.user && user.user.firstName && user.user.lastName 
-                                    ? `${user.user.firstName} ${user.user.lastName}` 
-                                    : ""}
-                            </span>
-                            <div className="user-avatar">
-                                {user && user.user && user.user.firstName 
-                                    ? user.user.firstName.charAt(0).toUpperCase() 
-                                    : "U"}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div className="dashboard-content">
+        <ViewerLayout
+            activeNav="auctions"
+            title="Viewer Dashboard"
+            subtitle="View available auctions"
+        >
                     <div className="tabs-container">
                         <div className="tabs-header">
                             <button 
@@ -158,9 +102,7 @@ const ViewerAuctionList = () => {
                             )}
                         </div>
                     </div>
-                </div>
-            </div>
-        </Content>
+        </ViewerLayout>
     );
 };
 

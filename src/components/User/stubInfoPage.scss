@@ -1,0 +1,56 @@
+$bg-main: #09090b;
+$bg-card: #18181b;
+$text-primary: #fafafa;
+$text-secondary: #a1a1aa;
+$accent: #d97706;
+
+.stub-info-page {
+  min-height: 100vh;
+  background: $bg-main;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.profile-onboarding-card--embedded {
+  max-width: 560px;
+}
+
+.profile-onboarding-title {
+  font-size: 1.15rem;
+  margin: 0 0 12px;
+  color: $text-primary;
+}
+
+.stub-info-card {
+  max-width: 520px;
+  width: 100%;
+  background: $bg-card;
+  border: 1px solid #3f3f46;
+  border-radius: 12px;
+  padding: 32px;
+  color: $text-primary;
+
+  h1 {
+    font-size: 1.35rem;
+    margin: 0 0 12px;
+  }
+
+  p {
+    color: $text-secondary;
+    line-height: 1.5;
+    margin: 0 0 24px;
+  }
+}
+
+.stub-info-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  .ant-btn-primary {
+    background: $accent;
+    border-color: $accent;
+  }
+}

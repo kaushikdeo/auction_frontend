@@ -5,8 +5,9 @@ import { useLazyQuery } from "@apollo/client";
 import { SEARCH_USERS_BY_EMAIL } from "../../graphql/queries/userQueries";
 import { useMutation} from '@apollo/client';
 import { ADD_CONNECTIONS } from "../../graphql/mutations/userMutations";
+import { GET_LOGGED_IN_USER } from "../../graphql/queries/userQueries";
 
-const AddConnections = () => {
+const AddConnections = ({ onAdded }) => {
 const tableColumns = [
     {
         title: "Name",
@@ -52,7 +53,10 @@ const tableColumns = [
   const [searchUsers, { loading, error, data }] = useLazyQuery(
     SEARCH_USERS_BY_EMAIL
   );
-  const [addNewConnections, { data: addConnData, loading: addConnLoading, error: addConnError }] = useMutation(ADD_CONNECTIONS);
+  const [addNewConnections, { data: addConnData, loading: addConnLoading, error: addConnError }] = useMutation(ADD_CONNECTIONS, {
+    refetchQueries: [{ query: GET_LOGGED_IN_USER }],
+    awaitRefetchQueries: true,
+  });
   const [searchInput, setSearchInput] = useState("");
   const [fetchedUsers, setFetchedUsers] = useState([]);
   const [selectedUsers, setSelectedUsers] = useState([]);
@@ -71,7 +75,7 @@ const tableColumns = [
         setSearchInput("");
         setFetchedUsers([]);
         setSelectedUsers([]);
-        console.log("addConnData", addConnData);
+        onAdded?.();
     }
   }, [addConnData, addConnLoading, addConnLoading, addConnError])
 

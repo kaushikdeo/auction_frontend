@@ -23,6 +23,12 @@ export const GET_AUCTIONS = gql`
       lastName
       email
     }
+    viewers {
+      firstName
+      lastName
+      email
+      userId
+    }
   }
 }
 `;
@@ -391,6 +397,18 @@ query GetAuctionDetailsForViewer($auctionId: String) {
       }
     }
     currentPlayerBid
+    soldPlayers {
+      playerName
+      teamName
+      soldFor
+    }
+    teamsSummary {
+      teamId
+      teamName
+      captainName
+      playersBought
+      amountSpent
+    }
   }
 }
 `

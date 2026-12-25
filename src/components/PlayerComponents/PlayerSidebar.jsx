@@ -34,7 +34,7 @@ const PlayerSidebar = () => {
                 <div className="menu-group">
                     <span className="title">YOUR TEAMS</span>
                     <ul>
-                        <li onClick={() => navigate("/#")}>
+                        <li onClick={() => navigate("/playerDashboard")}>
                             <GroupsIcon className="icon"/>
                             <span>My Teams</span>
                         </li>

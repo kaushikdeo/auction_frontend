@@ -24,6 +24,13 @@ $success-color: #10b981; // Emerald 500
     justify-content: center;
     color: $text-primary;
 
+    &--in-shell {
+        background-color: transparent;
+        min-height: auto;
+        padding: 0;
+        width: 100%;
+    }
+
     .innterAuctionContainer {
         width: 100%;
         max-width: 1200px;
@@ -283,6 +290,68 @@ $success-color: #10b981; // Emerald 500
                 font-size: 18px;
                 font-weight: 500;
                 margin: 24px 0 16px;
+            }
+
+            .excelUploadSection {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+
+                .excelUploadHeader {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 12px;
+
+                    .details {
+                        color: $text-secondary;
+                        font-size: 14px;
+                        font-weight: 500;
+                    }
+
+                    .templateLink {
+                        background: transparent;
+                        border: none;
+                        color: $primary-color;
+                        font-size: 13px;
+                        font-weight: 600;
+                        cursor: pointer;
+                        padding: 0;
+
+                        &:hover {
+                            text-decoration: underline;
+                        }
+                    }
+                }
+
+                .dropzoneSection {
+                    border: 1px dashed $border-color;
+                    border-radius: 6px;
+                    background-color: $bg-color;
+                    padding: 20px 16px;
+                    text-align: center;
+                    cursor: pointer;
+                    transition: border-color 0.2s, background-color 0.2s;
+
+                    &:hover,
+                    &.dropzoneActive {
+                        border-color: $primary-color;
+                        background-color: rgba(245, 158, 11, 0.06);
+                    }
+
+                    .dropZonepText {
+                        color: $text-primary;
+                        font-size: 14px;
+                        font-weight: 500;
+                        margin: 0;
+                    }
+
+                    .dropZoneHint {
+                        color: $text-secondary;
+                        font-size: 12px;
+                        margin: 6px 0 0;
+                    }
+                }
             }
 
             .player-actions-toolbar {

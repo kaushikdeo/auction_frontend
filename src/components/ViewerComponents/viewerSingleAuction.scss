@@ -1,21 +1,29 @@
-$bg-primary: #ffffff;
-$bg-secondary: #f4f4f5;
-$bg-tertiary: #e4e4e7;
-$text-primary: #000000;
-$text-secondary: #18181b;
-$accent-gold: #fbbf24;
+$bg-primary: #09090b;
+$bg-secondary: #18181b;
+$bg-tertiary: #27272a;
+$text-primary: #fafafa;
+$text-secondary: #a1a1aa;
+$accent-gold: #d97706;
 $accent-gold-dark: #b45309;
-$border-color: #d4d4d8;
+$border-color: #3f3f46;
 
 .viewer-auction-container {
     min-height: 100vh;
     height: 100vh;
-    background: #ffffff;
+    background: $bg-primary;
     padding: 1vh 2vw;
     display: flex;
     flex-direction: column;
     gap: 1vh;
-    overflow: hidden; // Prevent scrolling for projector view
+    overflow: hidden;
+
+    &--in-shell {
+        min-height: auto;
+        height: auto;
+        background: transparent;
+        padding: 0;
+        overflow: visible;
+    }
 }
 
 .viewer-auction-header {
@@ -25,14 +33,30 @@ $border-color: #d4d4d8;
     flex-shrink: 0;
 }
 
+.viewer-auction-toolbar {
+    max-width: 90vw;
+    margin: 0 auto 0.5rem;
+}
+
+.viewer-back-link {
+    color: $accent-gold;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
 .auction-title-badge {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 1.5rem;
     padding: 1vh 3vw;
-    background: #ffffff;
-    border: 3px solid #000000;
+    background: $bg-secondary;
+    border: 2px solid $border-color;
     border-radius: 12px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
@@ -59,7 +83,7 @@ $border-color: #d4d4d8;
     margin: 0;
     font-size: 4rem;
     font-weight: 800;
-    color: #000000;
+    color: $text-primary;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     line-height: 1;
@@ -75,15 +99,77 @@ $border-color: #d4d4d8;
     flex: 1;
     justify-content: flex-start;
     padding-bottom: 2vh;
+    overflow-y: auto;
+}
+
+.viewer-panels-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    width: 100%;
+    max-width: 95vw;
+    margin: 0 auto;
+
+    @media (max-width: 900px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.viewer-panel {
+    background: $bg-secondary;
+    border: 1px solid $border-color;
+    border-radius: 12px;
+    padding: 16px 20px;
+    text-align: left;
+}
+
+.viewer-panel-title {
+    margin: 0 0 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $accent-gold;
+}
+
+.viewer-panel-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 28vh;
+    overflow-y: auto;
+}
+
+.viewer-panel-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid $border-color;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.viewer-panel-primary {
+    color: $text-primary;
+    font-weight: 600;
+}
+
+.viewer-panel-meta {
+    color: $text-secondary;
+    font-size: 0.85rem;
+}
+
+.viewer-panel-empty {
+    color: $text-secondary;
+    font-style: italic;
 }
 
 .current-bid-section {
-    background: #ffffff;
+    background: $bg-secondary;
     border-radius: 16px;
     padding: 1vh 0;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.35);
     text-align: center;
-    border: 3px solid #000000;
+    border: 2px solid $border-color;
     position: relative;
     overflow: hidden;
     flex-shrink: 0;
@@ -94,7 +180,7 @@ $border-color: #d4d4d8;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.15em;
-    color: #000000;
+    color: $text-secondary;
     opacity: 0.8;
     margin-bottom: 0vh;
 }
@@ -103,7 +189,7 @@ $border-color: #d4d4d8;
     font-size: 8rem;
     line-height: 1.1;
     font-weight: 900;
-    color: #000000;
+    color: $accent-gold;
     font-family: 'Inter', 'system-ui', sans-serif;
     letter-spacing: -0.02em;
 }

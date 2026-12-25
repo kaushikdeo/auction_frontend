@@ -159,6 +159,9 @@ const PlayerSingleAuction = () => {
           <div className="homeContainer">
             {/* <NavBar /> */}
             <div className="widgets" style={{fontSize: 20}}>
+              <div className="auction-floor-notice" role="status">
+                Bidding is managed by the auctioneer on the live floor. This view updates in real time.
+              </div>
               <Grid container spacing={4}>
               <Grid xs={12}>
                   <AuctionDetailsStrip currentAuction={currentAuction} />

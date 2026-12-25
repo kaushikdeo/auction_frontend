@@ -54,8 +54,8 @@ const UserRole = () => {
               <GroupsIcon className="role-icon" />
             </div>
             <div className="content-wrapper">
-              <h3>Bidder</h3>
-              <p className="role-desc">Captain your team, manage budget, and secure players.</p> 
+              <h3>Team Captain</h3>
+              <p className="role-desc">Track wallet, roster, and live asks. The auctioneer runs bidding on the floor.</p> 
             </div>
             <div className="hover-indicator"></div>
           </div>

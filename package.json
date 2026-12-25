@@ -46,6 +46,11 @@
     "start": "react-app-rewired start",
     "build": "react-scripts build",
     "test": "react-scripts test",
+    "test:e2e": "playwright test",
+    "test:audit": "playwright test e2e/app-audit.spec.js",
+    "test:navigation": "playwright test e2e/navigation-ui.spec.js",
+    "test:ui-consistency": "playwright test e2e/ui-consistency.spec.js",
+    "verify:local": "node scripts/verify-local.mjs",
     "eject": "react-scripts eject"
   },
   "eslintConfig": {
@@ -67,6 +72,7 @@
     ]
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@types/bcrypt": "^5.0.2",
     "@types/jsonwebtoken": "^9.0.5",
     "customize-cra": "^1.0.0",

@@ -11,6 +11,12 @@ const PrivateRoutes = () => {
     return <Navigate to="/login" replace />;
   }
   if (user?.user) {
+    if (user.user.mustChangePassword) {
+      const path = window.location.pathname;
+      if (path !== "/change-password") {
+        return <Navigate to="/change-password" replace />;
+      }
+    }
     return <Outlet />;
   }
   if (authLoading) {

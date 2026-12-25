@@ -23,6 +23,7 @@ const AuctionCalc = ({
     currentBid,
 }) => {
   const [selectedTeam, setSelectedteam] = useState(null);
+  const floorActive = Boolean(selectedPlayer);
   let items = [];
   let notAllowed = [];
   let zeroBalTeams = [];
@@ -32,13 +33,11 @@ const AuctionCalc = ({
     if (team.players.isBalanceZero) {
       zeroBalTeams.push({ value: i + 1, label: team.teamName });
     }
-    if (team.players.isAllowedToBuyForThisBid) {
-      items.push({ value: i + 1, label: team.teamName })
-      if (!team.players.canBuy) {
-        notAllowed.push({ value: i + 1, label: team.teamName })
-      }
-    } else {
-      notAllowed.push({ value: i + 1, label: team.teamName })
+    if (team.players.canSellAtCurrentBid) {
+      items.push({ value: i + 1, label: team.teamName });
+    }
+    if (floorActive && !team.players.isAllowedToBuyForThisBid) {
+      notAllowed.push({ value: i + 1, label: team.teamName });
     }
   });
 
@@ -283,23 +282,26 @@ const AuctionCalc = ({
           </div>
         </>
       )}
-      {
-        notAllowed.length !== 0 && zeroBalTeams.length ? <hr className="divider-solid"></hr> : <></>
-      }
-      {
-        notAllowed.length !== 0 ? <h4 className="section-header" style={{color: '#ef4444'}}>Teams Not Allowed To Bid Anymore</h4> : <></>
-      }
-      {renderChips()}
-      {
-        notAllowed.length !== 0 && zeroBalTeams.length ? <hr className="divider-solid"></hr> : <></>
-      }
-      {
-        zeroBalTeams.length !==0 ? <h4 className="section-header" style={{color: '#60a5fa'}}>Teams With 0 Balance</h4> : <></>
-      }
-      {renderZeroBalChips()}
-      {
-        notAllowed.length !== 0 && zeroBalTeams.length ? <hr className="divider-solid"></hr> : <></>
-      }
+      {selectedPlayer && notAllowed.length > 0 && (
+        <>
+          {zeroBalTeams.length > 0 ? <hr className="divider-solid" /> : null}
+          <h4 className="section-header" style={{ color: "#ef4444" }}>
+            Teams not allowed at this ask
+          </h4>
+          {renderChips()}
+        </>
+      )}
+      {zeroBalTeams.length > 0 && (
+        <>
+          {selectedPlayer && notAllowed.length > 0 ? (
+            <hr className="divider-solid" />
+          ) : null}
+          <h4 className="section-header" style={{ color: "#60a5fa" }}>
+            Teams with 0 balance
+          </h4>
+          {renderZeroBalChips()}
+        </>
+      )}
     </div>
   );
 };

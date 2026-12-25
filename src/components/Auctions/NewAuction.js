@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import './newAuction.scss'
+import './teamsImportSummaryModal.scss'
 import { 
   Form, 
   Input, 
@@ -13,26 +14,40 @@ import {
   DatePicker,
   DatePickerProps,
   Dropdown,
-  Switch
+  Switch,
+  Alert,
+  List,
+  Checkbox,
+  Modal,
  } from "antd";
  import Dropzone from 'react-dropzone'
 import { InfoCircleOutlined, LoadingOutlined, SmileOutlined, SolutionOutlined, UserOutlined, TeamOutlined, BarsOutlined, DownOutlined, CheckOutlined, CloseOutlined } from '@ant-design/icons';
 import { useMutation, useQuery, useLazyQuery } from "@apollo/client";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { saveAs } from "file-saver";
 import { toast } from "react-toastify";
 import { ADD_NEW_AUCTION } from "../../graphql/mutations/auctionMutations";
 import { GET_LOGGED_IN_USER, SEARCH_USERS_BY_EMAIL } from "../../graphql/queries/userQueries";
-import AddConnections from "../User/AddConnections";
 import AddPlayers from "./AddPlayers";
 import UserProfileUploadWidget from "../UtilityComponents/UserProfileUploadWidget";
 import { useAuthContext } from "../../hooks/useAuthContext";
 import { parseTeamsExcel, downloadTeamsExcelTemplate } from "../../utils/parseTeamsExcel";
 import { parsePlayersExcel, downloadPlayersExcelTemplate } from "../../utils/parsePlayersExcel";
-import { uploadConnectionsExcel } from "../../utils/uploadConnectionsExcel";
 import AuctioneerLayout from "../Dashbaord/AuctioneerLayout";
+import { validateNewAuctionCreate } from "../../utils/newAuctionValidation";
+import {
+  computeAuctionPreview,
+  resolveEffectiveMaxPlayersPerTeam,
+} from "../../utils/auctionRulesPreview";
+import { convertNumbers } from "../../utils/utility";
+import {
+  getRosterBucketLabel,
+  isUserInConnectionBucket,
+  isUserInPlayerPoolFilter,
+  normalizeConnectionBuckets,
+} from "../../utils/connectionBucketUtils";
 
-const STEP_SUBTITLES = ["Basic details", "Teams", "Players"];
+const STEP_SUBTITLES = ["Basic details", "Teams", "Players", "Summary & rules"];
 
 const NewAuction = () => {
   const { user, dispatch } = useAuthContext();
@@ -242,7 +257,10 @@ const NewAuction = () => {
   const [searchInput, setSearchInput] = useState("");
   const [excelUploading, setExcelUploading] = useState(false);
   const [playersExcelUploading, setPlayersExcelUploading] = useState(false);
-  const [connectionsExcelUploading, setConnectionsExcelUploading] = useState(false);
+  const [maxPlayersPerTeam, setMaxPlayersPerTeam] = useState("");
+  const [enforceCaptainPlayerPool, setEnforceCaptainPlayerPool] = useState(false);
+  const [captainPlayerPoolFilter, setCaptainPlayerPoolFilter] = useState("ALL");
+  const [teamsImportSummary, setTeamsImportSummary] = useState(null);
 
   const handleMenuClick = (e) => {
     setCurrentSelection(e);
@@ -264,19 +282,78 @@ const NewAuction = () => {
     refetch();
   }
 
+  const rosterBucket = getRosterBucketLabel(buckets);
+  const connectionsList = loggedInUser?.connections ?? [];
+
+  const rosterBucketOptions = useMemo(() => {
+    const me = loggedInUser || loggedInUserData?.getMe;
+    const names = new Set();
+    (me?.connectionBuckets || []).forEach((b) => {
+      if (b) names.add(b);
+    });
+    (me?.connections || []).forEach((entry) => {
+      normalizeConnectionBuckets(entry?.connectionBucket).forEach((b) => {
+        if (b && b !== "ALL") names.add(b);
+      });
+    });
+    return [...names].sort().map((value) => ({ value, label: value }));
+  }, [loggedInUser, loggedInUserData]);
+
+  const validateCaptainForTeam = (userId, label) => {
+    if (!rosterBucket) {
+      return "Set Default connection bucket on Basic details (step 1) before adding captains.";
+    }
+    if (!isUserInConnectionBucket(connectionsList, userId, rosterBucket)) {
+      return `Captain "${label}" must be in your connections with bucket "${rosterBucket}".`;
+    }
+    if (enforceCaptainPlayerPool) {
+      const poolLabel =
+        captainPlayerPoolFilter === "ALL"
+          ? "connection pool (any bucket)"
+          : `player pool bucket "${captainPlayerPoolFilter}"`;
+      if (!isUserInPlayerPoolFilter(connectionsList, userId, captainPlayerPoolFilter)) {
+        return `Captain "${label}" must be in ${poolLabel}.`;
+      }
+    }
+    return null;
+  };
+
+  const captainPlayerPoolFilterOptions = menuProps.length
+    ? menuProps
+    : [{ value: "ALL", label: "ALL" }];
+
   const addNewTeam = () => {
+    if (!teamName?.trim()) {
+      toast.error("Team name is required.");
+      return;
+    }
+    if (!teamCaptain?.userId) {
+      toast.error("Select a resolved team captain.");
+      return;
+    }
+    const captainErr = validateCaptainForTeam(
+      teamCaptain.userId,
+      `${teamCaptain.firstName} ${teamCaptain.lastName}`.trim()
+    );
+    if (captainErr) {
+      toast.error(captainErr);
+      return;
+    }
+    if (teams.some((t) => t.teamCaptainUserId === teamCaptain.userId)) {
+      toast.error("This captain is already assigned to another team.");
+      return;
+    }
     let initTeams = [...teams];
     let newTeam = {
       key: `${teamName}-${teamCaptain.userId}-${initTeams.length}`,
       teamName,
       teamCaptain: `${teamCaptain.firstName} ${teamCaptain.lastName}`,
       teamCaptainUserId: teamCaptain.userId,
-      // teamViceCaptain,
       teamDescription
     }
     initTeams.push(newTeam);
     setTeamName("")
-    setTeamCaptain("")
+    setTeamCaptain({ firstName: "", lastName: "", userId: "" })
     setTeams(initTeams);
     setTeamDescription("");
     setSearchInput("");
@@ -342,32 +419,79 @@ const NewAuction = () => {
 
     setExcelUploading(true);
     try {
+      if (!rosterBucket) {
+        setTeamsImportSummary({
+          validEntries: 0,
+          invalidEntries: 1,
+          importCommitted: false,
+          invalidRows: [
+            {
+              key: "config",
+              row: "—",
+              teamName: "",
+              captain: "",
+              reasons:
+                "Set Default connection bucket on Basic details (step 1) before uploading teams.",
+            },
+          ],
+          addedTeams: [],
+        });
+        return;
+      }
+
       const rows = await parseTeamsExcel(file);
       const nextTeams = [...teams];
       const usedNames = new Set(nextTeams.map((team) => team.teamName.trim().toLowerCase()));
       const usedCaptains = new Set(nextTeams.map((team) => team.teamCaptainUserId));
-      const skipped = [];
+      const invalidRows = [];
+      const addedTeams = [];
+
+      const pushInvalid = (row, teamName, captain, reasons) => {
+        invalidRows.push({
+          key: `invalid-${row}-${invalidRows.length}`,
+          row,
+          teamName: teamName || "—",
+          captain: captain || "—",
+          reasons,
+        });
+      };
 
       for (const row of rows) {
         if (!row.teamName || !row.captain) {
-          skipped.push(`Row ${row.rowNumber}: Team Name and Team Captain are required.`);
+          pushInvalid(
+            row.rowNumber,
+            row.teamName,
+            row.captain,
+            "Team Name and Team Captain Email are required."
+          );
           continue;
         }
 
         const nameKey = row.teamName.toLowerCase();
         if (usedNames.has(nameKey)) {
-          skipped.push(`Row ${row.rowNumber}: Team "${row.teamName}" already exists.`);
+          pushInvalid(row.rowNumber, row.teamName, row.captain, `Team "${row.teamName}" already exists.`);
           continue;
         }
 
         const captainUser = await resolveCaptain(row.captain);
         if (!captainUser?.userId) {
-          skipped.push(`Row ${row.rowNumber}: Captain "${row.captain}" was not found.`);
+          pushInvalid(row.rowNumber, row.teamName, row.captain, `Captain "${row.captain}" was not found.`);
+          continue;
+        }
+
+        const captainErr = validateCaptainForTeam(captainUser.userId, row.captain);
+        if (captainErr) {
+          pushInvalid(row.rowNumber, row.teamName, row.captain, captainErr);
           continue;
         }
 
         if (usedCaptains.has(captainUser.userId)) {
-          skipped.push(`Row ${row.rowNumber}: Captain "${row.captain}" is already assigned.`);
+          pushInvalid(
+            row.rowNumber,
+            row.teamName,
+            row.captain,
+            `Captain "${row.captain}" is already assigned to another team.`
+          );
           continue;
         }
 
@@ -378,21 +502,32 @@ const NewAuction = () => {
           teamCaptainUserId: captainUser.userId,
           teamDescription: row.teamDescription,
         });
+        addedTeams.push({
+          key: `added-${row.rowNumber}`,
+          row: row.rowNumber,
+          teamName: row.teamName,
+          captain: row.captain,
+          captainName: `${captainUser.firstName} ${captainUser.lastName}`,
+        });
         usedNames.add(nameKey);
         usedCaptains.add(captainUser.userId);
       }
 
-      const addedCount = nextTeams.length - teams.length;
+      const addedCount = addedTeams.length;
       setTeams(nextTeams);
+      setTeamsImportSummary({
+        validEntries: addedCount,
+        invalidEntries: invalidRows.length,
+        importCommitted: addedCount > 0,
+        addedTeams,
+        invalidRows,
+        totalRows: rows.length,
+      });
 
-      if (addedCount) {
+      if (addedCount && invalidRows.length === 0) {
         toast.success(`${addedCount} team${addedCount === 1 ? "" : "s"} added from Excel.`);
-      }
-      if (skipped.length) {
-        toast.warning(skipped.slice(0, 3).join(" "));
-      }
-      if (!addedCount && !skipped.length) {
-        toast.warning("No teams were added from the Excel file.");
+      } else if (addedCount) {
+        toast.info(`${addedCount} team(s) added. See import summary for skipped rows.`);
       }
     } catch (err) {
       toast.error(err?.message || "Failed to read the Excel file.");
@@ -472,23 +607,6 @@ const NewAuction = () => {
     }
   };
 
-  const handleConnectionsMasterUpload = async (file) => {
-    if (!file || !loggedInUser?.userId) return;
-    const bucketName = (buckets || "").trim() || "PoolA";
-    setConnectionsExcelUploading(true);
-    try {
-      await uploadConnectionsExcel(file, {
-        auctioneerUserId: loggedInUser.userId,
-        bucketName,
-      });
-      await refetch();
-      toast.success("Connections updated from Master spreadsheet. Refetch applied.");
-    } catch (err) {
-      toast.error(err?.message || "Connections upload failed.");
-    } finally {
-      setConnectionsExcelUploading(false);
-    }
-  };
    
   const onOkStart = (value) => {
     console.log('onOk: ', value);
@@ -507,15 +625,44 @@ const NewAuction = () => {
     setSelectedUsers(ans)
   }
 
-  const addAllToBucket = () => {
-    let initialSelectedUsers = [...selectedUsers];
-    let allPlayers = [...initialSelectedUsers, ...playerBucket];
-    const unique = [...new Set(allPlayers.map(item => item.userId))];
-    const uniqueArray = [...new Map(allPlayers.map(obj => [obj.userId, obj])).values()];
-    if (initialSelectedUsers?.length !== 0) {
-      setPlayerBucket(uniqueArray);
-      setSelectedUsers([])
+  const mergeIntoPlayerBucket = (users) => {
+    const merged = [...playerBucket];
+    const ids = new Set(merged.map((p) => p.userId));
+    users.forEach((u) => {
+      if (u?.userId && !ids.has(u.userId)) {
+        merged.push(u);
+        ids.add(u.userId);
+      }
+    });
+    setPlayerBucket(merged);
+  };
+
+  const addAllFromBucket = () => {
+    if (!currentSelection || currentSelection === "ALL") {
+      toast.info('Choose a bucket filter (not ALL), then use "Add all from bucket".');
+      return;
     }
+    const toAdd = selectedUsers.filter((su) => !playerBucket.some((pb) => pb.userId === su.userId));
+    if (!toAdd.length) {
+      toast.warning("No new players in this bucket to add.");
+      return;
+    }
+    mergeIntoPlayerBucket(toAdd);
+    toast.success(`${toAdd.length} player(s) added from bucket ${currentSelection}.`);
+  };
+
+  const addAllFromPool = () => {
+    const poolUsers =
+      currentSelection === "ALL" || !currentSelection
+        ? selectedUsers
+        : selectedUsers;
+    const toAdd = poolUsers.filter((su) => !playerBucket.some((pb) => pb.userId === su.userId));
+    if (!toAdd.length) {
+      toast.warning("No players to add.");
+      return;
+    }
+    mergeIntoPlayerBucket(toAdd);
+    toast.success(`${toAdd.length} player(s) added from connection pool.`);
   }
 
   const removeAllToBucket = () => {
@@ -532,7 +679,23 @@ const NewAuction = () => {
     // setSelectedUsers(initialSelectedUsers);
   }
 
-  const handleCreateNewAuction = async (values) => {
+  const handleCreateNewAuction = async () => {
+    const errors = validateNewAuctionCreate({
+      auctionName,
+      venueName,
+      sportsName,
+      bucketWalletBalance,
+      walletBalanceDifference,
+      startDateTime,
+      endDateTime,
+      maxPlayersPerTeam,
+      teams,
+      playerBucket,
+    });
+    if (errors.length) {
+      toast.error(errors[0]);
+      return;
+    }
     let formattedTeams = teams.map(t => {
       return {
         teamName: t.teamName,
@@ -542,14 +705,30 @@ const NewAuction = () => {
         teamLogo: "",
       }
     })
-    let formattedPlayers = playerBucket.map(player => player.userId)
+    const captainUserIds = new Set(
+      teams.map((t) => t.teamCaptainUserId).filter(Boolean)
+    );
+    let formattedPlayers = playerBucket
+      .map((player) => player.userId)
+      .filter((userId) => !captainUserIds.has(userId));
+    const biddableCount = formattedPlayers.length;
+    const effectiveMaxPlayers = resolveEffectiveMaxPlayersPerTeam({
+      biddableCount,
+      teamCount: teams.length,
+      maxPlayersPerTeam,
+    });
     let newAuction = {
         auctionName,
         startTime: startDateTime,
         endTime: endDateTime,
         sportName: sportsName,
         bucketWalletBalance: Number(bucketWalletBalance),
-        walletBalDifference: Number(walletBalanceDifference),
+        walletBalDifference:
+          walletBalanceDifference !== null &&
+          walletBalanceDifference !== "" &&
+          walletBalanceDifference !== undefined
+            ? Number(walletBalanceDifference)
+            : 0,
         stepPrice: Number(stepPrice),
         venue: venueName,
         players: formattedPlayers,
@@ -557,23 +736,43 @@ const NewAuction = () => {
         numberOfBuckets: Number(buckets) || 0,
         minimumBid: Number(minimumBid),
         showPlayerStats: shouldShowStats,
+        maxPlayersPerTeam:
+          maxPlayersPerTeam !== "" && maxPlayersPerTeam != null
+            ? Number(maxPlayersPerTeam)
+            : effectiveMaxPlayers > 0
+              ? effectiveMaxPlayers
+              : null,
     }
-    let addedAuction = await addNewAuction({
-      variables: {
-        newAuctionInput: {
-          ...newAuction,
-          endTime: new Date(newAuction.endTime).toISOString(),
-          startTime: new Date(newAuction.startTime).toISOString(),
+    try {
+      const addedAuction = await addNewAuction({
+        variables: {
+          newAuctionInput: {
+            ...newAuction,
+            endTime: new Date(newAuction.endTime).toISOString(),
+            startTime: new Date(newAuction.startTime).toISOString(),
+          },
         },
-      },
-    });
-    if (addedAuction && addedAuction.data && addedAuction.data.addNewAuction) {
-      navigate("/auctioneerDashboard");
+      });
+      if (addedAuction?.data?.addNewAuction) {
+        navigate("/auctioneerDashboard");
+      }
+    } catch (err) {
+      if (err?.networkError) {
+        toast.error(
+          "Cannot reach the API at localhost:4000. Start the auction backend (npm run start:dev) and try again."
+        );
+        return;
+      }
+      toast.error(err?.message || "Failed to create auction.");
     }
-    // Implement your logic to handle form submission
   };
 
   const addTeamCaptain = (addedCaptain) => {
+    const captainErr = validateCaptainForTeam(addedCaptain.userId, addedCaptain.name);
+    if (captainErr) {
+      toast.error(captainErr);
+      return;
+    }
     let newCap = {
       firstName: addedCaptain.name.split(" ")[0],
       lastName: addedCaptain.name.split(" ")[1],
@@ -638,14 +837,37 @@ const NewAuction = () => {
                 </Tooltip>
               }
             />
+            <div className="inputStyles roster-bucket-field">
+              <Tooltip title="Roster bucket for this auction — must match Connections. Create buckets on the Connections page.">
+                <Select
+                  showSearch
+                  allowClear
+                  placeholder="Default connection bucket"
+                  className="roster-bucket-select"
+                  value={buckets || undefined}
+                  onChange={(value) => setBuckets(value || "")}
+                  options={rosterBucketOptions}
+                  optionFilterProp="label"
+                  notFoundContent={
+                    <span className="roster-bucket-empty">
+                      No buckets yet.{" "}
+                      <Link to="/connections">Add on Connections</Link>
+                    </span>
+                  }
+                />
+              </Tooltip>
+            </div>
+          </div>
+          <div className="inputLineStyles">
             <Input
-              placeholder="Buckets"
+              type="number"
+              placeholder="Max players per team (optional)"
               className="inputStyles"
               prefix={<UserOutlined className="icon-prefix" />}
-              onChange={(e) => setBuckets(e.target.value)}
-              value={buckets}
+              onChange={(e) => setMaxPlayersPerTeam(e.target.value)}
+              value={maxPlayersPerTeam}
               suffix={
-                <Tooltip title="Enter the Bucket Names seperated by commas">
+                <Tooltip title="Squad cap per team on the auction floor. If empty, floor uses fair split of pool ÷ teams.">
                   <InfoCircleOutlined className="icon-suffix" />
                 </Tooltip>
               }
@@ -671,14 +893,14 @@ const NewAuction = () => {
             />
             <Input
               type="number"
-              placeholder="Wallet Balance Difference"
+              placeholder="Wallet balance difference (optional)"
               className="inputStyles"
               prefix={<UserOutlined className="icon-prefix" />}
               onChange={(e) => setWalletBalanceDifference(e.target.value)}
               value={walletBalanceDifference}
               allowClear
               suffix={
-                <Tooltip title="Enter Wallet Balance Difference">
+                <Tooltip title="Optional reserve rule at create; stored on the auction but not used on the live bid floor today.">
                   <InfoCircleOutlined className="icon-suffix" />
                 </Tooltip>
               }
@@ -729,6 +951,46 @@ const NewAuction = () => {
       return (
         <div className="formContainer">
           <div className="title">Team Details</div>
+          {rosterBucket ? (
+            <Alert
+              type="info"
+              showIcon
+              className="teams-bucket-alert"
+              message={`Team captains must be in connection bucket "${rosterBucket}" (set on Basic details).`}
+              style={{ marginBottom: 16 }}
+            />
+          ) : (
+            <Alert
+              type="warning"
+              showIcon
+              className="teams-bucket-alert"
+              message="Set Default connection bucket on Basic details before adding or uploading teams."
+              style={{ marginBottom: 16 }}
+            />
+          )}
+          <div className="teams-captain-pool-options">
+            <Checkbox
+              checked={enforceCaptainPlayerPool}
+              onChange={(e) => setEnforceCaptainPlayerPool(e.target.checked)}
+            >
+              Also require captain in connection player pool
+            </Checkbox>
+            {enforceCaptainPlayerPool && (
+              <div className="teams-captain-pool-filter">
+                <span className="details">Pool bucket</span>
+                <Select
+                  style={{ minWidth: 200 }}
+                  value={captainPlayerPoolFilter}
+                  onChange={setCaptainPlayerPoolFilter}
+                  options={captainPlayerPoolFilterOptions}
+                />
+              </div>
+            )}
+            <p className="teams-captain-floor-note">
+              Captains are assigned on this step only. On create, each captain joins their team at
+              sold price 0 and is not part of the Step 3 bidding pool.
+            </p>
+          </div>
           <form action="#">
             <div className="user-details">
               <div className="input-box newInputs">
@@ -799,7 +1061,17 @@ const NewAuction = () => {
                           : "Drop an .xlsx file here, or click to upload"}
                       </p>
                       <p className="dropZoneHint">
-                        Columns: Team Name, Team Captain Email, Team Description
+                        {rosterBucket
+                          ? `Captains must be in roster bucket "${rosterBucket}"${
+                              enforceCaptainPlayerPool
+                                ? ` and player pool (${
+                                    captainPlayerPoolFilter === "ALL"
+                                      ? "any connection"
+                                      : captainPlayerPoolFilter
+                                  })`
+                                : ""
+                            }.`
+                          : "Set Default connection bucket on step 1 first."}
                       </p>
                     </section>
                   )}
@@ -814,7 +1086,7 @@ const NewAuction = () => {
           </form>
         </div>
       )
-    } else {
+    } else if (currentStep === 2) {
       return (
         <div className="formContainer">
           <div className="title">Players Bucket</div>
@@ -849,37 +1121,22 @@ const NewAuction = () => {
               )}
             </Dropzone>
           </div>
-          <div className="excelUploadSection connectionsExcelSection">
-            <div className="excelUploadHeader">
-              <span className="details">Import connections (legacy Master sheet)</span>
-            </div>
-            <Dropzone
-              accept={{
-                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"],
-              }}
-              multiple={false}
-              disabled={connectionsExcelUploading}
-              onDrop={(acceptedFiles) => handleConnectionsMasterUpload(acceptedFiles[0])}
-            >
-              {({ getRootProps, getInputProps, isDragActive }) => (
-                <section
-                  className={`dropzoneSection${isDragActive ? " dropzoneActive" : ""}`}
-                  {...getRootProps()}
-                >
-                  <input {...getInputProps()} />
-                  <p className="dropZonepText">
-                    {connectionsExcelUploading
-                      ? "Uploading to connections..."
-                      : `POST /excel_upload — bucket: ${(buckets || "").trim() || "PoolA"}`}
-                  </p>
-                </section>
-              )}
-            </Dropzone>
-          </div>
+          <Alert
+            type="info"
+            showIcon
+            className="connections-roster-hint"
+            message={
+              <span>
+                Import roster on <Link to="/connections">Connections</Link> (Master spreadsheet). Use buckets
+                there to organize; pick players for this auction below.
+              </span>
+            }
+          />
           <div className="player-actions-toolbar">
             <Space wrap>
               <Button className="action-btn" onClick={() => refetchConnections() }>Refetch Connections</Button>
-              <Button className="action-btn" onClick={addAllToBucket}>Add All Players To Auctions</Button>
+              <Button className="action-btn" onClick={addAllFromBucket}>Add all from bucket</Button>
+              <Button className="action-btn" onClick={addAllFromPool}>Add entire pool</Button>
               <Select
                 placeholder="Select Bucket Name"
                 defaultValue={"ALL"}
@@ -906,10 +1163,130 @@ const NewAuction = () => {
             </div>
           )}
           <div className="button">
-            <input type="button" value='Create Auction' onClick={() => handleCreateNewAuction()}/>
+            <input type="button" value='Next' onClick={() => setCurrentStep(3)}/>
           </div>
         </div>
       )
+    } else {
+      const preview = computeAuctionPreview({
+        auctionName,
+        venueName,
+        sportsName,
+        startDateTime,
+        endDateTime,
+        bucketWalletBalance,
+        walletBalanceDifference,
+        minimumBid,
+        stepPrice,
+        maxPlayersPerTeam,
+        shouldShowStats,
+        teams,
+        playerBucket,
+        connectionBucket: rosterBucket,
+        connections: connectionsList,
+      });
+      const formatAmount = (n) =>
+        n != null && !Number.isNaN(Number(n)) ? convertNumbers(Number(n)) : "—";
+      const fairSplitFormula =
+        preview.teamCount > 0
+          ? `floor(${preview.biddableCount} ÷ ${preview.teamCount}) = ${preview.auctionPicksPerTeam}`
+          : "—";
+      const squadCapLine =
+        preview.squadCapSource === "configured"
+          ? `Auction picks per team: ${preview.auctionPicksPerTeam} (from max players per team on step 1) · total squad ${preview.totalSquadSlotsPerTeam} incl. captain`
+          : `Auction picks per team (auto): ${fairSplitFormula} · total squad ${preview.totalSquadSlotsPerTeam} incl. captain`;
+      const poolLine =
+        preview.biddableSource === "connection_bucket"
+          ? `Biddable players: ${preview.biddableCount} (estimated from bucket "${preview.connectionBucket}" — step 3 pool empty)`
+          : preview.wizardPoolSize === preview.auctionPoolSize
+            ? `Biddable players: ${preview.biddableCount}`
+            : `Biddable players: ${preview.biddableCount} (${preview.wizardPoolSize} on step 3, ${preview.captainsExcludedFromPool} captain(s) excluded)`;
+      return (
+        <div className="formContainer summary-step">
+          <div className="title">Summary &amp; auction rules</div>
+          <List
+            size="small"
+            header={<strong>Auction</strong>}
+            dataSource={[
+              `${preview.auctionName || "—"} · ${preview.sportName || "—"} · ${preview.venueName || "—"}`,
+              `Schedule: ${preview.startDateTime || "—"} → ${preview.endDateTime || "—"}`,
+              preview.connectionBucket
+                ? `Default connection bucket: ${preview.connectionBucket}`
+                : "Default connection bucket: —",
+              `Teams: ${preview.teamCount} · ${poolLine}`,
+              `Player stats on floor: ${preview.showPlayerStats ? "Yes" : "No"}`,
+            ]}
+            renderItem={(item) => <List.Item>{item}</List.Item>}
+          />
+          <List
+            size="small"
+            header={<strong>Squad size (per team)</strong>}
+            dataSource={[
+              squadCapLine,
+              `Captain: pre-assigned at sold price 0 (does not use auction pool or bidding)`,
+              `Players to buy via auction (at create): ${preview.auctionPicksPerTeam} per team`,
+              preview.squadCapSource === "configured" && preview.teamCount > 0
+                ? `Fair split if cap unset: floor(${preview.biddableCount} ÷ ${preview.teamCount}) = ${preview.fairSplitPerTeam}`
+                : null,
+            ].filter(Boolean)}
+            renderItem={(item) => <List.Item>{item}</List.Item>}
+          />
+          {preview.teamRosterRows?.length > 0 && (
+            <div className="summary-team-roster-block">
+              <div className="summary-team-roster-title">Per team</div>
+              <Table
+                size="small"
+                pagination={preview.teamRosterRows.length > 12 ? { pageSize: 12 } : false}
+                className="summary-team-roster-table"
+                columns={[
+                  { title: "Team", dataIndex: "teamName", key: "teamName" },
+                  { title: "Captain", dataIndex: "captain", key: "captain" },
+                  {
+                    title: "Total squad slots",
+                    dataIndex: "totalSquadSlots",
+                    key: "totalSquadSlots",
+                    render: (v, row) => (
+                      <span title="Includes captain in roster count used on floor">
+                        {v}{row.captainPrePlaced ? " (incl. captain)" : ""}
+                      </span>
+                    ),
+                  },
+                  {
+                    title: "Auction buys",
+                    dataIndex: "auctionPicksAtCreate",
+                    key: "auctionPicksAtCreate",
+                    render: (v) => (
+                      <Tag color={v > 0 ? "green" : "default"}>{v}</Tag>
+                    ),
+                  },
+                ]}
+                dataSource={preview.teamRosterRows}
+              />
+            </div>
+          )}
+          <List
+            size="small"
+            header={<strong>Floor rules (preview)</strong>}
+            dataSource={[
+              `Starting purse per team: ${formatAmount(preview.bucketWalletBalance)} (${preview.bucketWalletBalance})`,
+              `Minimum bid: ${formatAmount(preview.minimumBid)} (${preview.minimumBid}) · Bid step: ${formatAmount(preview.stepPrice)} (${preview.stepPrice})`,
+              preview.allowedMaxBidExample != null
+                ? `Example max opening bid (empty squad except captain): ${formatAmount(preview.allowedMaxBidExample)} (${preview.allowedMaxBidExample})`
+                : null,
+            ].filter(Boolean)}
+            renderItem={(item) => <List.Item>{item}</List.Item>}
+          />
+          <p className="summary-captains-note">
+            Captains are pre-placed on each team at sold price 0 when the auction is created.
+          </p>
+          {preview.warnings.map((w) => (
+            <Alert key={w} type="warning" showIcon message={w} style={{ marginBottom: 8 }} />
+          ))}
+          <div className="button">
+            <input type="button" value='Create Auction' onClick={() => handleCreateNewAuction()}/>
+          </div>
+        </div>
+      );
     }
   }
 
@@ -953,21 +1330,24 @@ const NewAuction = () => {
         })
       }
 
-      let allBuckets = [];
-      loggedInUserData.getMe.connections.map((entry, index) => {
-        allBuckets.push(entry.connectionBucket);
+      const bucketNameSet = new Set();
+      (loggedInUserData.getMe.connectionBuckets || []).forEach((b) => b && bucketNameSet.add(b));
+      loggedInUserData.getMe.connections.forEach((entry) => {
+        normalizeConnectionBuckets(entry.connectionBucket).forEach((b) => {
+          if (b && b !== "ALL") bucketNameSet.add(b);
+        });
       });
-      const uniqueBuckets = [...new Set(allBuckets.flat())];
-      const menuProps = uniqueBuckets.map ((bucketName) => {
-        return { value: bucketName, label: bucketName }
-      })
+      const menuProps = [...bucketNameSet].sort().map((bucketName) => ({
+        value: bucketName,
+        label: bucketName,
+      }));
       menuProps.push({ value: "ALL", label: "ALL" })
       setMenuProps(menuProps)
       setSelectedUsers(initialUsers);
       setLoggedInUser(loggedInUserData.getMe);
     }
   }, [loggedInUserData, loggedInUserLoading, loggedInUserError, currentSelection]);
-  const stepSubtitle = `Step ${currentStep + 1} of 3 — ${STEP_SUBTITLES[currentStep] || ""}`;
+  const stepSubtitle = `Step ${currentStep + 1} of 4 — ${STEP_SUBTITLES[currentStep] || ""}`;
 
   return (
     <AuctioneerLayout
@@ -994,14 +1374,125 @@ const NewAuction = () => {
               },
               {
                 title: 'Players',
-                status: currentStep > 2 ? 'finish' : 'progress',
+                status: currentStep > 2 ? 'finish' : currentStep === 2 ? 'progress' : 'wait',
                 icon: <TeamOutlined />,
+              },
+              {
+                title: 'Summary',
+                status: currentStep === 3 ? 'progress' : 'wait',
+                icon: <InfoCircleOutlined />,
               },
             ]}
           />
           {renderStepsForms()}
         </div>
       </div>
+
+      <Modal
+        title="Teams import summary"
+        className="teams-import-summary-modal"
+        open={Boolean(teamsImportSummary)}
+        onCancel={() => setTeamsImportSummary(null)}
+        footer={[
+          <Button key="close" type="primary" onClick={() => setTeamsImportSummary(null)}>
+            Close
+          </Button>,
+        ]}
+        width={800}
+        destroyOnClose
+      >
+        {teamsImportSummary && (
+          <div className="import-summary-modal">
+            {teamsImportSummary.importCommitted ? (
+              <Alert
+                type="success"
+                showIcon
+                className="import-summary-alert"
+                message={`${teamsImportSummary.validEntries} team(s) added to this auction.`}
+              />
+            ) : teamsImportSummary.invalidEntries > 0 ? (
+              <Alert
+                type="error"
+                showIcon
+                className="import-summary-alert"
+                message="No teams were added. Fix invalid rows and upload again."
+              />
+            ) : null}
+            {teamsImportSummary.validEntries > 0 && teamsImportSummary.invalidEntries > 0 && (
+              <Alert
+                type="warning"
+                showIcon
+                className="import-summary-alert"
+                message="Some rows were skipped. Valid teams were still added."
+              />
+            )}
+
+            <div className="import-summary-stats">
+              <div className="import-summary-stat">
+                <span className="import-summary-stat-label">Valid rows</span>
+                <span className="import-summary-stat-value import-summary-stat-value--ok">
+                  {teamsImportSummary.validEntries}
+                </span>
+              </div>
+              <div className="import-summary-stat">
+                <span className="import-summary-stat-label">Invalid rows</span>
+                <span
+                  className={`import-summary-stat-value${
+                    teamsImportSummary.invalidEntries > 0 ? " import-summary-stat-value--bad" : ""
+                  }`}
+                >
+                  {teamsImportSummary.invalidEntries}
+                </span>
+              </div>
+            </div>
+
+            {teamsImportSummary.invalidRows?.length > 0 && (
+              <section className="import-summary-section">
+                <h4 className="import-summary-section-title">Invalid rows</h4>
+                <Table
+                  size="small"
+                  className="import-summary-table"
+                  rowKey="key"
+                  dataSource={teamsImportSummary.invalidRows}
+                  scroll={{ y: 240 }}
+                  pagination={{ pageSize: 6, size: "small" }}
+                  columns={[
+                    { title: "Row #", dataIndex: "row", key: "row", width: 64 },
+                    { title: "Team", dataIndex: "teamName", key: "teamName", width: 140 },
+                    { title: "Captain", dataIndex: "captain", key: "captain", width: 180 },
+                    {
+                      title: "Reason",
+                      dataIndex: "reasons",
+                      key: "reasons",
+                      render: (text) => <span className="import-summary-reason">{text}</span>,
+                    },
+                  ]}
+                />
+              </section>
+            )}
+
+            {teamsImportSummary.addedTeams?.length > 0 && (
+              <section className="import-summary-section">
+                <h4 className="import-summary-section-title">Teams added</h4>
+                <Table
+                  size="small"
+                  className="import-summary-table"
+                  rowKey="key"
+                  dataSource={teamsImportSummary.addedTeams}
+                  scroll={{ y: 240 }}
+                  pagination={{ pageSize: 8, size: "small" }}
+                  columns={[
+                    { title: "Row #", dataIndex: "row", key: "row", width: 64 },
+                    { title: "Team", dataIndex: "teamName", key: "teamName", width: 160 },
+                    { title: "Captain email", dataIndex: "captain", key: "captain", width: 180 },
+                    { title: "Resolved name", dataIndex: "captainName", key: "captainName" },
+                  ]}
+                />
+              </section>
+            )}
+          </div>
+        )}
+      </Modal>
     </AuctioneerLayout>
   );
 };

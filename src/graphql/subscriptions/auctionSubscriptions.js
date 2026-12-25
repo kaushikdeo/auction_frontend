@@ -37,6 +37,7 @@ subscription auctionFeed {
   auctionFeed {
     auctionId
     user {
+     userId
      age
      battingHand
      battingPref

@@ -13,19 +13,39 @@ export const LOGIN = gql`
 mutation ($email: String!, $password: String!) {
   loginUser(email: $email, password: $password) {
     token
+    requiresPasswordChange
     userData {
       email
       firstName
       lastName
       userId
+      mustChangePassword
     }
   }
 }
 `
 
 export const ADD_CONNECTIONS = gql`
-mutation AddConnections($userIds: [String]) {
-  addConnections(userIds: $userIds)
+mutation AddConnections($userIds: [String], $connectionBucket: [String]) {
+  addConnections(userIds: $userIds, connectionBucket: $connectionBucket)
+}
+`
+
+export const UPDATE_CONNECTION_BUCKET_TAGS = gql`
+mutation UpdateConnectionBucketTags($connectionUserId: ID!, $connectionBucket: [String]!) {
+  updateConnectionBucketTags(connectionUserId: $connectionUserId, connectionBucket: $connectionBucket)
+}
+`
+
+export const ADD_CONNECTION_BUCKET_NAME = gql`
+mutation AddConnectionBucketName($bucketName: String!) {
+  addConnectionBucketName(bucketName: $bucketName)
+}
+`
+
+export const CHANGE_PASSWORD = gql`
+mutation ChangePassword($currentPassword: String!, $newPassword: String!) {
+  changePassword(currentPassword: $currentPassword, newPassword: $newPassword)
 }
 `
 

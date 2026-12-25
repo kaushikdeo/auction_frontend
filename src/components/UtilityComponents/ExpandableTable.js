@@ -15,23 +15,44 @@ import { Button } from "@mui/material";
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
 import { convertNumbers } from '../../utils/utility';
+import {
+  auctionPicksRemaining,
+  maxAffordableBidForTeam,
+  resolveMaxPlayersPerTeam,
+  teamCannotAffordAsk,
+} from '../../utils/auctionRulesPreview';
 
-const Row = ({ handleRevertBuy, setTeamCalc, row, currentAuction, currentBid }) => {
+const Row = ({ handleRevertBuy, setTeamCalc, row, currentAuction, currentBid, selectedPlayer }) => {
   const [open, setOpen] = React.useState(false);
-  let maxPlayersCanBuy = Math.floor(currentAuction.players.length/currentAuction.teams.length)
-  let maxAmountAllowedForBid = (maxPlayersCanBuy - row.playersBought) * currentAuction.minimumBid
-  let balAfterBid = row.balanceAmount - maxAmountAllowedForBid
-  let allowedMaxBidForCurrentPlayer = row.balanceAmount - (currentAuction.minimumBid * (maxPlayersCanBuy - row.playersBought - 1)) + currentAuction.minimumBid
+  let maxPlayersCanBuy = resolveMaxPlayersPerTeam({
+    poolSize: currentAuction.players?.length,
+    teamCount: currentAuction.teams?.length,
+    maxPlayersPerTeam: currentAuction.maxPlayersPerTeam,
+  });
+  const allowedMaxBidForCurrentPlayer = maxAffordableBidForTeam({
+    balance: row.balanceAmount,
+    nonCaptainBought: row.playersBought,
+    maxPicksPerTeam: maxPlayersCanBuy,
+    minimumBid: currentAuction.minimumBid,
+  });
+  const floorActive = Boolean(selectedPlayer);
+  const isBidBlocked =
+    floorActive &&
+    teamCannotAffordAsk({
+      balance: row.balanceAmount,
+      nonCaptainBought: row.playersBought,
+      maxPicksPerTeam: maxPlayersCanBuy,
+      minimumBid: currentAuction.minimumBid,
+      askBid: currentBid,
+      stepPrice: currentAuction.stepPrice,
+    });
 
   const handleResetBuy = (row, historyRow) => {
     
     handleRevertBuy(historyRow.playerId, row.teamId);
     // HANDLE_RESET_BUY_PLAYER
   }
-  // TODO: removed condition to check max players can buy
-  // if (balAfterBid <= currentBid - currentAuction.minimumBid || row.playersBought === maxPlayersCanBuy) {s
-    if (currentBid > balAfterBid) {
-    console.log("ISALLOWED", row.balanceAmount, false)
+    if (isBidBlocked) {
     return (
       <React.Fragment key={row.teamId}>
         <TableRow style={{backgroundColor: 'rgba(127, 29, 29, 0.2)'}} sx={{ '& > *': { borderBottom: 'unset' } }}>
@@ -47,7 +68,7 @@ const Row = ({ handleRevertBuy, setTeamCalc, row, currentAuction, currentBid }) 
           <TableCell style={{fontSize: 13}} component="th" scope="row">{`${row.teamName}(${row.history.length})`}</TableCell>
           <TableCell style={{fontSize: 13}} align="right">{row.captainName}</TableCell>
           <TableCell style={{fontSize: 13}} align="right">{row.playersBought}</TableCell>
-          <TableCell style={{fontSize: 13}} align="right">{maxPlayersCanBuy - row.playersBought - 1}</TableCell>
+          <TableCell style={{fontSize: 13}} align="right">{auctionPicksRemaining(maxPlayersCanBuy, row.playersBought)}</TableCell>
           <TableCell style={{fontSize: 13}} align="right">{allowedMaxBidForCurrentPlayer}</TableCell>
           <TableCell style={{fontSize: 13}} align="right">{convertNumbers(row.balanceAmount)}</TableCell>
         </TableRow>
@@ -103,7 +124,7 @@ const Row = ({ handleRevertBuy, setTeamCalc, row, currentAuction, currentBid }) 
           <TableCell style={{fontSize: 13}} component="th" scope="row">{`${row.teamName}(${row.history.length})`}</TableCell>
           <TableCell style={{fontSize: 13}} align="right">{row.captainName}</TableCell>
           <TableCell style={{fontSize: 13}} align="right">{row.playersBought}</TableCell>
-          <TableCell style={{fontSize: 13}} align="right">{maxPlayersCanBuy - row.playersBought -1}</TableCell>
+          <TableCell style={{fontSize: 13}} align="right">{auctionPicksRemaining(maxPlayersCanBuy, row.playersBought)}</TableCell>
           <TableCell style={{fontSize: 13}} align="right">{allowedMaxBidForCurrentPlayer}</TableCell>
           <TableCell style={{fontSize: 13}} align="right">{convertNumbers(row.balanceAmount)}</TableCell>
         </TableRow>
@@ -145,7 +166,7 @@ const Row = ({ handleRevertBuy, setTeamCalc, row, currentAuction, currentBid }) 
   }
 }
 
-const ExpandableTable = ({handleRevertBuy, teamCalc, intialRows, currentAuction, currentBid}) => {
+const ExpandableTable = ({handleRevertBuy, teamCalc, intialRows, currentAuction, currentBid, selectedPlayer}) => {
   let rows = intialRows.map(row => {
     console.log("intialRowsintialRowsintialRows", intialRows);
     return {
@@ -174,7 +195,7 @@ const ExpandableTable = ({handleRevertBuy, teamCalc, intialRows, currentAuction,
         </TableHead>
         <TableBody>
           {rows.map((row) => (
-            <Row handleRevertBuy={handleRevertBuy} teamCalc={teamCalc} key={row.teamId} row={row} currentAuction={currentAuction} currentBid={currentBid}/>
+            <Row handleRevertBuy={handleRevertBuy} teamCalc={teamCalc} key={row.teamId} row={row} currentAuction={currentAuction} currentBid={currentBid} selectedPlayer={selectedPlayer}/>
           ))}
         </TableBody>
       </Table>

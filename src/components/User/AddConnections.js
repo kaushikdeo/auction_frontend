@@ -7,7 +7,7 @@ import { useMutation} from '@apollo/client';
 import { ADD_CONNECTIONS } from "../../graphql/mutations/userMutations";
 import { GET_LOGGED_IN_USER } from "../../graphql/queries/userQueries";
 
-const AddConnections = ({ onAdded }) => {
+const AddConnections = ({ onAdded, defaultConnectionBucket = "PoolA" }) => {
 const tableColumns = [
     {
         title: "Name",
@@ -119,7 +119,13 @@ const tableColumns = [
         return cuid.userId;
     })
     console.log("connectionIdsconnectionIds", connectionIds);
-    addNewConnections({ variables:{userIds: connectionIds}});
+    const bucket = (defaultConnectionBucket || "").trim() || "PoolA";
+    addNewConnections({
+      variables: {
+        userIds: connectionIds,
+        connectionBucket: [bucket],
+      },
+    });
   }
 
   console.log("fetchedusers", fetchedUsers);
@@ -146,9 +152,9 @@ const tableColumns = [
           })}
         </div>
       </div>
-      {selectedUsers && selectedUsers.length && (
+      {selectedUsers.length > 0 && (
         <div>
-          <Table columns={tableColumns} dataSource={selectedUsers} />
+          <Table columns={tableColumns} dataSource={selectedUsers} className="connections-staging-table" />
           <Button onClick={handleAddConnections} disabled={selectedUsers.length ? false : true} block>
             Add Connections
           </Button>

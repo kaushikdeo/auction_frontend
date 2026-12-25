@@ -12,7 +12,7 @@ $accent-green: #059669; // Emerald 600
     gap: 24px;
     width: 100%;
     height: auto;
-    min-height: 380px;
+    min-height: 480px;
 
     .left, .right {
         background-color: $bg-secondary;
@@ -67,6 +67,24 @@ $accent-green: #059669; // Emerald 600
                     background-color: $accent-green;
                 }
             }
+        }
+
+        .sectionTitle {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            color: $text-secondary;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding-bottom: 12px;
+            border-bottom: 1px solid $border-color;
+        }
+
+        .teamDetailsPanel {
+            flex: 1;
+            min-height: 280px;
+            max-height: 420px;
+            overflow: auto;
         }
 
         .featuredLeft {

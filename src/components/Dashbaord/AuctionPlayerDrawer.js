@@ -3,7 +3,7 @@ import { Drawer } from 'antd';
 import PlayerProfileCard from '../playerProfile/PlayerProfile';
 import './auctionPlayerDrawer.scss';
 
-const AuctionPlayerDrawer = ({drawerSelectedPlayer, onClose, open}) => {
+const AuctionPlayerDrawer = ({drawerSelectedPlayer, showStats, onClose, open}) => {
     return (
         <Drawer 
             title="Player Details" 
@@ -15,7 +15,7 @@ const AuctionPlayerDrawer = ({drawerSelectedPlayer, onClose, open}) => {
         >
             {
                 drawerSelectedPlayer && <>
-                <PlayerProfileCard selectedPlayer={drawerSelectedPlayer}/>
+                <PlayerProfileCard selectedPlayer={drawerSelectedPlayer} showStats={showStats}/>
                 </>
             }
         </Drawer>

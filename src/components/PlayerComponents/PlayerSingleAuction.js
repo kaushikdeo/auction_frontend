@@ -1,4 +1,4 @@
-import React, { useEffect, useState, memo } from "react";
+import React, { useEffect, useRef, useState, memo } from "react";
 import { useQuery, useSubscription } from "@apollo/client";
 import { useParams } from "react-router-dom";
 import { toast } from 'react-toastify';
@@ -20,6 +20,7 @@ import CurrentBidDetails from "./CurrentBidDetails";
 import { HANDLE_BID_FEED, HANDLE_MOVE_PLAYER_TO_UNALLOCATED, HANDLE_PLAYER_BUY_FEED, HANDLE_PLAYER_SELECT_SUBSCRIPTION, PLAYER_RESET_FEED } from "../../graphql/subscriptions/auctionSubscriptions";
 import TableTabs from "../UtilityComponents/TableTabs";
 import LoadingPage from "../UtilityComponents/LoadingPage";
+import { enrichPlayerFromAuctionPool } from "../../utils/enrichAuctionPlayer";
 
 const PlayerSingleAuction = () => {
   const params = useParams();
@@ -35,7 +36,34 @@ const PlayerSingleAuction = () => {
   const [unallocatedPlayerBucketCount, setUnallocatedPlayerBucket] = useState(0);
   const [playerSoldBucketCount, setPlayerSoldBucketCount] = useState(0);
   // player selected for bid
-  const { data: selectedPlayerSubData, loading: selectedPlayerSubLoading, error: selectedPlayerSubError } = useSubscription(HANDLE_PLAYER_SELECT_SUBSCRIPTION);
+  const auctionRef = useRef(null);
+  useSubscription(HANDLE_PLAYER_SELECT_SUBSCRIPTION, {
+    onData: ({ data: subData }) => {
+      const feed = subData?.data?.auctionFeed;
+      if (!feed || feed.auctionId !== params.auctionId) return;
+
+      if (feed.user == null) {
+        setSelectedPlayer(null);
+        setCurrentBid(auctionRef.current?.minimumBid ?? 0);
+        return;
+      }
+
+      setSelectedPlayer(
+        enrichPlayerFromAuctionPool(feed.user, auctionRef.current)
+      );
+      setCurrentBid(auctionRef.current?.minimumBid ?? 0);
+      toast.info("NEW PLAYER SELECTED FOR BIDDING", {
+        position: "top-center",
+        autoClose: 5000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "colored",
+      });
+    },
+  });
   // bid update for a selected player
   const { data: bidFeedData, loading: bidFeedLoading, error: bidFeedError } = useSubscription(HANDLE_BID_FEED);
   // player bought update
@@ -81,25 +109,6 @@ const PlayerSingleAuction = () => {
       setCurrentBid(bidFeedData.bidFeed.bidAmount)
     }
   }, [bidFeedData, bidFeedLoading, bidFeedError])
-  // TODO: player select feed done
-  useEffect(() => {
-    if(selectedPlayerSubData && selectedPlayerSubData.auctionFeed && !selectedPlayerSubLoading && !selectedPlayerSubError && selectedPlayerSubData.auctionFeed.auctionId === currentAuction.auctionId) {
-        console.log("selectedPlayerSubDataselectedPlayerSubDataselectedPlayerSubData", selectedPlayerSubData)
-        setSelectedPlayer(selectedPlayerSubData.auctionFeed.user)
-        toast.info('NEW PLAYER SELECTED FOR BIDDING', {
-          position: "top-center",
-          autoClose: 5000,
-          hideProgressBar: false,
-          closeOnClick: true,
-          pauseOnHover: true,
-          draggable: true,
-          progress: undefined,
-          theme: "colored",
-          });
-        refetch();
-    }
-}, [selectedPlayerSubData, selectedPlayerSubLoading, selectedPlayerSubError])
-
   const handleDrawerSelectedPlayer = (player) => {
     let selectedPlayer = currentAuction.players.find(
       (p) => p.userId === player.playerId
@@ -138,11 +147,21 @@ const PlayerSingleAuction = () => {
       data.getAuctionDetailsForCaptain.auctionData.auctionId
     ) {
       console.log("IJSNIJNSXJNXSX", data.getAuctionDetailsForCaptain.auctionData.auctionDetails.auctionTeams)
-      setCurrentAuction(data.getAuctionDetailsForCaptain.auctionData);
-      setSoldPlayers(data.getAuctionDetailsForCaptain.playersBought);
-      setCurrentBid(data.getAuctionDetailsForCaptain.currentPlayerBid)
-      setSelectedPlayer(data.getAuctionDetailsForCaptain.selectedPlayer)
-      setAllTeamPlayerData(data?.getAuctionDetailsForCaptain?.auctionData?.auctionDetails?.auctionTeams)
+      const payload = data.getAuctionDetailsForCaptain;
+      const auctionData = payload.auctionData;
+      setCurrentAuction(auctionData);
+      auctionRef.current = auctionData;
+      setSoldPlayers(payload.playersBought);
+      setAllTeamPlayerData(auctionData?.auctionDetails?.auctionTeams);
+      if (payload.selectedPlayer) {
+        setSelectedPlayer(
+          enrichPlayerFromAuctionPool(payload.selectedPlayer, auctionData)
+        );
+        setCurrentBid(payload.currentPlayerBid ?? auctionData.minimumBid);
+      } else {
+        setSelectedPlayer(null);
+        setCurrentBid(auctionData.minimumBid);
+      }
     }
   }, [data, error, loading]);
   console.log("currewwwntAuction", drawerSelectedPlayer);
@@ -152,6 +171,7 @@ const PlayerSingleAuction = () => {
         <>
           <AuctionPlayerDrawer
             drawerSelectedPlayer={drawerSelectedPlayer}
+            showStats={currentAuction?.showPlayerStats}
             onClose={onClose}
             open={open}
           />
@@ -172,7 +192,11 @@ const PlayerSingleAuction = () => {
                 </Grid>
                 <Grid xs={12} lg={4}>
                   <h2 style={{display:"flex", justifyContent: "flex-start"}}>Current Auction Details</h2>
-                  <CurrentBidDetails currentBid={currentBid} currentAuction={currentAuction}/>
+                  <CurrentBidDetails
+                    currentBid={currentBid}
+                    currentAuction={currentAuction}
+                    selectedPlayer={selectedPlayer}
+                  />
                 </Grid>
                 <Grid xs={12} lg={4}>
                   <h2 style={{display:"flex", justifyContent: "flex-start"}}>Current Auction Data</h2>

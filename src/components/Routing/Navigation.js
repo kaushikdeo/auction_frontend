@@ -3,6 +3,7 @@ import { Routes, Route } from "react-router-dom";
 import Register from "../authentication/Register";
 import Home from "../Home/Home";
 import Login from "../authentication/Login";
+import ChangePassword from "../authentication/ChangePassword";
 import UserRole from "../User/UserRole";
 import AdditonPlayerInfo from "../User/AdditonPlayerInfo";
 import AdditionalAuctioneerInfo from "../User/AdditionalAuctioneerInfo";
@@ -22,6 +23,7 @@ const Navigation = () => {
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
       <Route element={<PrivateRoutes />}>
+        <Route path="/change-password" element={<ChangePassword />} />
         <Route path="/dashboard" element={<UserRole />} />
         <Route path="/additionalPlayerInfo" element={<AdditonPlayerInfo />} />
         <Route

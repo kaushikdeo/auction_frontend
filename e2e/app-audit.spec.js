@@ -183,7 +183,14 @@ test('Playwright app audit', async ({ browser }) => {
   await auctioneer.getByPlaceholder('Auction Name').fill(auctionName);
   await auctioneer.getByPlaceholder('Venue').fill('Audit Ground');
   await auctioneer.getByPlaceholder('Sport Name').fill('Cricket');
-  await auctioneer.getByPlaceholder('Buckets').fill('PoolA');
+  const rosterBucket = auctioneer.locator('.roster-bucket-select');
+  await rosterBucket.click();
+  const poolOption = auctioneer.locator('.ant-select-item-option').filter({ hasText: 'PoolA' });
+  if ((await poolOption.count()) > 0) {
+    await poolOption.first().click();
+  } else {
+    await auctioneer.locator('.ant-select-item-option').first().click();
+  }
   await auctioneer.getByPlaceholder('Initial Wallet Balance').fill('1000');
   await auctioneer.getByPlaceholder('Wallet Balance Difference').fill('100');
   await auctioneer.getByPlaceholder('Minimum Bid').fill('10');
@@ -214,11 +221,15 @@ test('Playwright app audit', async ({ browser }) => {
     await auctioneer.locator('.ant-select-item-option').filter({ hasText: /^ALL$/ }).first().click();
     await auctioneer.waitForTimeout(400);
   }
-  const addAll = auctioneer.getByRole('button', { name: 'Add All Players To Auctions' });
+  await expect(auctioneer.getByText(/Import roster on/).first()).toBeVisible();
+  const addAll = auctioneer.getByRole('button', { name: 'Add entire pool' });
   await expect(addAll).toBeVisible();
   await addAll.click();
   await auctioneer.waitForTimeout(1500);
   await expect(auctioneer.getByText(/Tournament Players \(([3-9]|\d{2,})\)/)).toBeVisible({ timeout: 15000 });
+  await auctioneer.locator('input[type="button"][value="Next"]').click();
+  await auctioneer.waitForTimeout(500);
+  await expect(auctioneer.getByText('Summary & auction rules')).toBeVisible();
   await auctioneer.locator('input[type="button"][value="Create Auction"]').click();
   await auctioneer.waitForURL('**/auctioneerDashboard', { timeout: 60000 });
   await screenshot(auctioneer, 'auction-created-dashboard');

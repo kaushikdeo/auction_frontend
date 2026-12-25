@@ -20,13 +20,23 @@ import {
   HANDLE_RESET_BUY_PLAYER,
   HANDLE_SHIFT_PLAYER_TO_UNALLOCATED_BUCKET,
 } from "../../../graphql/mutations/auctionMutations";
-import { HANDLE_PLAYER_SELECT_SUBSCRIPTION } from "../../../graphql/subscriptions/auctionSubscriptions";
+import {
+  HANDLE_MOVE_PLAYER_TO_UNALLOCATED,
+  HANDLE_PLAYER_BUY_FEED,
+  HANDLE_PLAYER_SELECT_SUBSCRIPTION,
+} from "../../../graphql/subscriptions/auctionSubscriptions";
 import dayjs from "dayjs";
+import {
+  nonCaptainPlayersOnTeam,
+  resolveMaxPlayersPerTeam,
+  teamCannotAffordAsk,
+} from "../../../utils/auctionRulesPreview";
 import {
   makeRoundRobinPairings,
   makeSingleEliminationParing,
 } from "../../mobileScreens/roundrobinAlgo";
 import LoadingPage from "../../UtilityComponents/LoadingPage";
+import { enrichPlayerFromAuctionPool } from "../../../utils/enrichAuctionPlayer";
 
 const SingleAuction = () => {
   const params = useParams();
@@ -36,6 +46,10 @@ const SingleAuction = () => {
     loading: selectedPlayerSubLoading,
     error: selectedPlayerSubError,
   } = useSubscription(HANDLE_PLAYER_SELECT_SUBSCRIPTION);
+  const { data: buyFeedData } = useSubscription(HANDLE_PLAYER_BUY_FEED);
+  const { data: moveToUnallocatedFeedData } = useSubscription(
+    HANDLE_MOVE_PLAYER_TO_UNALLOCATED
+  );
   const [
     handlePlayerSelectMutation,
     {
@@ -123,30 +137,34 @@ const SingleAuction = () => {
         // Clear selected player
         setSelectedPlayer(null);
       } else {
-        // Set selected player
-        setSelectedPlayer(selectedPlayerSubData.auctionFeed.user);
+        setSelectedPlayer(
+          enrichPlayerFromAuctionPool(
+            selectedPlayerSubData.auctionFeed.user,
+            currentAuction
+          )
+        );
         setCurrentBid(currentAuction.minimumBid);
       }
     }
   }, [selectedPlayerSubData, selectedPlayerSubLoading, selectedPlayerSubError, currentAuction]);
 
   useEffect(() => {
-    console.log(
-      "handlePlayerSelectMutation",
-      playerSelectData,
-      playerSelectLoading,
-      playerSelectError
-    );
-    if (
-      playerSelectData &&
-      playerSelectData.handlePlayerSelect &&
-      playerSelectData.handlePlayerSelect.userId &&
-      !playerSelectLoading &&
-      !playerSelectError
-    ) {
-      setSelectedPlayer(playerSelectData.handlePlayerSelect);
+    const feed = buyFeedData?.buyFeed;
+    if (feed?.auctionId && currentAuction?.auctionId === feed.auctionId) {
+      setSelectedPlayer(null);
+      setCurrentBid(currentAuction.minimumBid);
     }
-  }, [playerSelectData, playerSelectLoading, playerSelectError]);
+  }, [buyFeedData, currentAuction?.auctionId, currentAuction?.minimumBid]);
+
+  useEffect(() => {
+    if (moveToUnallocatedFeedData?.playerMovedToUnallocatedFeed) {
+      setSelectedPlayer(null);
+      if (currentAuction?.minimumBid != null) {
+        setCurrentBid(currentAuction.minimumBid);
+      }
+      refetch();
+    }
+  }, [moveToUnallocatedFeedData, currentAuction?.minimumBid]);
 
   useEffect(() => {
     if (
@@ -174,11 +192,15 @@ const SingleAuction = () => {
       }
       setBoughtPlayers(addedPlayers);
       setCurrentAuction(auction);
-      setCurrentBid(auction.minimumBid);
-      
+
       if (auction.selectedPlayer) {
-        setSelectedPlayer(auction.selectedPlayer);
+        setSelectedPlayer(
+          enrichPlayerFromAuctionPool(auction.selectedPlayer, auction)
+        );
         setCurrentBid(auction.currentPlayerBid || auction.minimumBid);
+      } else {
+        setSelectedPlayer(null);
+        setCurrentBid(auction.minimumBid);
       }
     }
   }, [data, error, loading]);
@@ -299,25 +321,49 @@ const SingleAuction = () => {
       },
     });
     setSelectedPlayer(null);
+    setCurrentBid(currentAuction.minimumBid);
     refetch();
   };
 
   const selectPlayer = async (userData) => {
-    console.log("SELECTEDPLAYER", userData);
-    await handlePlayerSelectMutation({
-      variables: {
-        playerId: userData.playerId,
-        auctionId: currentAuction.auctionId,
-      },
-    });
+    if (!userData?.playerId) {
+      toast.warning("No player available to select.", { position: "top-center" });
+      return;
+    }
+    const fromPool = currentAuction.players.find(
+      (p) => p.userId === userData.playerId
+    );
+    if (fromPool) {
+      setSelectedPlayer(fromPool);
+      setCurrentBid(currentAuction.minimumBid);
+    }
+    try {
+      const result = await handlePlayerSelectMutation({
+        variables: {
+          playerId: userData.playerId,
+          auctionId: currentAuction.auctionId,
+        },
+      });
+      const picked = result?.data?.handlePlayerSelect;
+      if (picked?.userId) {
+        setSelectedPlayer(
+          enrichPlayerFromAuctionPool(picked, currentAuction)
+        );
+        setCurrentBid(currentAuction.minimumBid);
+      }
+    } catch (err) {
+      toast.error(err?.message || "Failed to select player.");
+      if (!fromPool) {
+        setSelectedPlayer(null);
+      }
+    }
   };
 
   const handleDrawerSelectedPlayer = (player) => {
-    let selectedPlayer = currentAuction.players.find(
+    const poolPlayer = currentAuction.players.find(
       (p) => p.userId === player.playerId
     );
-    console.log("player", selectedPlayer);
-    setDrawerSelectedPlayer(selectedPlayer);
+    setDrawerSelectedPlayer(poolPlayer || player);
     showDrawer();
   };
 
@@ -389,44 +435,61 @@ const SingleAuction = () => {
   useEffect(() => {
     let allTeamsData = currentAuction?.auctionDetails?.auctionTeams;
     if (allTeamsData && allTeamsData.length) {
+      const floorActive = Boolean(selectedPlayer);
+      const askBid = floorActive
+        ? currentBid
+        : currentAuction.minimumBid;
       let teamsD = allTeamsData.map((team) => {
         let amountSpent = team.teamPlayers.reduce((total, num) => {
           return (total += num.soldFor);
         }, 0);
-        let maxPlayersCanBuy = Math.floor(
-          currentAuction.players.length / currentAuction.teams.length
-        );
-        let maxAmountAllowedForBid =
-          (maxPlayersCanBuy - team.teamPlayers.length - 1) *
-            currentAuction.minimumBid +
-          currentAuction.minimumBid;
-        let balAfterBid =
-          currentAuction.bucketWalletBalance -
-          amountSpent -
-          maxAmountAllowedForBid;
-        console.log(
-          "PROPS 1",
-          team.team.teamName,
-          balAfterBid <= currentBid - currentAuction.minimumBid,
-          balAfterBid < currentBid - currentAuction.minimumBid ||
-            team.teamPlayers.length - 1 === maxPlayersCanBuy
-        );
+        let maxPlayersCanBuy = resolveMaxPlayersPerTeam({
+          poolSize: currentAuction.players?.length,
+          teamCount: currentAuction.teams?.length,
+          maxPlayersPerTeam: currentAuction.maxPlayersPerTeam,
+        });
+        const nonCaptainBought = nonCaptainPlayersOnTeam(team.teamPlayers);
+        const squadFull = nonCaptainBought >= maxPlayersCanBuy;
+        const balance =
+          currentAuction.bucketWalletBalance - amountSpent;
+        const cannotAffordAsk =
+          floorActive &&
+          teamCannotAffordAsk({
+            balance,
+            nonCaptainBought,
+            maxPicksPerTeam: maxPlayersCanBuy,
+            minimumBid: currentAuction.minimumBid,
+            askBid,
+            stepPrice: currentAuction.stepPrice,
+          });
+        const cannotAffordHammer =
+          floorActive &&
+          teamCannotAffordAsk({
+            balance,
+            nonCaptainBought,
+            maxPicksPerTeam: maxPlayersCanBuy,
+            minimumBid: currentAuction.minimumBid,
+            askBid,
+            stepPrice: currentAuction.stepPrice,
+            forHammerSell: true,
+          });
         return {
           teamId: team.team.teamId,
           teamName: team.team.teamName,
           players: {
             playersBought: team.teamPlayers.length,
             amountSpent,
-            canBuy:
-              balAfterBid <= currentBid - currentAuction.minimumBid ||
-              team.teamPlayers.length - 1 === maxPlayersCanBuy
-                ? false
-                : true,
+            canBuy: squadFull || cannotAffordAsk ? false : true,
+            canSellAtCurrentBid:
+              !floorActive
+                ? !squadFull &&
+                  amountSpent < currentAuction.bucketWalletBalance
+                : !(squadFull || cannotAffordHammer),
             isAllowedToBuyForThisBid:
-              balAfterBid + 1 <= currentBid - currentAuction.minimumBid ||
-              team.teamPlayers.length - 1 === maxPlayersCanBuy
-                ? false
-                : true,
+              !floorActive
+                ? !squadFull &&
+                  amountSpent < currentAuction.bucketWalletBalance
+                : !(squadFull || cannotAffordAsk),
             isBalanceZero:
               amountSpent >= currentAuction.bucketWalletBalance ? true : false,
           },
@@ -436,13 +499,14 @@ const SingleAuction = () => {
       setTeamCalc(teamsD);
     }
     console.log("ALL TEAMS DATA", allTeamsData);
-  }, [currentBid]);
+  }, [currentBid, currentAuction, selectedPlayer]);
   return (
     <div className="home">
       {currentAuction ? (
         <>
           <AuctionPlayerDrawer
             drawerSelectedPlayer={drawerSelectedPlayer}
+            showStats={currentAuction?.showPlayerStats}
             onClose={onClose}
             open={open}
           />
@@ -454,6 +518,7 @@ const SingleAuction = () => {
                 isRandomSelection={isRandomSelection}
                 setIsRandomSelection={setIsRandomSelection}
                 teamCalc={teamCalc}
+                handleRevertBuy={handleRevertBuy}
                 shiftPlayerToUnallocatedTable={shiftPlayerToUnallocatedTable}
                 minBid={currentAuction.minimumBid}
                 handleConfirmAuctionPlayer={handleConfirmAuctionPlayer}
@@ -479,14 +544,11 @@ const SingleAuction = () => {
               <AuctionDetails
                 selectPlayer={selectPlayer}
                 isRandomSelection={isRandomSelection}
-                handleRevertBuy={handleRevertBuy}
-                teamCalc={teamCalc}
-                currentBid={currentBid}
                 boughtPlayers={boughtPlayers}
                 currentAuction={currentAuction}
                 showDrawer={showDrawer}
-                currentPlayers={currentAuction.players}
                 handleDrawerSelectedPlayer={handleDrawerSelectedPlayer}
+                handleRevertBuy={handleRevertBuy}
               />
               {/* <BucketPlayerTable /> */}
               <Button variant="outlined" onClick={downloadAuctionDetails}>

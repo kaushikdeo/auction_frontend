@@ -12,6 +12,8 @@ export const GET_LOGGED_IN_USER = gql`
     mobile
     role
     userId
+    mustChangePassword
+    connectionBuckets
     stats {
   battingStats {
     innings

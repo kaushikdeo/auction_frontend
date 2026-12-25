@@ -4,9 +4,9 @@ import { Switch } from 'antd';
 import './playerwidget.scss'
 import PlayerProfileCard from "../../playerProfile/PlayerProfile";
 import AuctionCalc from "./AuctionCalc";
-import BoughtPlayersTable from "./BoughtPlayersTable";
+import TeamsTable from "../TeamsTable/TeamsTable";
 
-const PlayersWidget = ({ setIsRandomSelection, isRandomSelection, teamCalc, shiftPlayerToUnallocatedTable, minBid, handleConfirmAuctionPlayer, showDrawer, currentAuction, selectPlayer, selectedPlayer, setDrawerSelectedPlayer, setSelectedPlayer, handlePlayerIncreaseBidMutation, setCurrentBid, currentBid }) => {
+const PlayersWidget = ({ setIsRandomSelection, isRandomSelection, teamCalc, handleRevertBuy, shiftPlayerToUnallocatedTable, minBid, handleConfirmAuctionPlayer, showDrawer, currentAuction, selectPlayer, selectedPlayer, setDrawerSelectedPlayer, setSelectedPlayer, handlePlayerIncreaseBidMutation, setCurrentBid, currentBid }) => {
     // const [isAutoSelection, setIsAutoSelection] = useState(true);
 
     return (
@@ -25,7 +25,10 @@ const PlayersWidget = ({ setIsRandomSelection, isRandomSelection, teamCalc, shif
                 </div>
                 <div className="featuredLeft">
                     <AuctionCalc teamCalc={teamCalc} shiftPlayerToUnallocatedTable={shiftPlayerToUnallocatedTable} minBid={minBid} handleConfirmAuctionPlayer={handleConfirmAuctionPlayer} currentAuction={currentAuction} selectedPlayer={selectedPlayer} setSelectedPlayer={setSelectedPlayer} handlePlayerIncreaseBidMutation={handlePlayerIncreaseBidMutation} setCurrentBid={setCurrentBid} currentBid={currentBid}/>
-                    <BoughtPlayersTable currentAuction={currentAuction} />
+                    <span className="sectionTitle">{`Team Details (${currentAuction.teams.length})`}</span>
+                    <div className="teamDetailsPanel">
+                        <TeamsTable handleRevertBuy={handleRevertBuy} teamCalc={teamCalc} currentBid={currentBid} selectedPlayer={selectedPlayer} currentAuction={currentAuction}/>
+                    </div>
                 </div>
             </div>
             <div className="right">

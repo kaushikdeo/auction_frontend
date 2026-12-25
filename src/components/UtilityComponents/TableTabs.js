@@ -74,7 +74,12 @@ const TableTabs = ({
         <PlayerBucket unsoldPlayers={currentAuction.unallocatedPlayers} playerBucketCount={playerBucketCount} setPlayerBucketCount={setPlayerBucketCount} soldPlayers={soldPlayers} currentAuction={currentAuction} setDrawerSelectedPlayerb={setDrawerSelectedPlayerb}/>
       </CustomTabPanel>
       <CustomTabPanel value={value} index={1} soldPlayers={soldPlayers}>
-        <AllTeamsTable soldPlayers={soldPlayers} allTeamPlayerData={allTeamPlayerData} walletBal={currentAuction?.bucketWalletBalance}/>
+        <AllTeamsTable
+          soldPlayers={soldPlayers}
+          allTeamPlayerData={allTeamPlayerData}
+          walletBal={currentAuction?.bucketWalletBalance}
+          currentAuction={currentAuction}
+        />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={2}>
         <MyTeamsTable currentAuction={currentAuction}/>

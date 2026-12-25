@@ -41,4 +41,21 @@ $text-primary: #f4f4f5;
     &::before {
         display: none;
     }
+
+    &--disabled,
+    &:disabled {
+        cursor: not-allowed;
+        opacity: 0.55;
+        border-color: rgba(255, 255, 255, 0.06);
+        color: #71717a;
+        box-shadow: none;
+        transform: none;
+
+        &:hover {
+            border-color: rgba(255, 255, 255, 0.06);
+            color: #71717a;
+            box-shadow: none;
+            transform: none;
+        }
+    }
 }

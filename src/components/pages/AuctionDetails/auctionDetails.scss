@@ -46,6 +46,11 @@ $text-secondary: #a1a1aa; // Zinc 400
             flex-direction: column;
         }
 
+        .soldPlayersPanel {
+            overflow: auto;
+            max-height: 520px;
+        }
+
         // Custom styling for dividers if any
         .ant-divider {
             border-color: $border-color !important;

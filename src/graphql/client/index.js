@@ -12,6 +12,10 @@ const httpLink = createHttpLink({
 
   const wsLink = new GraphQLWsLink(createClient({
     url: getGraphqlWsUrl(),
+    connectionParams: () => {
+      const token = getItem("auth_token");
+      return token ? { authorization: `Bearer ${token}` } : {};
+    },
     options: {
       reconnect: true,
     },

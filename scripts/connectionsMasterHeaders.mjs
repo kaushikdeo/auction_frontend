@@ -1,0 +1,20 @@
+/** Column letters A–Q match backend `excel_upload` / `convert-excel-to-json`. */
+export const MASTER_SHEET_HEADERS = [
+  "Full Name",
+  "Email",
+  "Notes",
+  "Gender",
+  "Age",
+  "Player Type",
+  "Batting Hand",
+  "Bowling Hand",
+  "Bowling Style",
+  "Batting stats (optional)",
+  "Bat Innings",
+  "Bat Runs",
+  "Strike Rate",
+  "Bowling stats (optional)",
+  "Overs",
+  "Wickets",
+  "Economy",
+];

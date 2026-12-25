@@ -11,13 +11,17 @@ import { Button } from "@mui/material";
 import { convertNumbers } from '../../../utils/utility';
 import { StyledTableRow, StyledTableCell } from '../../Common/StylizedTableRow';
 import { useAuthContext } from '../../../hooks/useAuthContext';
+import { findAuctionTeamForCaptainUser } from '../../../utils/auctionRulesPreview';
 
 const MyTeamsTable = ({currentAuction}) => {
   const { user, dispatch } = useAuthContext();
-  let currentTeam = currentAuction.auctionDetails.auctionTeams.find((team) => {
-    console.log("UYXSBKXNS", team.teamPlayers[0].player.userId === user.user.userId, team.teamPlayers[0].player.userId, user.user.userId)
-    return team.teamPlayers[0].player.userId === user.user.userId
-  });
+  const currentTeam = findAuctionTeamForCaptainUser(
+    currentAuction?.auctionDetails?.auctionTeams,
+    user?.user?.userId
+  );
+  if (!currentTeam) {
+    return null;
+  }
   // let currentTeam = currentAuction.auctionDetails.auctionTeams.find((team) => {
   //   console.log("UYXSBKXNS", team.teamPlayers[0].player.userId, user.user.userId)
   // });

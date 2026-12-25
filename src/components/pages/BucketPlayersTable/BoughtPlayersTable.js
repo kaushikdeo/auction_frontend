@@ -12,7 +12,7 @@ import { convertNumbers } from "../../../utils/utility";
 import { Input, Skeleton } from "antd";
 import { CloseOutlined, UserOutlined } from '@ant-design/icons';
 
-const BoughtPlayersTable = ({ currentAuction }) => {
+const BoughtPlayersTable = ({ currentAuction, handleRevertBuy }) => {
   const [initialTablePlayers, setInitialTablePlayers] = useState([]);
   const [tablePlayersData, setTablePlayersData] = useState([]);
   useEffect(() => {
@@ -23,7 +23,7 @@ const BoughtPlayersTable = ({ currentAuction }) => {
         let ii = {
           teamId: team.team.teamId,
           teamName: team.team.teamName,
-          playerid: player.player.playerId,
+          playerId: player.player.userId,
           playerName: `${player.player.firstName} ${player.player.lastName}`,
           soldFor: player.soldFor,
         };
@@ -75,12 +75,19 @@ const BoughtPlayersTable = ({ currentAuction }) => {
                       <b>Purchase Price</b>
                     </h4>
                   </TableCell>
+                  {handleRevertBuy ? (
+                    <TableCell style={{ fontSize: 17 }} align="right">
+                      <h4>
+                        <b>Action</b>
+                      </h4>
+                    </TableCell>
+                  ) : null}
                 </TableRow>
               </TableHead>
               <TableBody>
                 {tablePlayersData.map((row) => (
                   <TableRow
-                    key={row.playerName}
+                    key={`${row.teamId}-${row.playerId}`}
                     sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
                   >
                     <TableCell
@@ -104,6 +111,21 @@ const BoughtPlayersTable = ({ currentAuction }) => {
                     >
                       {convertNumbers(row.soldFor)}
                     </TableCell>
+                    {handleRevertBuy ? (
+                      <TableCell className="tableCellStyle" align="right">
+                        {row.soldFor !== 0 ? (
+                          <Button
+                            variant="contained"
+                            size="small"
+                            onClick={() =>
+                              handleRevertBuy(row.playerId, row.teamId)
+                            }
+                          >
+                            Revert Buy
+                          </Button>
+                        ) : null}
+                      </TableCell>
+                    ) : null}
                   </TableRow>
                 ))}
               </TableBody>

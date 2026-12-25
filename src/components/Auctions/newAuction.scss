@@ -183,6 +183,24 @@ $success-color: #10b981; // Emerald 500
             width: 100%;
         }
 
+        .roster-bucket-field {
+            display: flex;
+            align-items: center;
+        }
+
+        .roster-bucket-select {
+            width: 100%;
+
+            .ant-select-selector {
+                min-height: 40px;
+                align-items: center;
+            }
+        }
+
+        .roster-bucket-empty a {
+            color: $primary-color;
+        }
+
         // Date Picker specific overrides
         .datetimeInputStyles {
             width: 100%;
@@ -205,6 +223,70 @@ $success-color: #10b981; // Emerald 500
                 margin-bottom: 24px;
                 border-bottom: 1px solid $border-color;
                 padding-bottom: 16px;
+            }
+
+            .teams-captain-pool-options {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                margin-bottom: 20px;
+                padding: 16px;
+                border: 1px solid $border-color;
+                border-radius: 8px;
+                background: rgba(255, 255, 255, 0.02);
+
+                .ant-checkbox-wrapper {
+                    color: $text-secondary;
+                }
+            }
+
+            .teams-captain-pool-filter {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                margin-left: 24px;
+            }
+
+            .teams-captain-floor-note {
+                margin: 0;
+                color: $text-secondary;
+                font-size: 0.9rem;
+                line-height: 1.45;
+            }
+
+            &.summary-step {
+                .ant-list {
+                    margin-bottom: 20px;
+                }
+
+                .ant-list-header {
+                    color: $primary-color;
+                    font-size: 13px;
+                    text-transform: uppercase;
+                    letter-spacing: 0.04em;
+                }
+
+                .ant-list-item {
+                    color: $text-secondary;
+                    border-block-end-color: $border-color !important;
+                }
+
+                .summary-team-roster-block {
+                    margin-bottom: 24px;
+                }
+
+                .summary-team-roster-title {
+                    font-weight: 600;
+                    color: $text-primary;
+                    margin-bottom: 12px;
+                    font-size: 14px;
+                }
+
+                .summary-captains-note {
+                    color: $text-secondary;
+                    font-size: 0.9rem;
+                    margin: 16px 0 8px;
+                }
             }
             
             .user-details {

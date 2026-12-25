@@ -47,6 +47,7 @@ query GetAuction($auctionId: String) {
     }
     endTime
     minimumBid
+    maxPlayersPerTeam
     stepPrice
     auctionDetails {
       auctionTeams {

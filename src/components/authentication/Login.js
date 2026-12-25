@@ -6,16 +6,34 @@ import { LOGIN } from "../../graphql/mutations/userMutations";
 import { useMutation } from '@apollo/client';
 import { setItem } from "../../utils/localStore";
 import { useAuthContext } from "../../hooks/useAuthContext";
+import { toast } from "react-toastify";
 import './Auth.scss';
+
+const loginErrorMessage = (error) => {
+  const gqlMsg = error?.graphQLErrors?.[0]?.message;
+  const raw = gqlMsg || error?.message || "Login failed.";
+  if (raw === "Incorrect User Password" || raw === "Invalid User Email") {
+    return "Incorrect email or password.";
+  }
+  return raw.replace(/^ApolloError:\s*/i, "");
+};
 
 const Login = () => {
   const navigate = useNavigate();
   const { user, dispatch } = useAuthContext();
-  const [loginUser, { data, loading, error }] = useMutation(LOGIN);
+  const [loginUser, { data, loading, error }] = useMutation(LOGIN, {
+    onError: (err) => {
+      toast.error(loginErrorMessage(err));
+    },
+  });
 
   const handleLogin = (values) => {
-    console.log("Values:", values);
-    loginUser({ variables: { email: values.email, password: values.password } })
+    loginUser({
+      variables: {
+        email: (values.email || "").trim().toLowerCase(),
+        password: values.password,
+      },
+    });
   };
 
   useEffect(() => {
@@ -26,12 +44,15 @@ const Login = () => {
 
   useEffect(() => {
     if (!error && !loading && data && data.loginUser && data.loginUser.token) {
-      console.log("DATAuoo", data.loginUser.token)
       setItem(data.loginUser.token, "auth_token")
       dispatch({ type: 'LOGIN', payload: { user: data.loginUser.userData } })
-      navigate("/");
+      if (data.loginUser.requiresPasswordChange) {
+        navigate("/change-password", { replace: true });
+      } else {
+        navigate("/");
+      }
     }
-  }, [data])
+  }, [data, error, loading, dispatch, navigate]);
 
   return (
     <div className="auth-container">

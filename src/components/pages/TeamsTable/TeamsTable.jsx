@@ -10,7 +10,7 @@ import Paper from '@mui/material/Paper';
 import {CAPTAIN} from '../../../Constants/index.js'
 import ExpandableTable from "../../UtilityComponents/ExpandableTable";
 
-const TeamsTable = ({handleRevertBuy, teamCalc, currentBid, currentAuction}) => {
+const TeamsTable = ({handleRevertBuy, teamCalc, currentBid, selectedPlayer, currentAuction}) => {
   let rows = currentAuction.auctionDetails.auctionTeams.map(team => {
     let captainData = team.teamPlayers.find(e => e.role.includes("Captain"))
     let totalSpent = team.teamPlayers.reduce((total, num) => {
@@ -37,7 +37,7 @@ const TeamsTable = ({handleRevertBuy, teamCalc, currentBid, currentAuction}) => 
   })
   return (
     <div className="teamsTableWrapper">
-      <ExpandableTable handleRevertBuy={handleRevertBuy} teamCalc={teamCalc} intialRows={rows} currentAuction={currentAuction} currentBid={currentBid}/>
+      <ExpandableTable handleRevertBuy={handleRevertBuy} teamCalc={teamCalc} intialRows={rows} currentAuction={currentAuction} currentBid={currentBid} selectedPlayer={selectedPlayer}/>
     </div>
   )
 }

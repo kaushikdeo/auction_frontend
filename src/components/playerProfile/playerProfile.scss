@@ -197,3 +197,23 @@ $accent-green: #059669; // Emerald 600
     border-radius: 50%;
     margin-bottom: 16px;
 }
+
+.profile-card--waiting {
+    padding: 32px 24px;
+    text-align: center;
+    border: 1px dashed #3f3f46;
+    border-radius: 8px;
+    width: 100%;
+
+    h4, p {
+        color: $text-secondary;
+        margin: 0 0 8px;
+        font-weight: 500;
+    }
+}
+
+.profile-card__no-stats {
+    color: $text-secondary;
+    font-size: 0.9rem;
+    margin-top: 12px;
+}

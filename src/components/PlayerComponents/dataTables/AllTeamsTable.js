@@ -8,8 +8,13 @@ import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
 import { Button } from "@mui/material";
 import { StyledTableRow, StyledTableCell } from '../../Common/StylizedTableRow';
+import { convertNumbers } from '../../../utils/utility';
+import {
+  resolveMaxPlayersPerTeam,
+  teamWalletSummary,
+} from '../../../utils/auctionRulesPreview';
 
-const AllTeamsTable = ({soldPlayers, allTeamPlayerData, walletBal}) => {
+const AllTeamsTable = ({soldPlayers, allTeamPlayerData, walletBal, currentAuction}) => {
   console.log("SOLDPLAYERRAGHVGHSXB", walletBal);
 const [searchInput, setSearchInput] = useState('');
 const [fetchedSoldPlayers, setFetchedSoldPlayers] = useState(soldPlayers);
@@ -27,19 +32,29 @@ const [fetchedSoldPlayers, setFetchedSoldPlayers] = useState(soldPlayers);
 // })
 
 // TODO: NEW LOGIC
-  let allTeamArrays = allTeamPlayerData.map(tl => {
-    // {teamName: 'Test1', teamMates: 1, total: 0}
-    let total = 0;
-    tl?.teamPlayers.map(tp => {
-      total = total + tp.soldFor;
-    })
+  const maxPicksPerTeam = resolveMaxPlayersPerTeam({
+    poolSize: currentAuction?.players?.length,
+    teamCount: currentAuction?.teams?.length,
+    maxPlayersPerTeam: currentAuction?.maxPlayersPerTeam,
+  });
+  const minimumBid = currentAuction?.minimumBid ?? 0;
+
+  let allTeamArrays = allTeamPlayerData.map((tl) => {
+    const summary = teamWalletSummary({
+      bucketWalletBalance: walletBal,
+      teamPlayers: tl?.teamPlayers,
+      maxPicksPerTeam,
+      minimumBid,
+    });
     return {
-      teamName: tl?.team?.teamName, 
-      teamMates: tl?.teamPlayers.length, 
-      balance: total,
-      total: walletBal-total
-    }
-  })
+      teamName: tl?.team?.teamName,
+      auctionPicks: summary.nonCaptainBought,
+      balance: summary.spent,
+      purseLeft: summary.purseLeft,
+      minPurseForOpenPicks: summary.minPurseForOpenPicks,
+      shortfall: summary.shortfallVsMinCompletion,
+    };
+  });
 // TODO: NEW LOGIC
 
   useEffect(() => {
@@ -53,8 +68,9 @@ const [fetchedSoldPlayers, setFetchedSoldPlayers] = useState(soldPlayers);
           <TableRow>
             <StyledTableCell style={{fontSize: 12}}><b>{`Team Name (${allTeamArrays.length})`}</b></StyledTableCell>
             <StyledTableCell style={{fontSize: 12}}><b>{`Total Spent`}</b></StyledTableCell>
-            <StyledTableCell style={{fontSize: 12}}><b>{`Balance Amount`}</b></StyledTableCell>
-            <StyledTableCell style={{fontSize: 12}} align="right"><b>Players Bought</b></StyledTableCell>
+            <StyledTableCell style={{fontSize: 12}}><b>Purse left</b></StyledTableCell>
+            <StyledTableCell style={{fontSize: 12}}><b>Min purse for open picks</b></StyledTableCell>
+            <StyledTableCell style={{fontSize: 12}} align="right"><b>Auction picks</b></StyledTableCell>
           </TableRow>
         </TableHead>
         <TableBody>
@@ -68,9 +84,25 @@ const [fetchedSoldPlayers, setFetchedSoldPlayers] = useState(soldPlayers);
               <StyledTableCell style={{fontSize: 12}} component="th" scope="row">
                 {row.teamName}
               </StyledTableCell>
-              <StyledTableCell style={{fontSize: 12}} align="center">{row.balance}</StyledTableCell>
-              <StyledTableCell style={{fontSize: 12}} align="center">{row.total}</StyledTableCell>
-              <StyledTableCell style={{fontSize: 12}} align="center">{row.teamMates}</StyledTableCell>
+              <StyledTableCell style={{fontSize: 12}} align="center">{convertNumbers(row.balance)}</StyledTableCell>
+              <StyledTableCell
+                style={{
+                  fontSize: 12,
+                  color: row.shortfall > 0 ? "#f87171" : undefined,
+                }}
+                align="center"
+              >
+                {convertNumbers(row.purseLeft)}
+                {row.shortfall > 0
+                  ? ` (${convertNumbers(row.shortfall)} short vs min ${convertNumbers(row.minPurseForOpenPicks)})`
+                  : ""}
+              </StyledTableCell>
+              <StyledTableCell style={{fontSize: 12}} align="center">
+                {row.minPurseForOpenPicks > 0
+                  ? convertNumbers(row.minPurseForOpenPicks)
+                  : "—"}
+              </StyledTableCell>
+              <StyledTableCell style={{fontSize: 12}} align="center">{row.auctionPicks}</StyledTableCell>
             </StyledTableRow>
           )})}
         </TableBody>

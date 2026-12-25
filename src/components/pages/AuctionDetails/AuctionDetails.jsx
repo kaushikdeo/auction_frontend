@@ -1,12 +1,12 @@
 import React, {memo} from "react";
 import './auctionDetails.scss'
-import TeamsTable from "../TeamsTable/TeamsTable";
+import BoughtPlayersTable from "../BucketPlayersTable/BoughtPlayersTable";
 import BucketPlayerTable from "../BucketPlayersTable/BucketPlayerTable";
 import UnallocatedplayerTable from "../BucketPlayersTable/UnallocatedplayerTable";
 import { Divider } from "antd";
 import { UserDeleteOutlined } from "@ant-design/icons"
 
-const AuctionDetails = ({selectPlayer, isRandomSelection, handleRevertBuy, teamCalc, currentBid, boughtPlayers, currentAuction,showDrawer, currentPlayers, handleDrawerSelectedPlayer}) => {
+const AuctionDetails = ({selectPlayer, isRandomSelection, boughtPlayers, currentAuction, showDrawer, handleDrawerSelectedPlayer, handleRevertBuy}) => {
     console.log("askjxnakjsnxkjasx", currentAuction.teams.length);
     return (
         <div className="auctionDetailsWidget">
@@ -20,9 +20,8 @@ const AuctionDetails = ({selectPlayer, isRandomSelection, handleRevertBuy, teamC
             </div>
         </div>
         <div className="right">
-            <span className="title">{`Team Details (${currentAuction.teams.length})`}</span>
-            <div className="featuredRight">
-                <TeamsTable handleRevertBuy={handleRevertBuy} teamCalc={teamCalc} currentBid={currentBid} currentAuction={currentAuction}/>
+            <div className="featuredRight soldPlayersPanel">
+                <BoughtPlayersTable currentAuction={currentAuction} handleRevertBuy={handleRevertBuy} />
             </div>
         </div>
     </div>

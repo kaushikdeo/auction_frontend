@@ -18,7 +18,7 @@
 
 **Local Mongo:** standalone `mongod` cannot use multi-document transactions; `addNewAuction` falls back to non-transactional writes (see `auction_backend/src/utils/mongoTransaction.ts`). Real errors are returned in GraphQL `errors`, not as `null` on `Mutation.addNewAuction`.
 
-**Create Auction:** single validation pass before `addNewAuction` — required basics, end after start, optional `walletBalDifference` (when set must be &lt; `bucketWalletBalance`), ≥1 team, ≥1 player in pool (matches server expectations). Toast first error and do not call the mutation if invalid.
+**Create Auction:** single validation pass before `addNewAuction` — required basics (including minimum bid and bid step &gt; 0), end after start, optional `walletBalDifference` (when set must be &lt; `bucketWalletBalance`), optional per-team initial wallet on Teams step (when set must be &gt; 0), ≥1 team, ≥1 player in pool (matches server expectations). Toast first error and do not call the mutation if invalid.
 
 ## Roster vs tournament pool
 
@@ -36,7 +36,8 @@ Do not import Master spreadsheets on the wizard Players step — use Connections
 ## Teams
 
 - Captains are stored on Team docs and pre-placed on the floor roster as sold at 0 (backend `addNewAuction`).
-- Teams Excel: `teams-template.xlsx` via `parseTeamsExcel.js`.
+- Teams Excel: `teams-template.xlsx` via `parseTeamsExcel.js`. Optional **Initial Wallet Balance** column; blank uses auction default from step 0.
+- Teams table: optional **Initial Wallet** per row (same override semantics). See [`Per_Team_Initial_Wallet.md`](./Per_Team_Initial_Wallet.md).
 
 ## After create
 
@@ -46,3 +47,4 @@ Navigates to `/auctioneerDashboard`. Configure viewers and open floor from the d
 
 - [`Players_Excel_Upload.md`](./Players_Excel_Upload.md)
 - [`Auction_Soft_Delete.md`](./Auction_Soft_Delete.md)
+- [`Per_Team_Initial_Wallet.md`](./Per_Team_Initial_Wallet.md)

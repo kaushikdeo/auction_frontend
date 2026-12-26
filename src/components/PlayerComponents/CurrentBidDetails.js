@@ -7,6 +7,7 @@ import {
   findAuctionTeamForCaptainUser,
   maxAffordableBidForTeam,
   resolveMaxPlayersPerTeam,
+  resolveTeamWalletBalance,
   teamCannotAffordAsk,
   teamWalletSummary,
 } from "../../utils/auctionRulesPreview";
@@ -25,8 +26,12 @@ const CurrentBidDetails = ({ currentBid, currentAuction, selectedPlayer }) => {
       teamCount: currentAuction.teams?.length,
       maxPlayersPerTeam: currentAuction.maxPlayersPerTeam,
     });
+    const resolvedWalletBalance = resolveTeamWalletBalance(
+      currentTeam,
+      currentAuction
+    );
     const wallet = teamWalletSummary({
-      bucketWalletBalance: currentAuction.bucketWalletBalance,
+      resolvedWalletBalance,
       teamPlayers: currentTeam.teamPlayers,
       maxPicksPerTeam: maxPlayersCanBuy,
       minimumBid: currentAuction.minimumBid,
@@ -145,7 +150,7 @@ const CurrentBidDetails = ({ currentBid, currentAuction, selectedPlayer }) => {
             <Grid container spacing={2}>
                 <Grid xs={12}>
                     <div className="number-card number-card-content1">
-                        <h3 className="number-card-number">{convertNumbers(currentAuction.bucketWalletBalance)}</h3>
+                        <h3 className="number-card-number">{convertNumbers(resolvedWalletBalance)}</h3>
                         <div className="number-card-divider"></div>
                         <div className="number-card-dollars">Initial Wallet Balance</div>
                     </div>

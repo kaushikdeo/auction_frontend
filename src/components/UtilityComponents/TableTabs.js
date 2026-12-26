@@ -88,7 +88,6 @@ const TableTabs = ({
         <AllTeamsTable
           soldPlayers={soldPlayers}
           allTeamPlayerData={allTeamPlayerData}
-          walletBal={currentAuction?.bucketWalletBalance}
           currentAuction={currentAuction}
         />
       </CustomTabPanel>

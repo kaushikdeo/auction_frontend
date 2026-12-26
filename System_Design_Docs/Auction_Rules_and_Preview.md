@@ -10,7 +10,8 @@ No step validation gates; **Create Auction** remains on this step (with create-t
 
 | Field | Set in wizard | Used on floor today |
 |-------|----------------|---------------------|
-| `bucketWalletBalance` | Step 0 | Per-team starting purse (`bucketWalletBalance - spent`) |
+| `bucketWalletBalance` | Step 0 | Default per-team starting purse when no team override |
+| `auctionTeams[].initialWalletBalance` | Teams step / create | Resolved starting purse per team (override or default) |
 | `walletBalDifference` | Step 0 (optional, default 0) | Stored; **not referenced** in floor components (when set at create, must be &lt; `bucketWalletBalance`) |
 | `minimumBid` | Step 0 | Opening / floor bid increment baseline |
 | `stepPrice` | Step 0 | Raise/lower bid by this amount (`AuctionCalc.js`) |
@@ -43,7 +44,7 @@ If wizard sets **`maxPlayersPerTeam`**, it is saved on the document but **not ye
 Per team at bid time (simplified):
 
 - **Spent** = sum of `soldFor` on `teamPlayers`.
-- **Purse left** = `bucketWalletBalance - spent` (actual cash remaining — not the same as min purse to finish).
+- **Purse left** = `resolveTeamWalletBalance(team, auction) - spent` where resolved wallet = per-team initial at create if set, else auction `bucketWalletBalance`.
 - **Min purse for open picks** = `picksRemaining × minimumBid` (e.g. 3 picks at 2 L → **6 L** required to complete at base). **Shortfall** when purse left is below that (Hurricanes: 4 L left vs 6 L needed → 2 L short from prior overspend).
 - **Reserve for remaining slots:** keeps `minimumBid` worth of budget for each unfilled non-captain slot (see `allowedMaxBidForCurrentPlayer`, `maxAmountAllowedForBid` in `ExpandableTable.js`).
 - **Can bid:** disabled when current ask exceeds affordable max or squad cap reached (`SingleAuction.js` `canBuy` / `isAllowedToBuyForThisBid`).
@@ -60,7 +61,7 @@ Preview tab (per team, same inputs):
 | Slots per team (floor formula) | `floor(M / N)` |
 | Non-captain picks per team (typical) | `floor(M / N)` (captain not in `players[]`) |
 | **Players to be bought** (UI) | `maxPlayersPerTeam − non‑captain already on squad` (no extra −1) |
-| Starting purse | `bucketWalletBalance` |
+| Starting purse | Per team: stored `initialWalletBalance` or auction `bucketWalletBalance` |
 | Min bid / step | `minimumBid`, `stepPrice` |
 | Example max opening bid (empty squad except captain) | same as `allowedMaxBidForCurrentPlayer` with `playersBought = 0` |
 

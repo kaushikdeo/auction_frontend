@@ -49,6 +49,7 @@
     "test:e2e": "playwright test",
     "test:audit": "playwright test e2e/app-audit.spec.js",
     "test:auction-ui-audit": "playwright test e2e/auction-app-ui-audit.spec.js",
+    "test:per-team-wallet": "playwright test e2e/per-team-wallet.spec.js",
     "test:navigation": "playwright test e2e/navigation-ui.spec.js",
     "test:ui-consistency": "playwright test e2e/ui-consistency.spec.js",
     "test:full-ui-audit": "playwright test e2e/full-site-ui-audit.spec.js e2e/fantasy-ui-audit.spec.js e2e/ui-consistency.spec.js e2e/navigation-ui.spec.js",

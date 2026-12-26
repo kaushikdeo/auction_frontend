@@ -10,6 +10,12 @@ const HEADER_ALIASES = {
     "email",
   ],
   teamDescription: ["team description", "description"],
+  initialWalletBalance: [
+    "initial wallet balance",
+    "initial wallet",
+    "wallet balance",
+    "team wallet",
+  ],
 };
 
 const cellToString = (value) => {
@@ -72,14 +78,18 @@ export const parseTeamsExcel = async (file) => {
     const teamDescription = columns.teamDescription
       ? cellToString(row.getCell(columns.teamDescription).value)
       : "";
+    const initialWalletRaw = columns.initialWalletBalance
+      ? cellToString(row.getCell(columns.initialWalletBalance).value)
+      : "";
 
-    if (!teamName && !captain && !teamDescription) return;
+    if (!teamName && !captain && !teamDescription && !initialWalletRaw) return;
 
     rows.push({
       rowNumber,
       teamName,
       captain,
       teamDescription,
+      initialWalletBalance: initialWalletRaw,
     });
   });
 
@@ -99,6 +109,11 @@ export const downloadTeamsExcelTemplate = async () => {
     { header: "Team Name", key: "teamName", width: 24 },
     { header: "Team Captain Email", key: "captainEmail", width: 32 },
     { header: "Team Description", key: "teamDescription", width: 36 },
+    {
+      header: "Initial Wallet Balance",
+      key: "initialWalletBalance",
+      width: 28,
+    },
   ];
 
   worksheet.getRow(1).font = { bold: true };
@@ -106,6 +121,7 @@ export const downloadTeamsExcelTemplate = async () => {
     teamName: "Team 1",
     captainEmail: "captain@example.com",
     teamDescription: "Optional description",
+    initialWalletBalance: "",
   });
 
   return workbook.xlsx.writeBuffer();

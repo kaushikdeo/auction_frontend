@@ -11,11 +11,11 @@ import { StyledTableRow, StyledTableCell } from '../../Common/StylizedTableRow';
 import { convertNumbers } from '../../../utils/utility';
 import {
   resolveMaxPlayersPerTeam,
+  resolveTeamWalletBalance,
   teamWalletSummary,
 } from '../../../utils/auctionRulesPreview';
 
-const AllTeamsTable = ({soldPlayers, allTeamPlayerData, walletBal, currentAuction}) => {
-  console.log("SOLDPLAYERRAGHVGHSXB", walletBal);
+const AllTeamsTable = ({soldPlayers, allTeamPlayerData, currentAuction}) => {
 const [searchInput, setSearchInput] = useState('');
 const [fetchedSoldPlayers, setFetchedSoldPlayers] = useState(soldPlayers);
 // let reduced = fetchedSoldPlayers.reduce((r, a) => {
@@ -40,8 +40,9 @@ const [fetchedSoldPlayers, setFetchedSoldPlayers] = useState(soldPlayers);
   const minimumBid = currentAuction?.minimumBid ?? 0;
 
   let allTeamArrays = allTeamPlayerData.map((tl) => {
+    const resolvedWalletBalance = resolveTeamWalletBalance(tl, currentAuction);
     const summary = teamWalletSummary({
-      bucketWalletBalance: walletBal,
+      resolvedWalletBalance,
       teamPlayers: tl?.teamPlayers,
       maxPicksPerTeam,
       minimumBid,

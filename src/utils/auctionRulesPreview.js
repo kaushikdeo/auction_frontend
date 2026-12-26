@@ -74,6 +74,58 @@ export function auctionPicksRemaining(maxPicksPerTeam, nonCaptainBought) {
   return Math.max(Number(maxPicksPerTeam) - Number(nonCaptainBought), 0);
 }
 
+export function isTeamWalletOverrideProvided(value) {
+  return value !== null && value !== undefined && value !== "";
+}
+
+/** Same rule at create and on the floor: per-team initial if set, else auction initial. */
+export function resolveTeamWalletBalanceAtCreate(
+  perTeamInitialWallet,
+  auctionInitialWalletBalance
+) {
+  if (!isTeamWalletOverrideProvided(perTeamInitialWallet)) {
+    return Number(auctionInitialWalletBalance) || 0;
+  }
+  const parsed = Number(perTeamInitialWallet);
+  if (Number.isFinite(parsed) && parsed > 0) {
+    return parsed;
+  }
+  return Number(auctionInitialWalletBalance) || 0;
+}
+
+/**
+ * Starting purse for purse-left math.
+ * Uses persisted `auctionTeam.initialWalletBalance` when present (written at create as the resolved value),
+ * otherwise falls back to `auction.bucketWalletBalance` for legacy auctions.
+ */
+export function resolveTeamWalletBalance(auctionTeam, auction) {
+  const stored = auctionTeam?.initialWalletBalance;
+  const parsedStored = Number(stored);
+  if (
+    stored !== null &&
+    stored !== undefined &&
+    Number.isFinite(parsedStored) &&
+    parsedStored > 0
+  ) {
+    return parsedStored;
+  }
+  return resolveTeamWalletBalanceAtCreate(
+    null,
+    auction?.bucketWalletBalance
+  );
+}
+
+/** @deprecated Use resolveTeamWalletBalance */
+export const resolveTeamInitialBalance = resolveTeamWalletBalance;
+
+/** @deprecated Use resolveTeamWalletBalanceAtCreate */
+export function resolveWizardTeamInitialBalance(teamRow, auctionInitialWalletBalance) {
+  return resolveTeamWalletBalanceAtCreate(
+    teamRow?.initialWalletBalance,
+    auctionInitialWalletBalance
+  );
+}
+
 /** Highest bid this team can pay now while reserving minimum for every remaining auction pick. */
 export function maxAffordableBidForTeam({
   balance,
@@ -97,24 +149,30 @@ export function minimumPurseForOpenPicks(picksRemaining, minimumBid) {
 }
 
 export function teamWalletSummary({
+  resolvedWalletBalance,
+  startingPurse,
   bucketWalletBalance,
   teamPlayers,
   maxPicksPerTeam,
   minimumBid,
 }) {
+  const initialPurse =
+    Number(resolvedWalletBalance ?? startingPurse ?? bucketWalletBalance) || 0;
   const spent = (teamPlayers ?? []).reduce(
     (total, tp) => total + (Number(tp?.soldFor) || 0),
     0
   );
   const nonCaptainBought = nonCaptainPlayersOnTeam(teamPlayers);
   const picksRemaining = auctionPicksRemaining(maxPicksPerTeam, nonCaptainBought);
-  const purseLeft = Number(bucketWalletBalance) - spent;
+  const purseLeft = initialPurse - spent;
   const minPurseForOpenPicks = minimumPurseForOpenPicks(
     picksRemaining,
     minimumBid
   );
   const shortfallVsMinCompletion = Math.max(minPurseForOpenPicks - purseLeft, 0);
   return {
+    resolvedWalletBalance: initialPurse,
+    startingPurse: initialPurse,
     spent,
     nonCaptainBought,
     picksRemaining,
@@ -281,17 +339,33 @@ export function computeAuctionPreview({
   }
   const wallet = Number(bucketWalletBalance);
   const minBid = Number(minimumBid) || 0;
+  const resolvedPurses = teams.map((t) =>
+    resolveTeamWalletBalanceAtCreate(t.initialWalletBalance, wallet)
+  );
+  const minResolvedPurse =
+    resolvedPurses.length > 0
+      ? Math.min(...resolvedPurses.filter((n) => Number.isFinite(n)))
+      : wallet;
   const allowedMaxBidForCurrentPlayer = maxAffordableBidForTeam({
-    balance: wallet,
+    balance: minResolvedPurse,
     nonCaptainBought: 0,
     maxPicksPerTeam: auctionPicksPerTeam,
     minimumBid: minBid,
   });
+  const allTeamsSamePurse =
+    !teams.length ||
+    teams.every((t) => !isTeamWalletOverrideProvided(t.initialWalletBalance));
 
   const teamRosterRows = teams.map((t, i) => ({
     key: t.teamCaptainUserId || `${t.teamName}-${i}`,
     teamName: t.teamName,
     captain: t.teamCaptain || "—",
+    resolvedWalletBalance: resolveTeamWalletBalanceAtCreate(
+      t.initialWalletBalance,
+      wallet
+    ),
+    startingPurse: resolveTeamWalletBalanceAtCreate(t.initialWalletBalance, wallet),
+    usesDefaultPurse: !isTeamWalletOverrideProvided(t.initialWalletBalance),
     totalSquadSlots: totalSquadSlotsPerTeam,
     auctionPicksAtCreate: auctionPicksPerTeam,
     captainPrePlaced: true,
@@ -305,6 +379,14 @@ export function computeAuctionPreview({
     endDateTime,
     connectionBucket: connectionBucket || null,
     bucketWalletBalance: wallet,
+    defaultStartingPurse: wallet,
+    allTeamsSamePurse,
+    teamStartingPurses: teamRosterRows.map((r) => ({
+      teamName: r.teamName,
+      resolvedWalletBalance: r.resolvedWalletBalance,
+      startingPurse: r.resolvedWalletBalance,
+      usesDefault: r.usesDefaultPurse,
+    })),
     walletBalanceDifference: Number(walletBalanceDifference),
     minimumBid: minBid,
     stepPrice: Number(stepPrice) || 0,

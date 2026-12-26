@@ -27,9 +27,10 @@ import {
 } from "../../../graphql/subscriptions/auctionSubscriptions";
 import dayjs from "dayjs";
 import {
-  nonCaptainPlayersOnTeam,
   resolveMaxPlayersPerTeam,
+  resolveTeamWalletBalance,
   teamCannotAffordAsk,
+  teamWalletSummary,
 } from "../../../utils/auctionRulesPreview";
 import {
   makeRoundRobinPairings,
@@ -440,18 +441,22 @@ const SingleAuction = () => {
         ? currentBid
         : currentAuction.minimumBid;
       let teamsD = allTeamsData.map((team) => {
-        let amountSpent = team.teamPlayers.reduce((total, num) => {
-          return (total += num.soldFor);
-        }, 0);
         let maxPlayersCanBuy = resolveMaxPlayersPerTeam({
           poolSize: currentAuction.players?.length,
           teamCount: currentAuction.teams?.length,
           maxPlayersPerTeam: currentAuction.maxPlayersPerTeam,
         });
-        const nonCaptainBought = nonCaptainPlayersOnTeam(team.teamPlayers);
+        const resolvedWalletBalance = resolveTeamWalletBalance(team, currentAuction);
+        const wallet = teamWalletSummary({
+          resolvedWalletBalance,
+          teamPlayers: team.teamPlayers,
+          maxPicksPerTeam: maxPlayersCanBuy,
+          minimumBid: currentAuction.minimumBid,
+        });
+        const amountSpent = wallet.spent;
+        const nonCaptainBought = wallet.nonCaptainBought;
         const squadFull = nonCaptainBought >= maxPlayersCanBuy;
-        const balance =
-          currentAuction.bucketWalletBalance - amountSpent;
+        const balance = wallet.purseLeft;
         const cannotAffordAsk =
           floorActive &&
           teamCannotAffordAsk({
@@ -482,16 +487,13 @@ const SingleAuction = () => {
             canBuy: squadFull || cannotAffordAsk ? false : true,
             canSellAtCurrentBid:
               !floorActive
-                ? !squadFull &&
-                  amountSpent < currentAuction.bucketWalletBalance
+                ? !squadFull && wallet.purseLeft > 0
                 : !(squadFull || cannotAffordHammer),
             isAllowedToBuyForThisBid:
               !floorActive
-                ? !squadFull &&
-                  amountSpent < currentAuction.bucketWalletBalance
+                ? !squadFull && wallet.purseLeft > 0
                 : !(squadFull || cannotAffordAsk),
-            isBalanceZero:
-              amountSpent >= currentAuction.bucketWalletBalance ? true : false,
+            isBalanceZero: wallet.purseLeft <= 0,
           },
         };
       });

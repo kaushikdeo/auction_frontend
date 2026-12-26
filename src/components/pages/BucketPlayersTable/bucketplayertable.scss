@@ -1,4 +1,6 @@
 /* src/components/pages/BucketPlayersTable/bucketplayertable.scss */
+@import '../../../styles/auctionMuiTables.scss';
+
 $bg-secondary: #18181b; // Zinc 900
 $border-color: #27272a; // Zinc 800
 $text-primary: #f4f4f5; // Zinc 100
@@ -6,100 +8,27 @@ $text-secondary: #a1a1aa; // Zinc 400
 $accent-green: #059669; // Emerald 600
 $accent-gold: #b45309; // Amber 700
 
-.playertableContainer {
+.playertableContainer.auction-mui-table {
     overflow-y: scroll;
     height: 450px;
     display: block;
-    background-color: $bg-secondary;
-    border-radius: 4px;
-    border: 1px solid $border-color;
-    
+
     &::-webkit-scrollbar {
         width: 8px;
     }
     &::-webkit-scrollbar-track {
-        background: $bg-secondary; 
+        background: $bg-secondary;
     }
     &::-webkit-scrollbar-thumb {
-        background: #3f3f46; 
+        background: #3f3f46;
         border-radius: 4px;
     }
 
-    .MuiPaper-root {
-        background-color: transparent !important;
-        box-shadow: none !important;
-        color: $text-primary !important;
-    }
-
-    .MuiTable-root {
-        background-color: transparent !important;
-    }
-
-    .MuiTableCell-root {
-        border-bottom: 1px solid $border-color !important;
-        color: $text-secondary !important;
-        padding: 12px 16px;
-        
-        &.MuiTableCell-head {
-            background-color: #27272a !important; 
-            color: $text-primary !important;
-            font-weight: 600 !important;
-            border-bottom: 1px solid #3f3f46 !important;
-        }
-
-        h6, h6 b {
-            font-weight: 600;
-            font-size: 13px;
-            margin: 0;
-            color: $text-primary;
-        }
-        
-        // Target h4 inside tables
-        h4, h4 b {
-            font-weight: 600;
-            font-size: 13px;
-            margin: 0;
-            color: $text-primary;
-        }
-    }
-
-    .MuiTableRow-root {
-        &:hover {
-            background-color: rgba(255, 255, 255, 0.03) !important;
-        }
-    }
-
-    .tableCellStyle {
-        font-size: 13px !important;
-        color: $text-primary !important;
-        
-        b {
-             color: $text-primary !important;
-        }
-    }
-    
-    .MuiButton-contained {
-        background-color: #27272a;
+    h6, h6 b, h4, h4 b {
+        font-weight: 600;
+        font-size: 13px;
+        margin: 0;
         color: $text-primary;
-        box-shadow: none;
-        border: 1px solid $border-color;
-        text-transform: uppercase;
-        font-size: 11px;
-        letter-spacing: 0.05em;
-        font-weight: 600;
-        
-        &:hover {
-            background-color: $accent-green;
-            border-color: $accent-green;
-            color: white;
-        }
-    }
-
-    .MuiAvatar-root {
-        background-color: #3f3f46 !important;
-        color: $text-primary !important;
-        font-size: 14px;
-        font-weight: 600;
     }
 }
 

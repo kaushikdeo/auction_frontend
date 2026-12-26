@@ -12,6 +12,11 @@ $border-color: #3f3f46; // Zinc 700
         min-height: 48px;
     }
 
+    .MuiButton-contained {
+        min-height: 40px;
+        padding: 8px 12px;
+    }
+
     .MuiTab-root {
         color: $text-secondary !important;
         font-family: 'Inter', system-ui, sans-serif;
@@ -21,6 +26,7 @@ $border-color: #3f3f46; // Zinc 700
         font-size: 13px;
         transition: color 0.2s;
         min-height: 48px;
+        min-width: 44px;
         padding: 12px 16px;
 
         &:hover {

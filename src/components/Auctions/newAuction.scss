@@ -744,6 +744,16 @@ $success-color: #10b981; // Emerald 500
     }
 }
 
+.newAuctionContainer--in-shell {
+    .ant-table-tbody > tr.ant-table-placeholder > td {
+        background: $card-bg !important;
+    }
+
+    .ant-empty-description {
+        color: $text-secondary !important;
+    }
+}
+
 // Media Query for overall container responsiveness
 @media (max-width: 768px) {
     .newAuctionContainer {

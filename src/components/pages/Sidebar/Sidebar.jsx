@@ -22,7 +22,7 @@ const SideBar = () => {
 
     return (
         <div className="sidebar">
-            <div className="top"><span className="logo">Fantasy Hammer</span></div>
+            <div className="top"><span className="sidebar-brand">Fantasy Hammer</span></div>
             <div className="center">
                 <div className="menu-group">
                     <span className="title">MAIN</span>

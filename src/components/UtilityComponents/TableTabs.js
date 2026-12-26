@@ -53,6 +53,17 @@ const TableTabs = ({
 }) => {
   console.log("asjnkjasnxkjansxkjansxkjansx", currentAuction);
   const [value, setValue] = React.useState(0);
+  const [narrow, setNarrow] = React.useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches
+  );
+
+  React.useEffect(() => {
+    const mq = window.matchMedia('(max-width: 768px)');
+    const onChange = () => setNarrow(mq.matches);
+    onChange();
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   const handleChange = (event, newValue) => {
     console.log("newValue", newValue)
@@ -60,14 +71,14 @@ const TableTabs = ({
   };
 
   return (
-    <Box className="table-tabs-wrapper">
+    <Box className="table-tabs-wrapper auction-captain-tables">
       <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
         <Tabs value={value} onChange={handleChange} variant="scrollable" scrollButtons="auto" aria-label="basic tabs example">
-          <Tab label={`Player Bucket`} />
+          <Tab label={narrow ? 'Pool' : 'Player Bucket'} />
           <Tab label="Teams" />
-          <Tab label="My Team" />
-          <Tab label="Unsold Players" />
-          <Tab label="Players Sold" />
+          <Tab label={narrow ? 'Mine' : 'My Team'} />
+          <Tab label={narrow ? 'Unsold' : 'Unsold Players'} />
+          <Tab label={narrow ? 'Sold' : 'Players Sold'} />
         </Tabs>
       </Box>
       <CustomTabPanel value={value} index={0}>

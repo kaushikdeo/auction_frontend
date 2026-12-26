@@ -1,0 +1,40 @@
+.mobile-nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: 12px;
+  border-radius: 8px;
+  border: 1px solid #3a3a3a;
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  cursor: pointer;
+  flex-shrink: 0;
+
+  @media (max-width: 768px) {
+    display: inline-flex;
+  }
+}
+
+.mobile-nav-backdrop {
+  display: none;
+
+  @media (max-width: 768px) {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 99;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-sidebar.is-open {
+    transform: translateX(0) !important;
+  }
+
+  .header-content {
+    align-items: center;
+  }
+}

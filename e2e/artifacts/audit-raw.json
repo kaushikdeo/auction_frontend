@@ -13,7 +13,7 @@
       "bodyPreview": "FANTASY HAMMER\n\nAuthorized Access Only\n\nLOG IN\nNew to the league?Apply for access",
       "role": "public",
       "screenshot": "/Users/kaushikdeo/Documents/auction/auction_frontend/e2e/artifacts/screenshots/public-login-1440.png",
-      "at": "2026-12-25T11:32:45.341Z"
+      "at": "2026-12-26T07:54:09.547Z"
     },
     {
       "label": "/register",
@@ -28,7 +28,7 @@
       "bodyPreview": "FANTASY HAMMER\n\nNew Manager Registration\n\nREGISTER\nAlready have an account?Sign in",
       "role": "public",
       "screenshot": "/Users/kaushikdeo/Documents/auction/auction_frontend/e2e/artifacts/screenshots/public-register-1440.png",
-      "at": "2026-12-25T11:32:47.132Z"
+      "at": "2026-12-26T07:54:11.364Z"
     },
     {
       "label": "/role",
@@ -40,10 +40,10 @@
       "pageErrors": [],
       "failedRequests": [],
       "stuckLoading": false,
-      "bodyPreview": "FANTASY HAMMER\n\nEXECUTIVE AUCTION ENGINE\n\nAuctioneer\n\nConduct auctions, manage bids, and control the floor.\n\nTeam Captain\n\nTrack wallet, roster, and live asks. The auctioneer runs bidding on the floor.\n\nViewer\n\nMonitor auction progress and analyze team compositions.",
+      "bodyPreview": "FANTASY HAMMER\n\nEXECUTIVE AUCTION ENGINE\n\nAuctioneer\n\nConduct auctions, manage bids, and control the floor.\n\nTeam Captain\n\nTrack wallet, roster, and live asks. The auctioneer runs bidding on the floor.\n\nViewer\n\nMonitor auction progress and analyze team compositions.\n\nFantasy League\n\nSeason and match predictions, leaderboards, and organiser tools.",
       "role": "auctioneer",
       "screenshot": "/Users/kaushikdeo/Documents/auction/auction_frontend/e2e/artifacts/screenshots/auctioneer-role-1440.png",
-      "at": "2026-12-25T11:32:53.613Z"
+      "at": "2026-12-26T07:54:17.984Z"
     },
     {
       "label": "/connections",
@@ -55,10 +55,10 @@
       "pageErrors": [],
       "failedRequests": [],
       "stuckLoading": false,
-      "bodyPreview": "FANTASY HAMMER\nAuctions\nNew Auction\nConnections\nProfile\nLogout\nYour Connections\n\nSearch, import, and organize players by bucket\n\nKaushik Deo\nK\nAdd by email\n0\nImport from Excel (Master sheet)\nTarget bucket\nRefresh list\n\nDrop .xlsx here or click to upload\n\nAll connections (72)\nALL\n\tName\tEmail\tRole\tBuckets\tActions\n\tAarav Singh\t1fh@gmail.com\t\tapl26\t\n\n\tAarush Deokar\t2fh@gmail.com\t\tapl26\t\n\n\tAbhijit Surv",
+      "bodyPreview": "FANTASY HAMMER\nAuctions\nNew Auction\nConnections\nFantasy League\nProfile\nLogout\nYour Connections\n\nPrepare roster for auctions — one pool, many buckets\n\nKaushik Deo\nK\nAdd by email\nAdd individual to bucket\n\nFind an existing user by email and tag them for a bucket (merges if they are already in your pool).\n\nPoolA\nFind user\nBuckets\nAdd bucket\nAPL 6\nWomens BPL 2025\nImport from Excel (Master sheet)\nDownlo",
       "role": "auctioneer",
       "screenshot": "/Users/kaushikdeo/Documents/auction/auction_frontend/e2e/artifacts/screenshots/auctioneer-connections-1440.png",
-      "at": "2026-12-25T11:32:55.313Z"
+      "at": "2026-12-26T07:54:19.821Z"
     },
     {
       "label": "/auctioneerDashboard",
@@ -70,10 +70,10 @@
       "pageErrors": [],
       "failedRequests": [],
       "stuckLoading": false,
-      "bodyPreview": "FANTASY HAMMER\nAuctions\nNew Auction\nConnections\nProfile\nLogout\nAuctioneer Dashboard\n\nManage auction lifecycle\n\nKaushik Deo\nK\nCURRENT AUCTIONS\nPAST AUCTIONS\n4 JAN 26 - 10:00 PM\nAPL SEASON 5\nCREATOR\nKaushik Deo\nSPORT\nBox Cricket\nVENUE\nAryavarta Complex\n25 DEC 26 - 3:53 PM\nPLAYWRIGHT AUDIT 1798194205740\nCREATOR\nKaushik Deo\nSPORT\nCricket\nVENUE\nAudit Ground\n25 DEC 26 - 3:54 PM\nPLAYWRIGHT AUDIT 17981942",
+      "bodyPreview": "FANTASY HAMMER\nAuctions\nNew Auction\nConnections\nFantasy League\nProfile\nLogout\nAuctioneer Dashboard\n\nManage auction lifecycle\n\nKaushik Deo\nK\nCURRENT AUCTIONS\nPAST AUCTIONS\nFL\n25 DEC 26 - 6:58 PM\nAPL 6\nCREATOR\nKaushik Deo\nSPORT\nbox cricket\nVENUE\nAryavarta CHS\nFL\n25 DEC 26 - 8:26 PM\nAPL 06 TEST\nCREATOR\nKaushik Deo\nSPORT\nbox cricket\nVENUE\nAryavarta CHS",
       "role": "auctioneer",
       "screenshot": "/Users/kaushikdeo/Documents/auction/auction_frontend/e2e/artifacts/screenshots/auctioneer-auctioneerdashboard-1440.png",
-      "at": "2026-12-25T11:32:57.138Z"
+      "at": "2026-12-26T07:54:21.495Z"
     },
     {
       "label": "/newAuction",
@@ -81,14 +81,16 @@
       "viewport": "1440x900",
       "url": "http://localhost:3000/newAuction",
       "title": "The Fantasy Hammer",
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Warning: %s is deprecated in StrictMode. %s was passed an instance of %s which is inside StrictMode. Instead, add a ref directly to the element you want to reference. Learn more about using refs safely here: https://reactjs.org/link/strict-mode-find-node%s findDOMNode findDOMNode DomWrapper \n    at div\n    at http://localhost:3000/static/js/bundle.js:161906:18\n    at http://localhost:3000/static/js/bundle.js:162995:18\n    at InternalSelect (http://localhost:3000/static/js/bundle.js:83085:18)\n    at http://localhost:3000/static/js/bundle.js:53979:24\n    at DomWrapper (http://localhost:3000/static/js/bundle.js:161576:90)\n    at SingleObserver (http://localhost:3000/static/js/bundle.js:161620:24)\n    at ResizeObserver (http://localhost:3000/static/js/bundle.js:161758:24)\n    at http://localhost:3000/static/js/bundle.js:54823:34\n    at Tooltip (http://localhost:3000/static/js/bundle.js:170638:32)\n    at http://localhost:3000/static/js/bundle.js:94992:16\n    at div\n    at div\n    at div\n    at div\n    at div\n    at div\n    at div\n    at div\n    at main\n    at http://localhost:3000/static/js/bundle.js:74810:18\n    at Content\n    at AuctioneerLayout (http://localhost:3000/static/js/bundle.js:4215:3)\n    at NewAuction (http://localhost:3000/static/js/bundle.js:659:76)\n    at RenderedRoute (http://localhost:3000/static/js/bundle.js:236771:5)\n    at Outlet (http://localhost:3000/static/js/bundle.js:237309:26)\n    at PrivateRoutes (http://localhost:3000/static/js/bundle.js:15731:76)\n    at RenderedRoute (http://localhost:3000/static/js/bundle.js:236771:5)\n    at Routes (http://localhost:3000/static/js/bundle.js:237392:5)\n    at Navigation\n    at App\n    at Router (http://localhost:3000/static/js/bundle.js:237330:15)\n    at BrowserRouter (http://localhost:3000/static/js/bundle.js:235381:5)\n    at AuthContextProvider (http://localhost:3000/static/js/bundle.js:235:3)\n    at ApolloProvider (http://localhost:3000/static/js/bundle.js:274329:19)\n    at LoggingProvider (http://localhost:3000/static/js/bundle.js:26519:3)"
+      ],
       "pageErrors": [],
       "failedRequests": [],
       "stuckLoading": false,
-      "bodyPreview": "FANTASY HAMMER\nAuctions\nNew Auction\nConnections\nProfile\nLogout\nCreate auction\n\nStep 1 of 3 — Basic details\n\nKaushik Deo\nK\nBasic Details\nTeams\nPlayers\nNEW AUCTION FORM\nSHOW PLAYER STATS\nBASIC AUCTION DETAILS\nAUCTION CALCULATION DETAILS\nAUCTION DURATION DETAILS",
+      "bodyPreview": "FANTASY HAMMER\nAuctions\nNew Auction\nConnections\nFantasy League\nProfile\nLogout\nCreate auction\n\nStep 1 of 4 — Basic details\n\nKaushik Deo\nK\nBasic Details\nTeams\nPlayers\nSummary\nNEW AUCTION FORM\nSHOW PLAYER STATS\nBASIC AUCTION DETAILS\nDefault connection bucket\nAUCTION CALCULATION DETAILS\nAUCTION DURATION DETAILS",
       "role": "auctioneer",
       "screenshot": "/Users/kaushikdeo/Documents/auction/auction_frontend/e2e/artifacts/screenshots/auctioneer-newauction-1440.png",
-      "at": "2026-12-25T11:32:58.827Z"
+      "at": "2026-12-26T07:54:23.251Z"
     },
     {
       "label": "/additionalPlayerInfo",
@@ -103,7 +105,7 @@
       "bodyPreview": "Complete player profile\n\nAdd playing details used in auctions and team views.\n\nAge\nGender\nBatting hand\nBowling style\nSave and continue",
       "role": "auctioneer",
       "screenshot": "/Users/kaushikdeo/Documents/auction/auction_frontend/e2e/artifacts/screenshots/auctioneer-additionalplayerinfo-1440.png",
-      "at": "2026-12-25T11:33:00.501Z"
+      "at": "2026-12-26T07:54:24.937Z"
     },
     {
       "label": "/additionalAuctioneerInfo",
@@ -115,10 +117,10 @@
       "pageErrors": [],
       "failedRequests": [],
       "stuckLoading": false,
-      "bodyPreview": "FANTASY HAMMER\nAuctions\nNew Auction\nConnections\nProfile\nLogout\nAuctioneer profile\n\nAccount details\n\nKaushik Deo\nK\n\nConfirm your account details. You can manage connections and auctions from the dashboard.\n\nAge\nGender\nBatting hand\nBowling style\nSave and continue",
+      "bodyPreview": "FANTASY HAMMER\nAuctions\nNew Auction\nConnections\nFantasy League\nProfile\nLogout\nAuctioneer profile\n\nAccount details\n\nKaushik Deo\nK\n\nConfirm your account details. You can manage connections and auctions from the dashboard.\n\nAge\nGender\nBatting hand\nBowling style\nSave and continue",
       "role": "auctioneer",
       "screenshot": "/Users/kaushikdeo/Documents/auction/auction_frontend/e2e/artifacts/screenshots/auctioneer-additionalauctioneerinfo-1440.png",
-      "at": "2026-12-25T11:33:02.193Z"
+      "at": "2026-12-26T07:54:26.647Z"
     },
     {
       "label": "/connections",
@@ -130,73 +132,25 @@
       "pageErrors": [],
       "failedRequests": [],
       "stuckLoading": false,
-      "bodyPreview": "FANTASY HAMMER\nAuctions\nNew Auction\nConnections\nProfile\nLogout\nYour Connections\n\nSearch, import, and organize players by bucket\n\nK\nAdd by email\n0\nImport from Excel (Master sheet)\nTarget bucket\nRefresh list\n\nDrop .xlsx here or click to upload\n\nAll connections (72)\nALL\n\tName\tEmail\tRole\tBuckets\tActions\n\tAarav Singh\t1fh@gmail.com\t\tapl26\t\n\n\tAarush Deokar\t2fh@gmail.com\t\tapl26\t\n\n\tAbhijit Surve\t3fh@gmail.",
+      "bodyPreview": "FANTASY HAMMER\nAuctions\nNew Auction\nConnections\nFantasy League\nProfile\nLogout\nYour Connections\n\nPrepare roster for auctions — one pool, many buckets\n\nK\nAdd by email\nAdd individual to bucket\n\nFind an existing user by email and tag them for a bucket (merges if they are already in your pool).\n\nPoolA\nFind user\nBuckets\nAdd bucket\nAPL 6\nWomens BPL 2025\nImport from Excel (Master sheet)\nDownload template\n",
       "role": "auctioneer",
       "screenshot": "/Users/kaushikdeo/Documents/auction/auction_frontend/e2e/artifacts/screenshots/auctioneer-connections-390.png",
-      "at": "2026-12-25T11:33:03.842Z"
-    },
-    {
-      "label": "/playerDashboard",
-      "route": "/playerDashboard",
-      "viewport": "1440x900",
-      "url": "http://localhost:3000/playerDashboard",
-      "title": "The Fantasy Hammer",
-      "consoleErrors": [],
-      "pageErrors": [],
-      "failedRequests": [],
-      "stuckLoading": false,
-      "bodyPreview": "FANTASY HAMMER\nMAIN\nDashboard\nYOUR TEAMS\nMy Teams\nACCOUNT\nLogout\nPlayer Dashboard\nWelcome, Aarav Singh\nCurrent Auctions\nAPL SEASON 5\nBOX CRICKET\nStart Time\n25 Dec 26 - 5:04 pm\nVenue\nAryavarta Complex\nCreator\nKaushik Deo\nActive\nPLAYWRIGHT AUDIT 1798194205740\nCRICKET\nStart Time\n25 Dec 26 - 5:04 pm\nVenue\nAudit Ground\nCreator\nKaushik Deo\nActive\nPLAYWRIGHT AUDIT 1798194295222\nCRICKET\nStart Time\n25 Dec ",
-      "role": "bidder",
-      "screenshot": "/Users/kaushikdeo/Documents/auction/auction_frontend/e2e/artifacts/screenshots/bidder-playerdashboard-1440.png",
-      "at": "2026-12-25T11:34:02.929Z"
-    },
-    {
-      "label": "/viewerAuctionList",
-      "route": "/viewerAuctionList",
-      "viewport": "1440x900",
-      "url": "http://localhost:3000/viewerAuctionList",
-      "title": "The Fantasy Hammer",
-      "consoleErrors": [],
-      "pageErrors": [],
-      "failedRequests": [],
-      "stuckLoading": false,
-      "bodyPreview": "FANTASY HAMMER\nAuctions\nLogout\nViewer Dashboard\n\nView available auctions\n\nAbhijit Surve\nA\nCURRENT AUCTIONS\nPAST AUCTIONS\nNo current auctions",
-      "role": "viewer",
-      "screenshot": "/Users/kaushikdeo/Documents/auction/auction_frontend/e2e/artifacts/screenshots/viewer-viewerauctionlist-1440.png",
-      "at": "2026-12-25T11:34:09.775Z"
-    },
-    {
-      "label": "/viewerAuction/41dc9312-f96d-497a-8225-b7662e62b680",
-      "route": "/viewerAuction/41dc9312-f96d-497a-8225-b7662e62b680",
-      "viewport": "390x844",
-      "url": "http://localhost:3000/viewerAuction/41dc9312-f96d-497a-8225-b7662e62b680",
-      "title": "The Fantasy Hammer",
-      "consoleErrors": [],
-      "pageErrors": [],
-      "failedRequests": [],
-      "stuckLoading": false,
-      "bodyPreview": "FANTASY HAMMER\nAuctions\nLogout\nPlaywright Audit 1798198384227\n\nLive auction view\n\nA\n← Auction list\nCURRENT BID\n0\nWaiting For Auctioneer\nTo Select A New Player\n...\nTEAMS\nAudit Strikers\nCaptain: Aarav Singh · 1 sold · spent 20\nAudit Warriors\nCaptain: Aarush Deokar · 0 sold · spent 0\nSOLD PLAYERS\nAbhijit Surve\nAudit Strikers · 20",
-      "role": "viewer",
-      "screenshot": "/Users/kaushikdeo/Documents/auction/auction_frontend/e2e/artifacts/screenshots/viewer-viewerauction-41dc9312-f96d-497a-8225-b7662e62b680-390.png",
-      "at": "2026-12-25T11:34:15.561Z"
+      "at": "2026-12-26T07:54:28.437Z"
     }
   ],
-  "bugs": [],
+  "bugs": [
+    {
+      "title": "Audit run failed",
+      "severity": "critical",
+      "detail": "page.waitForURL: Timeout 60000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation to \"**/auctioneerDashboard\" until \"load\"\n============================================================",
+      "at": "2026-12-26T07:55:41.359Z"
+    }
+  ],
   "ui": [],
   "improvements": [],
-  "liveAuction": {
-    "auctionId": "41dc9312-f96d-497a-8225-b7662e62b680",
-    "auctionName": "Playwright Audit 1798198384227",
-    "steps": {
-      "selectPlayer": "ok",
-      "increaseBid": "ok",
-      "sellPlayer": "ok",
-      "unsoldPlayer": "ok",
-      "exportExcel": "clicked"
-    }
-  },
+  "liveAuction": {},
   "meta": {
-    "startedAt": "2026-12-25T11:32:42.552Z",
-    "finishedAt": "2026-12-25T11:34:18.269Z"
+    "startedAt": "2026-12-26T07:54:06.843Z",
+    "finishedAt": "2026-12-26T07:55:41.360Z"
   }
 }

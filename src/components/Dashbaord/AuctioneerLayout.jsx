@@ -1,4 +1,4 @@
-import React, { memo } from "react";
+import React, { memo, useState } from "react";
 import { Layout } from "antd";
 import { useNavigate } from "react-router-dom";
 import { useAuthContext } from "../../hooks/useAuthContext";
@@ -30,9 +30,20 @@ const AuctioneerLayout = ({ activeNav, title, subtitle, children }) => {
     ? user.user.firstName.charAt(0).toUpperCase()
     : "U";
 
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const closeMobileNav = () => setMobileNavOpen(false);
+
   return (
     <Content className="auctioneer-dashboard">
-      <div className="dashboard-sidebar">
+      {mobileNavOpen ? (
+        <button
+          type="button"
+          className="mobile-nav-backdrop"
+          aria-label="Close menu"
+          onClick={closeMobileNav}
+        />
+      ) : null}
+      <div className={`dashboard-sidebar${mobileNavOpen ? " is-open" : ""}`}>
         <div className="sidebar-header">
           <h2 className="sidebar-logo">Fantasy Hammer</h2>
         </div>
@@ -40,7 +51,7 @@ const AuctioneerLayout = ({ activeNav, title, subtitle, children }) => {
           <button
             type="button"
             className={navItemClass("auctions")}
-            onClick={() => navigate("/auctioneerDashboard")}
+            onClick={() => { navigate("/auctioneerDashboard"); closeMobileNav(); }}
           >
             <svg className="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
               <rect x="3" y="3" width="7" height="7" />
@@ -53,7 +64,7 @@ const AuctioneerLayout = ({ activeNav, title, subtitle, children }) => {
           <button
             type="button"
             className={navItemClass("newAuction")}
-            onClick={() => navigate("/newAuction")}
+            onClick={() => { navigate("/newAuction"); closeMobileNav(); }}
           >
             <svg className="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
               <line x1="12" y1="5" x2="12" y2="19" />
@@ -64,7 +75,7 @@ const AuctioneerLayout = ({ activeNav, title, subtitle, children }) => {
           <button
             type="button"
             className={navItemClass("connections")}
-            onClick={() => navigate("/connections")}
+            onClick={() => { navigate("/connections"); closeMobileNav(); }}
           >
             <svg className="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
               <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
@@ -74,13 +85,13 @@ const AuctioneerLayout = ({ activeNav, title, subtitle, children }) => {
             </svg>
             <span>Connections</span>
           </button>
-          <button type="button" className={navItemClass("fantasy")} onClick={() => navigate("/fantasy")}>
+          <button type="button" className={navItemClass("fantasy")} onClick={() => { navigate("/fantasy"); closeMobileNav(); }}>
             <span>Fantasy League</span>
           </button>
           <button
             type="button"
             className={navItemClass("profile")}
-            onClick={() => navigate("/additionalAuctioneerInfo")}
+            onClick={() => { navigate("/additionalAuctioneerInfo"); closeMobileNav(); }}
           >
             <svg className="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
               <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
@@ -102,6 +113,18 @@ const AuctioneerLayout = ({ activeNav, title, subtitle, children }) => {
       <div className="dashboard-main">
         <div className="dashboard-header">
           <div className="header-content">
+            <button
+              type="button"
+              className="mobile-nav-toggle"
+              aria-label="Open menu"
+              onClick={() => setMobileNavOpen(true)}
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                <line x1="4" y1="6" x2="20" y2="6" />
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <line x1="4" y1="18" x2="20" y2="18" />
+              </svg>
+            </button>
             <div>
               <h1 className="header-title">{title}</h1>
               {subtitle ? <p className="header-subtitle">{subtitle}</p> : null}

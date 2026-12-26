@@ -250,6 +250,17 @@ const NewAuction = () => {
   const [teamDescription, setTeamDescription] = useState("");
 
   const [currentStep, setCurrentStep] = useState(0);
+  const [stepsVertical, setStepsVertical] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 768px)');
+    const onChange = () => setStepsVertical(mq.matches);
+    onChange();
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
   const [loggedInUser, setLoggedInUser] = useState(null);
   const [playerBucket, setPlayerBucket] = useState([]);
   const [buckets, setBuckets] = useState('');
@@ -1360,6 +1371,7 @@ const NewAuction = () => {
           <Steps
             current={currentStep}
             className="stepsStyles"
+            direction={stepsVertical ? 'vertical' : 'horizontal'}
             onChange={onStepChange}
             items={[
               {
@@ -1395,7 +1407,7 @@ const NewAuction = () => {
         onCancel={() => setTeamsImportSummary(null)}
         footer={[
           <Button key="close" type="primary" onClick={() => setTeamsImportSummary(null)}>
-            Close
+            Continue
           </Button>,
         ]}
         width={800}

@@ -16,6 +16,7 @@ const HUB_TABS = [
   'Leaderboard',
   'Fan Pulse',
   'Rules',
+  'Organiser',
 ];
 
 const issues = [];
@@ -117,7 +118,12 @@ test.describe('Fantasy League UI audit', () => {
     await auditShell(page, 'hub-overview');
 
     for (const tab of HUB_TABS) {
+      await page.goto(`/fantasy/${SLUG}`);
+      await page.waitForSelector('.afl-root', { timeout: 60000 });
       await page.getByRole('button', { name: tab, exact: true }).click();
+      if (tab === 'Organiser') {
+        await expect(page).toHaveURL(new RegExp(`/fantasy/${SLUG}/admin`));
+      }
       await page.waitForTimeout(400);
       await auditShell(page, `hub-${tab}`);
       const safe = tab.replace(/\s+/g, '-').toLowerCase();

@@ -71,6 +71,24 @@ $accent-gold: #b45309;  // Amber 700
     .MuiGrid2-root {
         // Ensure consistent spacing
     }
+
+    @media (max-width: 768px) {
+        padding: 12px;
+        overflow-x: hidden;
+
+        .homeContainer {
+            padding: 0 8px;
+        }
+
+        .widgets {
+            font-size: 16px !important;
+        }
+
+        .auction-details-header h1 {
+            font-size: 11px;
+            line-height: 1.4;
+        }
+    }
 }
 
 // Auction Details Strip

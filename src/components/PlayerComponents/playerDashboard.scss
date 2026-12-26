@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 @import './playerModal.scss';
+@import '../../styles/dashboardMobileNav.scss';
 
 // Variables
 $bg-dark: #18181b;      // Zinc 900
@@ -20,6 +21,39 @@ $font-family: 'Inter', sans-serif;
   color: $text-primary;
   overflow: hidden;
 
+  .sidebar .sidebar-brand {
+    color: $text-primary;
+    letter-spacing: 0.06em;
+  }
+
+  @media (max-width: 768px) {
+    .sidebar {
+      position: fixed;
+      z-index: 100;
+      height: 100vh;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+    }
+
+    &.nav-open .sidebar {
+      transform: translateX(0);
+    }
+
+    .dashboard-content {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .dashboard-header {
+      padding: 16px;
+      gap: 12px;
+    }
+
+    .dashboard-main {
+      padding: 16px;
+    }
+  }
+
   .dashboard-content {
     flex: 1;
     display: flex;
@@ -32,6 +66,8 @@ $font-family: 'Inter', sans-serif;
       padding: 24px 32px;
       border-bottom: 1px solid $border-color;
       display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
       justify-content: space-between;
       align-items: center;
       background-color: rgba($bg-dark, 0.95);

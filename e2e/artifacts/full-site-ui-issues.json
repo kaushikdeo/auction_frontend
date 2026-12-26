@@ -1,0 +1,273 @@
+{
+  "visited": [
+    {
+      "path": "/",
+      "name": "home",
+      "role": "public",
+      "stuckLoading": false,
+      "horizontalOverflow": false,
+      "reactError": false,
+      "hasAfl": false,
+      "selectDoubleBorder": false,
+      "title": "The Fantasy Hammer"
+    },
+    {
+      "path": "/login",
+      "name": "login",
+      "role": "public",
+      "stuckLoading": false,
+      "horizontalOverflow": false,
+      "reactError": false,
+      "hasAfl": false,
+      "selectDoubleBorder": false,
+      "title": "The Fantasy Hammer"
+    },
+    {
+      "path": "/register",
+      "name": "register",
+      "role": "public",
+      "stuckLoading": false,
+      "horizontalOverflow": false,
+      "reactError": false,
+      "hasAfl": false,
+      "selectDoubleBorder": false,
+      "title": "The Fantasy Hammer"
+    },
+    {
+      "path": "/role",
+      "name": "role-picker",
+      "role": "auctioneer",
+      "stuckLoading": false,
+      "horizontalOverflow": false,
+      "reactError": false,
+      "hasAfl": false,
+      "selectDoubleBorder": false,
+      "title": "The Fantasy Hammer"
+    },
+    {
+      "path": "/auctioneerDashboard",
+      "name": "auctioneer-dashboard",
+      "role": "auctioneer",
+      "stuckLoading": false,
+      "horizontalOverflow": false,
+      "reactError": false,
+      "hasAfl": false,
+      "selectDoubleBorder": false,
+      "title": "The Fantasy Hammer"
+    },
+    {
+      "path": "/connections",
+      "name": "connections",
+      "role": "auctioneer",
+      "stuckLoading": false,
+      "horizontalOverflow": false,
+      "reactError": false,
+      "hasAfl": false,
+      "selectDoubleBorder": false,
+      "title": "The Fantasy Hammer"
+    },
+    {
+      "path": "/newAuction",
+      "name": "new-auction",
+      "role": "auctioneer",
+      "stuckLoading": false,
+      "horizontalOverflow": false,
+      "reactError": false,
+      "hasAfl": false,
+      "selectDoubleBorder": false,
+      "title": "The Fantasy Hammer"
+    },
+    {
+      "path": "/additionalAuctioneerInfo",
+      "name": "auctioneer-profile",
+      "role": "auctioneer",
+      "stuckLoading": false,
+      "horizontalOverflow": false,
+      "reactError": false,
+      "hasAfl": false,
+      "selectDoubleBorder": false,
+      "title": "The Fantasy Hammer"
+    },
+    {
+      "path": "/additionalPlayerInfo",
+      "name": "player-info-stub",
+      "role": "auctioneer",
+      "stuckLoading": false,
+      "horizontalOverflow": false,
+      "reactError": false,
+      "hasAfl": false,
+      "selectDoubleBorder": false,
+      "title": "The Fantasy Hammer"
+    },
+    {
+      "path": "/dashboard",
+      "name": "dashboard",
+      "role": "auctioneer",
+      "stuckLoading": false,
+      "horizontalOverflow": false,
+      "reactError": false,
+      "hasAfl": false,
+      "selectDoubleBorder": false,
+      "title": "The Fantasy Hammer"
+    },
+    {
+      "path": "/fantasy",
+      "name": "fantasy-list",
+      "role": "auctioneer",
+      "stuckLoading": false,
+      "horizontalOverflow": false,
+      "reactError": false,
+      "hasAfl": true,
+      "selectDoubleBorder": false,
+      "title": "The Fantasy Hammer"
+    },
+    {
+      "path": "/fantasy/new",
+      "name": "fantasy-create",
+      "role": "auctioneer",
+      "stuckLoading": false,
+      "horizontalOverflow": false,
+      "reactError": false,
+      "hasAfl": true,
+      "selectDoubleBorder": false,
+      "title": "The Fantasy Hammer"
+    },
+    {
+      "path": "/fantasy/fantasy-cd3d976e",
+      "name": "fantasy-hub-overview",
+      "role": "auctioneer",
+      "stuckLoading": false,
+      "horizontalOverflow": false,
+      "reactError": false,
+      "hasAfl": true,
+      "selectDoubleBorder": false,
+      "title": "The Fantasy Hammer"
+    },
+    {
+      "path": "/fantasy/fantasy-cd3d976e",
+      "name": "fantasy-tab-Round 1",
+      "role": "auctioneer",
+      "stuckLoading": false,
+      "horizontalOverflow": false,
+      "reactError": false,
+      "hasAfl": true,
+      "selectDoubleBorder": false,
+      "title": "The Fantasy Hammer"
+    },
+    {
+      "path": "/fantasy/fantasy-cd3d976e",
+      "name": "fantasy-tab-My Dugout",
+      "role": "auctioneer",
+      "stuckLoading": false,
+      "horizontalOverflow": false,
+      "reactError": false,
+      "hasAfl": true,
+      "selectDoubleBorder": false,
+      "title": "The Fantasy Hammer"
+    },
+    {
+      "path": "/fantasy/fantasy-cd3d976e",
+      "name": "fantasy-tab-Match centre",
+      "role": "auctioneer",
+      "stuckLoading": false,
+      "horizontalOverflow": false,
+      "reactError": false,
+      "hasAfl": true,
+      "selectDoubleBorder": false,
+      "title": "The Fantasy Hammer"
+    },
+    {
+      "path": "/fantasy/fantasy-cd3d976e",
+      "name": "fantasy-tab-Squads",
+      "role": "auctioneer",
+      "stuckLoading": false,
+      "horizontalOverflow": false,
+      "reactError": false,
+      "hasAfl": true,
+      "selectDoubleBorder": false,
+      "title": "The Fantasy Hammer"
+    },
+    {
+      "path": "/fantasy/fantasy-cd3d976e",
+      "name": "fantasy-tab-Leaderboard",
+      "role": "auctioneer",
+      "stuckLoading": false,
+      "horizontalOverflow": false,
+      "reactError": false,
+      "hasAfl": true,
+      "selectDoubleBorder": false,
+      "title": "The Fantasy Hammer"
+    },
+    {
+      "path": "/fantasy/fantasy-cd3d976e",
+      "name": "fantasy-tab-Fan Pulse",
+      "role": "auctioneer",
+      "stuckLoading": false,
+      "horizontalOverflow": false,
+      "reactError": false,
+      "hasAfl": true,
+      "selectDoubleBorder": false,
+      "title": "The Fantasy Hammer"
+    },
+    {
+      "path": "/fantasy/fantasy-cd3d976e",
+      "name": "fantasy-tab-Rules",
+      "role": "auctioneer",
+      "stuckLoading": false,
+      "horizontalOverflow": false,
+      "reactError": false,
+      "hasAfl": true,
+      "selectDoubleBorder": false,
+      "title": "The Fantasy Hammer"
+    },
+    {
+      "path": "/fantasy/fantasy-cd3d976e",
+      "name": "fantasy-tab-Organiser",
+      "role": "auctioneer",
+      "stuckLoading": false,
+      "horizontalOverflow": false,
+      "reactError": false,
+      "hasAfl": true,
+      "selectDoubleBorder": false,
+      "title": "The Fantasy Hammer"
+    },
+    {
+      "path": "/fantasy/fantasy-cd3d976e/admin",
+      "name": "fantasy-admin",
+      "role": "auctioneer",
+      "stuckLoading": false,
+      "horizontalOverflow": false,
+      "reactError": false,
+      "hasAfl": true,
+      "selectDoubleBorder": false,
+      "title": "The Fantasy Hammer"
+    },
+    {
+      "path": "/auction/0f82ea9f-d32e-4468-a8e7-9b9bacc50649",
+      "name": "auctioneer-live-floor",
+      "role": "auctioneer",
+      "stuckLoading": false,
+      "horizontalOverflow": false,
+      "reactError": false,
+      "hasAfl": false,
+      "selectDoubleBorder": false,
+      "title": "The Fantasy Hammer"
+    }
+  ],
+  "issues": [
+    {
+      "path": "/playerDashboard",
+      "name": "captain-skipped",
+      "role": "captain",
+      "type": "env",
+      "detail": "Captain test user missing in DB"
+    },
+    {
+      "path": "/viewerAuctionList",
+      "name": "viewer-skipped",
+      "role": "viewer",
+      "type": "env",
+      "detail": "Viewer test user missing in DB"
+    }
+  ]
+}

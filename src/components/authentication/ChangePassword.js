@@ -16,8 +16,8 @@ const ChangePassword = () => {
   });
 
   useEffect(() => {
-    if (user?.user && !user.user.mustChangePassword) {
-      navigate("/", { replace: true });
+    if (!user?.user) {
+      navigate("/login", { replace: true });
     }
   }, [user, navigate]);
 

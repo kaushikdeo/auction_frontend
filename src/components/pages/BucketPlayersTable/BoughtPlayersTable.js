@@ -51,7 +51,7 @@ const BoughtPlayersTable = ({ currentAuction, handleRevertBuy }) => {
       <div>
         <span className="title">{`Players Sold (${tablePlayersData.length})`}</span>
         <Input prefix={<UserOutlined style={{ color: '#a1a1aa' }} />} className="searchInputStyle" placeholder="Search" onChange={onSearchChange} />
-        <div style={{ overflowY: "scroll" }} className="playertableContainer">
+        <div style={{ overflowY: "scroll" }} className="playertableContainer auction-mui-table">
           <TableContainer component={Paper}>
             <Table
               stickyHeader

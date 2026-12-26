@@ -78,8 +78,9 @@ const PlayerProfileCard = ({ selectedPlayer, showStats = true }) => {
                     : bowlingImage
               }
               alt=""
-              width="32"
-              height="32"
+              width={100}
+              height={100}
+              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             />
           </div>
         </div>

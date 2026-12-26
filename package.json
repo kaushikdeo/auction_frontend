@@ -48,8 +48,10 @@
     "test": "react-scripts test",
     "test:e2e": "playwright test",
     "test:audit": "playwright test e2e/app-audit.spec.js",
+    "test:auction-ui-audit": "playwright test e2e/auction-app-ui-audit.spec.js",
     "test:navigation": "playwright test e2e/navigation-ui.spec.js",
     "test:ui-consistency": "playwright test e2e/ui-consistency.spec.js",
+    "test:full-ui-audit": "playwright test e2e/full-site-ui-audit.spec.js e2e/fantasy-ui-audit.spec.js e2e/ui-consistency.spec.js e2e/navigation-ui.spec.js",
     "verify:local": "node scripts/verify-local.mjs",
     "eject": "react-scripts eject"
   },

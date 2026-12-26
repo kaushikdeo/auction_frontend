@@ -34,7 +34,11 @@ Issues log: `e2e/artifacts/fantasy-ui-issues.json`
 - Organiser desk: AFL demo parity — access panel, branding, Round 1 calendar (`updateFantasySchedule`), Steps 1–5, audit modal, `admin-organiser` layout (720px forms, `cols` grid, AFL `.btn` CTAs)
 - Match centre: demo header (subtitle under title, **Refresh results** top-right), empty dashed state, match cards with timeline / published recap / sealed ballot / labelled prediction form + confirm checkbox / score-recap chips; `hub-section-head` alignment responsive breakpoints
 
-Run: `npx playwright test e2e/fantasy-ui-audit.spec.js`
+Run fantasy only: `npx playwright test e2e/fantasy-ui-audit.spec.js`
+
+Full app UI pass (public, auctioneer, fantasy, live floor when auction exists): `npm run test:full-ui-audit`  
+Report: `e2e/artifacts/full-site-ui-issues.json` · screenshots: `e2e/artifacts/screenshots/full-*-1440.png`  
+Deep auction flow (create auction, sell, captain/viewer live): `npm run test:audit`
 
 ## HTML demo vs React (organiser Step 3)
 

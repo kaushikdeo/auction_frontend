@@ -11,13 +11,13 @@ const {
   screenshot,
   writeReport,
 } = require('./helpers/auditCollector');
-const { login, selectRole, logoutViaStorage } = require('./helpers/auth');
+const { login, selectRole, logoutViaStorage, dismissDevOverlay } = require('./helpers/auth');
 const { getAuditGraphqlUrl } = require('./helpers/apiUrl');
 
 const AUCTIONEER_EMAIL = process.env.AUDIT_AUCTIONEER_EMAIL || 'kaushikmdeo@gmail.com';
 const AUCTIONEER_PASSWORD = process.env.AUDIT_AUCTIONEER_PASSWORD || 'Kaushik@123';
-const CAPTAIN_EMAIL = process.env.AUDIT_CAPTAIN_EMAIL || '1fh@gmail.com';
-const CAPTAIN_PASSWORD = process.env.AUDIT_CAPTAIN_PASSWORD || '1fh@123';
+const CAPTAIN_EMAIL = process.env.AUDIT_CAPTAIN_EMAIL || 'dhanaraj@gmail.com';
+const CAPTAIN_PASSWORD = process.env.AUDIT_CAPTAIN_PASSWORD || 'Dhanaraj@123';
 const VIEWER_EMAIL = process.env.AUDIT_VIEWER_EMAIL || '3fh@gmail.com';
 const VIEWER_PASSWORD = process.env.AUDIT_VIEWER_PASSWORD || '3fh@123';
 
@@ -150,6 +150,7 @@ test('Playwright app audit', async ({ browser }) => {
 
   const auctioneer = await browser.newPage();
   await login(auctioneer, AUCTIONEER_EMAIL, AUCTIONEER_PASSWORD);
+  await dismissDevOverlay(auctioneer);
   await selectRole(auctioneer, 'Auctioneer');
   await auctioneer.waitForURL('**/auctioneerDashboard', { timeout: 30000 }).catch(() => {});
   if (!auctioneer.url().includes('auctioneerDashboard')) {
@@ -212,6 +213,11 @@ test('Playwright app audit', async ({ browser }) => {
   await fileInput.setInputFiles(teamsFile);
   await auctioneer.waitForTimeout(3000);
   await expect(auctioneer.getByText(/Teams Added \(\d+\)/)).toBeVisible();
+  const importSummary = auctioneer.locator('.teams-import-summary-modal');
+  if (await importSummary.isVisible().catch(() => false)) {
+    await importSummary.getByRole('button', { name: 'Continue' }).click();
+    await expect(importSummary).toBeHidden({ timeout: 10000 });
+  }
 
   await auctioneer.locator('input[type="button"][value="Next"]').click();
   await auctioneer.waitForTimeout(1000);

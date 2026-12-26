@@ -56,10 +56,10 @@ const PlayerBucket = ({unsoldPlayers, soldPlayers, currentAuction, setDrawerSele
               key={row.playerName}
               sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
             >
-              <StyledTableCell style={{fontSize: 12}} component="th" scope="row">
+              <StyledTableCell style={{fontSize: 12}} component="td">
                 {row.playerName}
               </StyledTableCell>
-              <StyledTableCell style={{fontSize: 12}} component="th" scope="row">
+              <StyledTableCell style={{fontSize: 12}} component="td">
                 {row.playerType}
               </StyledTableCell>
               {currentAuction?.showPlayerStats && <StyledTableCell align="right"><Button onClick={() => handleCheckStats(row)} variant="contained">Check Stats</Button></StyledTableCell>}

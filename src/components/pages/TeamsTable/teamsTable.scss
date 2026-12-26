@@ -1,3 +1,5 @@
+@import '../../../styles/auctionMuiTables.scss';
+
 // Executive Palette
 $bg-main: #09090b;
 $bg-card: #18181b;
@@ -60,7 +62,7 @@ $accent-gold: #b45309;
             font-weight: 600 !important;
             border-bottom: 1px solid $border !important;
             padding: 12px 16px;
-            background-color: inherit;
+            background-color: $auction-table-head !important;
         }
     }
 

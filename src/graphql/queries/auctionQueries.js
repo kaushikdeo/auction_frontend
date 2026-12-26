@@ -51,6 +51,7 @@ query GetAuction($auctionId: String) {
     stepPrice
     auctionDetails {
       auctionTeams {
+        initialWalletBalance
         team {
           teamId
           teamName
@@ -209,6 +210,7 @@ query GetAuctionDetailsForCaptain($auctionId: String) {
       stepPrice
       auctionDetails {
       auctionTeams {
+        initialWalletBalance
         team {
           teamId
           teamName

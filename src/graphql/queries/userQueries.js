@@ -74,6 +74,7 @@ query GetPlayerAuctions {
     }
     auctionDetails {
       auctionTeams {
+        initialWalletBalance
         team {
           teamId
           teamLogo

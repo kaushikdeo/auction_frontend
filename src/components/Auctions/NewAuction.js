@@ -37,6 +37,7 @@ import AuctioneerLayout from "../Dashbaord/AuctioneerLayout";
 import { validateNewAuctionCreate } from "../../utils/newAuctionValidation";
 import {
   computeAuctionPreview,
+  isTeamWalletOverrideProvided,
   resolveEffectiveMaxPlayersPerTeam,
 } from "../../utils/auctionRulesPreview";
 import { convertNumbers } from "../../utils/utility";
@@ -77,44 +78,6 @@ const NewAuction = () => {
         </a>
       ),
     },
-  ];
-  const teamsTableColumnsInit = [
-    {
-      title: "Team Name",
-      dataIndex: "teamName",
-      key: "teamName",
-      render: (text) => <a>{text}</a>,
-    },
-    {
-      title: "Team Captain",
-      dataIndex: "teamCaptain",
-      key: "teamCaptain",
-    },
-    {
-      title: "Team Description",
-      dataIndex: "teamDescription",
-      key: "teamDescription",
-    },
-    // {
-    //   title: "Tags",
-    //   key: "tags",
-    //   dataIndex: "tags",
-    //   render: (_, { tags }) => (
-    //     <>
-    //       {tags.map((tag) => {
-    //         let color = tag.length > 5 ? "geekblue" : "green";
-    //         if (tag === "loser") {
-    //           color = "volcano";
-    //         }
-    //         return (
-    //           <Tag color={color} key={tag}>
-    //             {tag.toUpperCase()}
-    //           </Tag>
-    //         );
-    //       })}
-    //     </>
-    //   ),
-    // },
   ];
   const tableColumnsInit = [
     {
@@ -232,8 +195,8 @@ const NewAuction = () => {
   const [startDateTime, setStartDateTime] = useState(null);
   const [endDateTime, setEndDateTime] = useState(null);
   const [venueName, setVenueName] = useState("");
-  const [minimumBid, setMinimumBid] = useState(0);
-  const [stepPrice, setStepPrice] = useState(0);
+  const [minimumBid, setMinimumBid] = useState(null);
+  const [stepPrice, setStepPrice] = useState(null);
   const [shouldShowStats, setShouldShowStats] = useState(true)
   const [teams, setTeams] = useState([]);
   const [teamName, setTeamName] = useState("");
@@ -360,7 +323,8 @@ const NewAuction = () => {
       teamName,
       teamCaptain: `${teamCaptain.firstName} ${teamCaptain.lastName}`,
       teamCaptainUserId: teamCaptain.userId,
-      teamDescription
+      teamDescription,
+      initialWalletBalance: "",
     }
     initTeams.push(newTeam);
     setTeamName("")
@@ -369,6 +333,56 @@ const NewAuction = () => {
     setTeamDescription("");
     setSearchInput("");
   }
+
+  const updateTeamInitialWallet = (teamKey, value) => {
+    setTeams((prev) =>
+      prev.map((t) =>
+        t.key === teamKey ? { ...t, initialWalletBalance: value } : t
+      )
+    );
+  };
+
+  const teamsTableColumns = useMemo(
+    () => [
+      {
+        title: "Team Name",
+        dataIndex: "teamName",
+        key: "teamName",
+        render: (text) => <a>{text}</a>,
+      },
+      {
+        title: "Team Captain",
+        dataIndex: "teamCaptain",
+        key: "teamCaptain",
+      },
+      {
+        title: "Team Description",
+        dataIndex: "teamDescription",
+        key: "teamDescription",
+      },
+      {
+        title: "Initial Wallet",
+        key: "initialWalletBalance",
+        render: (_, record) => (
+          <Input
+            className="inputStyles team-wallet-override-input"
+            type="number"
+            placeholder="Default"
+            value={record.initialWalletBalance ?? ""}
+            onChange={(e) =>
+              updateTeamInitialWallet(record.key, e.target.value)
+            }
+            suffix={
+              <Tooltip title="Optional. Leave blank to use auction Initial Wallet Balance from step 1.">
+                <InfoCircleOutlined className="icon-suffix" />
+              </Tooltip>
+            }
+          />
+        ),
+      },
+    ],
+    []
+  );
 
   const resolveCaptain = async (identifier) => {
     const value = (identifier || "").trim();
@@ -506,12 +520,28 @@ const NewAuction = () => {
           continue;
         }
 
+        let teamWalletOverride = "";
+        if (isTeamWalletOverrideProvided(row.initialWalletBalance)) {
+          const parsedWallet = Number(row.initialWalletBalance);
+          if (Number.isNaN(parsedWallet) || parsedWallet <= 0) {
+            pushInvalid(
+              row.rowNumber,
+              row.teamName,
+              row.captain,
+              "Initial wallet must be greater than zero when set."
+            );
+            continue;
+          }
+          teamWalletOverride = String(parsedWallet);
+        }
+
         nextTeams.push({
           key: `${row.teamName}-${captainUser.userId}-${nextTeams.length}`,
           teamName: row.teamName,
           teamCaptain: `${captainUser.firstName} ${captainUser.lastName}`,
           teamCaptainUserId: captainUser.userId,
           teamDescription: row.teamDescription,
+          initialWalletBalance: teamWalletOverride,
         });
         addedTeams.push({
           key: `added-${row.rowNumber}`,
@@ -697,6 +727,8 @@ const NewAuction = () => {
       sportsName,
       bucketWalletBalance,
       walletBalanceDifference,
+      minimumBid,
+      stepPrice,
       startDateTime,
       endDateTime,
       maxPlayersPerTeam,
@@ -707,15 +739,19 @@ const NewAuction = () => {
       toast.error(errors[0]);
       return;
     }
-    let formattedTeams = teams.map(t => {
-      return {
+    let formattedTeams = teams.map((t) => {
+      const payload = {
         teamName: t.teamName,
         teamCaptain: t.teamCaptainUserId,
         teamViceCaptain: "",
         teamDescription: t.teamDescription,
         teamLogo: "",
+      };
+      if (isTeamWalletOverrideProvided(t.initialWalletBalance)) {
+        payload.initialWalletBalance = Number(t.initialWalletBalance);
       }
-    })
+      return payload;
+    });
     const captainUserIds = new Set(
       teams.map((t) => t.teamCaptainUserId).filter(Boolean)
     );
@@ -1089,7 +1125,7 @@ const NewAuction = () => {
                 </Dropzone>
               </div>
               <div className="tableTitle">{`Teams Added (${teams.length})`}</div>
-              <Table columns={teamsTableColumnsInit} dataSource={teams} />
+              <Table columns={teamsTableColumns} dataSource={teams} />
               <div className="button">
               <input type="button" value='Next' onClick={() => setCurrentStep(2)}/>
               </div>
@@ -1270,6 +1306,17 @@ const NewAuction = () => {
                       <Tag color={v > 0 ? "green" : "default"}>{v}</Tag>
                     ),
                   },
+                  {
+                    title: "Resolved wallet",
+                    dataIndex: "resolvedWalletBalance",
+                    key: "resolvedWalletBalance",
+                    render: (v, row) => (
+                      <span>
+                        {formatAmount(v)}
+                        {row.usesDefaultPurse ? " (auction default)" : ""}
+                      </span>
+                    ),
+                  },
                 ]}
                 dataSource={preview.teamRosterRows}
               />
@@ -1279,7 +1326,17 @@ const NewAuction = () => {
             size="small"
             header={<strong>Floor rules (preview)</strong>}
             dataSource={[
-              `Starting purse per team: ${formatAmount(preview.bucketWalletBalance)} (${preview.bucketWalletBalance})`,
+              preview.allTeamsSamePurse
+                ? `Starting purse per team: ${formatAmount(preview.defaultStartingPurse)} (${preview.defaultStartingPurse})`
+                : `Default starting purse: ${formatAmount(preview.defaultStartingPurse)} (${preview.defaultStartingPurse}) — per-team overrides on Teams step`,
+              ...(preview.allTeamsSamePurse
+                ? []
+                : (preview.teamStartingPurses ?? []).map(
+                    (row) =>
+                      `${row.teamName}: ${formatAmount(row.startingPurse)} (${row.startingPurse})${
+                        row.usesDefault ? " (default)" : ""
+                      }`
+                  )),
               `Minimum bid: ${formatAmount(preview.minimumBid)} (${preview.minimumBid}) · Bid step: ${formatAmount(preview.stepPrice)} (${preview.stepPrice})`,
               preview.allowedMaxBidExample != null
                 ? `Example max opening bid (empty squad except captain): ${formatAmount(preview.allowedMaxBidExample)} (${preview.allowedMaxBidExample})`

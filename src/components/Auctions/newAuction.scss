@@ -183,6 +183,10 @@ $success-color: #10b981; // Emerald 500
             width: 100%;
         }
 
+        .team-wallet-override-input {
+            min-width: 140px;
+        }
+
         .roster-bucket-field {
             display: flex;
             align-items: center;

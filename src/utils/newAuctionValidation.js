@@ -1,9 +1,13 @@
+import { isTeamWalletOverrideProvided } from "./auctionRulesPreview";
+
 export function validateNewAuctionCreate({
   auctionName,
   venueName,
   sportsName,
   bucketWalletBalance,
   walletBalanceDifference,
+  minimumBid,
+  stepPrice,
   startDateTime,
   endDateTime,
   maxPlayersPerTeam,
@@ -32,9 +36,38 @@ export function validateNewAuctionCreate({
     } else if (diff < 0) {
       errors.push("Wallet balance difference cannot be negative.");
     } else if (!Number.isNaN(wallet) && diff >= wallet) {
-      errors.push("Wallet difference must be less than initial wallet balance.");
+      errors.push("Wallet balance difference must be less than initial wallet balance.");
     }
   }
+
+  const minBid = Number(minimumBid);
+  if (minimumBid === null || minimumBid === "" || Number.isNaN(minBid)) {
+    errors.push("Minimum bid is required.");
+  } else if (minBid <= 0) {
+    errors.push("Minimum bid must be greater than zero.");
+  }
+
+  const step = Number(stepPrice);
+  if (stepPrice === null || stepPrice === "" || Number.isNaN(step)) {
+    errors.push("Bid raise by is required.");
+  } else if (step <= 0) {
+    errors.push("Bid raise by must be greater than zero.");
+  }
+
+  (teams ?? []).forEach((team) => {
+    const raw = team?.initialWalletBalance;
+    if (!isTeamWalletOverrideProvided(raw)) return;
+    const override = Number(raw);
+    if (Number.isNaN(override)) {
+      errors.push(
+        `Initial wallet for team "${team.teamName || "—"}" must be a valid number.`
+      );
+    } else if (override <= 0) {
+      errors.push(
+        `Initial wallet for team "${team.teamName || "—"}" must be greater than zero when set.`
+      );
+    }
+  });
 
   if (!startDateTime || !endDateTime) {
     errors.push("Start and end date/time are required.");

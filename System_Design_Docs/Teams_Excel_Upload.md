@@ -16,6 +16,7 @@ First worksheet, header row required.
 | Team Name | Yes | Team Name, TeamName, Name |
 | Team Captain | Yes | Team Captain Email, Captain Email, Team Captain, Captain, Email |
 | Team Description | No | Team Description, Description |
+| Initial Wallet Balance | No | Initial Wallet Balance, Initial Wallet, Wallet Balance, Team Wallet |
 
 Captain cell accepts:
 - Email address (preferred)
@@ -34,7 +35,8 @@ A downloadable template (`teams-template.xlsx`) is generated in the browser with
    - Team name already exists in the current list
    - Captain is not found or name match is ambiguous
    - Captain is already assigned to another team
-5. Append valid rows to the same `teams` state used by manual Add Team.
+   - Initial wallet is set but not a number &gt; 0
+5. Append valid rows to the same `teams` state used by manual Add Team. Blank initial wallet uses the auction default from step 0.
 6. Auction creation still sends `teamCaptain` as `userId`.
 
 ## Feedback

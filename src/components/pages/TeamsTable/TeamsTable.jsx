@@ -9,22 +9,37 @@ import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
 import {CAPTAIN} from '../../../Constants/index.js'
 import ExpandableTable from "../../UtilityComponents/ExpandableTable";
+import {
+  resolveMaxPlayersPerTeam,
+  resolveTeamWalletBalance,
+  teamWalletSummary,
+} from "../../../utils/auctionRulesPreview";
 
 const TeamsTable = ({handleRevertBuy, teamCalc, currentBid, selectedPlayer, currentAuction}) => {
+  const maxPicksPerTeam = resolveMaxPlayersPerTeam({
+    poolSize: currentAuction?.players?.length,
+    teamCount: currentAuction?.teams?.length,
+    maxPlayersPerTeam: currentAuction?.maxPlayersPerTeam,
+  });
+  const minimumBid = currentAuction?.minimumBid ?? 0;
+
   let rows = currentAuction.auctionDetails.auctionTeams.map(team => {
     let captainData = team.teamPlayers.find(e => e.role.includes("Captain"))
-    let totalSpent = team.teamPlayers.reduce((total, num) => {
-      return total += num.soldFor
-    }, 0)
-    // console.log("PROPS", currentAuction.bucketWalletBalance - totalSpent);
+    const resolvedWalletBalance = resolveTeamWalletBalance(team, currentAuction);
+    const wallet = teamWalletSummary({
+      resolvedWalletBalance,
+      teamPlayers: team.teamPlayers,
+      maxPicksPerTeam,
+      minimumBid,
+    });
     return { 
       teamId: team.team.teamId, 
       teamName: team.team.teamName, 
       captainName: `${captainData.player.firstName} ${captainData.player.lastName}`, 
       playersBought: team.teamPlayers.length - 1, 
-      balanceAmount: currentAuction.bucketWalletBalance - totalSpent, 
-      amountSpent: totalSpent, 
-      allocatedFunds: currentAuction.bucketWalletBalance,
+      balanceAmount: wallet.purseLeft, 
+      amountSpent: wallet.spent, 
+      allocatedFunds: wallet.resolvedWalletBalance,
       players: team.teamPlayers.map(player => {
         console.log("askxjnaksjnxttttt", player);
         return {

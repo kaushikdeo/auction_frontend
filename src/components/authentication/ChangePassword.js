@@ -1,7 +1,8 @@
 import React, { useEffect } from "react";
 import { Button, Form, Input, message } from "antd";
 import { useMutation } from "@apollo/client";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
+import { authReturnPath } from "../../utils/authRedirect";
 import { CHANGE_PASSWORD } from "../../graphql/mutations/userMutations";
 import { GET_LOGGED_IN_USER } from "../../graphql/queries/userQueries";
 import { useAuthContext } from "../../hooks/useAuthContext";
@@ -9,6 +10,7 @@ import "./Auth.scss";
 
 const ChangePassword = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { user, dispatch } = useAuthContext();
   const [changePassword, { loading }] = useMutation(CHANGE_PASSWORD, {
     refetchQueries: [{ query: GET_LOGGED_IN_USER }],
@@ -41,7 +43,7 @@ const ChangePassword = () => {
             user: { ...user.user, mustChangePassword: false },
           },
         });
-        navigate("/role", { replace: true });
+        navigate(authReturnPath(location), { replace: true });
       }
     } catch (err) {
       message.error(err?.message || "Could not change password.");

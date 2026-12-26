@@ -29,9 +29,13 @@ Promoted roster is stored immediately and the league is set to **`status: open`*
 
 Fans may `joinFantasyLeague` while `status: draft` (membership only). Round 1 ballots require organiser **Reveal & open Round 1** (`status: open`) and `seasonOpensAt` ≤ now.
 
-**Auth:** Fantasy routes use the same auction JWT (`auth_token` on GraphQL). **Organiser** tab and `/admin` require `adminUserIds` on the league (set on promote/create). Wrong `/fantasy/:slug` URLs redirect via `useFantasyLeagueCatalog` to a valid tournament.
+**Auth:** Fantasy routes use the shared platform JWT (`auth_token` on GraphQL). Catalog and hub queries require sign-in. Published leagues (`open` / `live` / `completed`) are visible to **any** signed-in user; `draft` leagues only to `adminUserIds`. Join and ballots do not require auction membership or a specific `currentRole`. **Organiser** tab and `/admin` require league admin. See `System_Design_Docs/Public_Fantasy_Access.md`.
 
-**Auctions exit:** `FantasyAppShell` header **Auctions** leaves the fantasy entity. Auctioneer → `/auctioneerDashboard`, captain → `/playerDashboard`, viewer → `/viewerAuctionList`. Role `fantasy` (or unset) → `/role`, because `/` would redirect fantasy role back to `/fantasy`.
+**Session:** User profile and `currentRole` persist in `localStorage` (`auth_session`) with the token so sign-in survives browser restarts (`src/utils/authStorage.js`, `AuthContext.js`).
+
+**Auctions exit:** `FantasyAppShell` header **Auctions** leaves the fantasy entity. Auctioneer → `/auctioneerDashboard`, captain → `/playerDashboard`, viewer → `/viewerAuctionList`. Other signed-in users → `/role` or `/fantasy` from home redirect.
+
+**Entry:** After sign-in, users without an auction role land on `/fantasy` by default (`Home.js`). Auction roles still route to their dashboards. Fantasy remains reachable from all role shells.
 
 **Apollo cache:** `fantasyApollo.js` — `typePolicies` replace (no deep merge) for `fantasyLeagueState`, `myFantasyEntry`, `fantasyLeagues`; `cache-and-network` on state/entry; **`network-only`** on `fantasyLeagues` in `useFantasyLeagueCatalog` so deleted/wrong slugs do not linger. Organiser tab only when `fantasyLeagueState.isAdmin` is true. `refetchFantasyLeagueData` after organiser mutations and promote/delete.
 
@@ -70,7 +74,7 @@ Role `fantasy` on `/role` skips auction onboarding.
 
 ## Branch
 
-`feature/fantasy-league-integration` on frontend (GitHub) and backend (GitLab).
+`feature/public-fantasy-signed-in-users` (public fantasy access + persistent login).
 
 ## Tests
 

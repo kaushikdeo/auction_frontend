@@ -2,7 +2,7 @@ import React, { memo, useState } from "react";
 import { Layout } from "antd";
 import { useNavigate } from "react-router-dom";
 import { useAuthContext } from "../../hooks/useAuthContext";
-import { clearItem } from "../../utils/localStore";
+import { clearAuthCredentials } from "../../utils/authStorage";
 import "./ViewerDashboard.scss";
 
 const { Content } = Layout;
@@ -14,7 +14,7 @@ const ViewerLayout = ({ activeNav = "auctions", title, subtitle, children }) => 
   const closeMobileNav = () => setMobileNavOpen(false);
 
   const handleLogout = () => {
-    clearItem("auth_token");
+    clearAuthCredentials();
     dispatch({ type: "LOGOUT", payload: { user: null } });
     navigate("/");
   };

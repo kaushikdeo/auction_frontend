@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useMutation } from '@apollo/client';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, useLocation } from 'react-router-dom';
+import { authReturnPath } from '../../utils/authRedirect';
 import { Form, Input, Button } from 'antd';
 import { REGISTER } from '../../graphql/mutations/userMutations';
 import { setItem } from '../../utils/localStore';
@@ -10,6 +11,7 @@ import './Auth.scss';
 const Register = () => {
   const { dispatch } = useAuthContext();
   const navigate = useNavigate();
+  const location = useLocation();
   const [registerUser, { data, loading, error }] = useMutation(REGISTER);
   const [form] = Form.useForm();
   
@@ -30,9 +32,9 @@ const Register = () => {
       console.log("DATAuoo", data.registerUser.token)
       setItem(data.registerUser.token, "auth_token")
       dispatch({ type: 'LOGIN', payload: { user: data.registerUser.userData } })
-      navigate("/");
+      navigate(authReturnPath(location), { replace: true });
     }
-  }, [data])
+  }, [data, error, loading, dispatch, navigate, location])
 
   return (
     <div className="auth-container">
@@ -122,7 +124,7 @@ const Register = () => {
         
         <div className="auth-footer">
           <span>Already have an account?</span>
-          <Link to="/login">Sign in</Link>
+          <Link to="/login" state={location.state}>Sign in</Link>
         </div>
       </div>
     </div>

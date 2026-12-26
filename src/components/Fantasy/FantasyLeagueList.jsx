@@ -14,15 +14,28 @@ const FantasyLeagueList = () => {
   if (error) message.error(error.message);
 
   const leagues = data?.fantasyLeagues || [];
+  const organiserLeagues = leagues.filter((l) => l.canOrganise);
+  const showOrganiserTab = organiserLeagues.length > 0;
 
   return (
-    <FantasyAppShell activeTab="tournaments" loading={loading} leagues={leagues}>
+    <FantasyAppShell
+      activeTab="tournaments"
+      loading={loading}
+      leagues={leagues}
+      showOrganiserTab={showOrganiserTab}
+    >
       <Motion className="content">
         {sectionHead('Choose your tournament', 'One platform, independent competitions and leaderboards.')}
         <Motion className="actions" style={{ marginBottom: 16 }}>
-          <button type="button" className="btn primary" onClick={() => navigate('/fantasy/new')}>
-            Create league
-          </button>
+          {showOrganiserTab ? (
+            <button
+              type="button"
+              className="btn primary"
+              onClick={() => navigate(`/fantasy/${organiserLeagues[0].slug}/admin`)}
+            >
+              Organiser centre
+            </button>
+          ) : null}
           <button type="button" className="btn" onClick={() => refetch()}>
             Refresh
           </button>
@@ -51,17 +64,12 @@ const FantasyLeagueList = () => {
             <div>
               <Motion className="eyebrow">Future leagues</Motion>
               <h3>One home for every Aryavarta cricket competition</h3>
-              <p>Promote from auction or create a standalone fantasy league.</p>
+              <p>Join when an organiser publishes a tournament from a promoted auction.</p>
             </div>
-            <Motion className="actions">
-              <button type="button" className="btn" onClick={() => navigate('/fantasy/new')}>
-                Organiser centre
-              </button>
-            </Motion>
           </Motion>
         </Motion>
         {!loading && !leagues.length ? (
-          <Motion className="empty">No tournaments yet. Create one or promote a finished auction.</Motion>
+          <Motion className="empty">No published tournaments yet. Check back when an organiser opens a league.</Motion>
         ) : null}
       </Motion>
     </FantasyAppShell>

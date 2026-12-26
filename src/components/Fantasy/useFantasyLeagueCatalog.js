@@ -5,8 +5,8 @@ import { FANTASY_LEAGUES } from '../../graphql/queries/fantasyQueries';
 import { fantasyListQueryOptions } from './fantasyApollo';
 
 /**
- * Loads fantasy league list (with isAdmin for logged-in user).
- * Redirects unknown /fantasy/:slug URLs to a valid tournament (prefers one you admin).
+ * Loads fantasy league list (with canOrganise for promoted league admins).
+ * Redirects unknown /fantasy/:slug URLs to the first visible tournament.
  */
 export function useFantasyLeagueCatalog(slug) {
   const navigate = useNavigate();
@@ -21,7 +21,7 @@ export function useFantasyLeagueCatalog(slug) {
 
   useEffect(() => {
     if (!catalogReady || !leagues.length || listLeague) return;
-    const target = leagues.find((l) => l.isAdmin) || leagues[0];
+    const target = leagues[0];
     if (target?.slug && target.slug !== slug) {
       navigate(`/fantasy/${target.slug}`, { replace: true });
     }
@@ -34,5 +34,6 @@ export function useFantasyLeagueCatalog(slug) {
     catalogReady,
     slugReady,
     isAdminForSlug: Boolean(listLeague?.isAdmin),
+    canOrganiseForSlug: Boolean(listLeague?.canOrganise),
   };
 }

@@ -87,7 +87,7 @@ const FantasyLeagueHub = () => {
     if (!catalogReady) return;
     const inList = leagues.some((l) => l.slug === slug);
     if (!inList && leagues.length) {
-      const target = leagues.find((l) => l.isAdmin) || leagues[0];
+      const target = leagues[0];
       if (target?.slug) navigate(`/fantasy/${target.slug}`, { replace: true });
     }
   }, [catalogReady, listLoading, stateLoading, state, leagues, slug, navigate]);
@@ -97,7 +97,7 @@ const FantasyLeagueHub = () => {
     if (!stateError || !leagues.length) return;
     const inList = leagues.some((l) => l.slug === slug);
     if (!inList) {
-      const target = leagues.find((l) => l.isAdmin) || leagues[0];
+      const target = leagues[0];
       if (target?.slug && target.slug !== slug) {
         navigate(`/fantasy/${target.slug}`, { replace: true });
       }
@@ -165,7 +165,7 @@ const FantasyLeagueHub = () => {
     }
   };
 
-  const showOrganiser = Boolean(state?.isAdmin);
+  const showOrganiser = Boolean(state?.canOrganise);
   const tabs = showOrganiser ? [...HUB_TABS, ['admin', 'Organiser']] : HUB_TABS;
 
   return (
@@ -176,10 +176,11 @@ const FantasyLeagueHub = () => {
       activeTab={tab}
       onTabChange={onTabChange}
       loading={loading}
+      showOrganiserTab={showOrganiser}
     >
       {catalogReady && !loading && !state && !leagues.length ? (
         <div className="alert">
-          No tournaments yet. Promote a finished auction or create a league from the auctioneer dashboard.{' '}
+          No published tournaments yet. Wait for an organiser to open one from a promoted auction.{' '}
           <button type="button" className="btn small primary" onClick={() => navigate('/fantasy')}>
             Browse tournaments
           </button>

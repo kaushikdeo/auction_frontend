@@ -1,29 +1,13 @@
 import { createContext, useEffect, useReducer } from "react";
-import { getItem, clearItem } from "../utils/localStore";
+import { getItem } from "../utils/localStore";
+import {
+  readAuthSession,
+  persistAuthSession,
+  clearAuthCredentials,
+  isAuthGraphQLError,
+} from "../utils/authStorage";
 import { useQuery } from '@apollo/client';
 import { GET_LOGGED_IN_USER } from "../graphql/queries/userQueries";
-
-const AUTH_SESSION_KEY = "auth_session";
-
-const readStoredSession = () => {
-    if (!getItem("auth_token")) {
-        return null;
-    }
-    try {
-        const raw = sessionStorage.getItem(AUTH_SESSION_KEY);
-        return raw ? JSON.parse(raw) : null;
-    } catch {
-        return null;
-    }
-};
-
-const persistSession = (sessionUser) => {
-    if (sessionUser?.user) {
-        sessionStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(sessionUser));
-    } else {
-        sessionStorage.removeItem(AUTH_SESSION_KEY);
-    }
-};
 
 export const AuthContext = createContext();
 
@@ -34,6 +18,7 @@ export const authReducer = (prevState, action) => {
             nextState = { user: action.payload };
             break;
         case "LOGOUT":
+            clearAuthCredentials();
             nextState = { user: null };
             break;
         case "UPDATEROLE":
@@ -55,7 +40,7 @@ export const authReducer = (prevState, action) => {
         default:
             return prevState;
     }
-    persistSession(nextState.user);
+    persistAuthSession(nextState.user);
     return nextState;
 };
 
@@ -63,27 +48,34 @@ export const AuthContextProvider = ({children}) => {
     const authToken = getItem("auth_token");
     const hasToken = Boolean(authToken);
     const [state, dispatch] = useReducer(authReducer, {
-        user: readStoredSession(),
+        user: readAuthSession(),
         token: authToken,
     });
     const { data, loading, error } = useQuery(GET_LOGGED_IN_USER, {
         skip: !hasToken,
-        fetchPolicy: 'cache-first',
+        fetchPolicy: 'network-only',
     });
 
     useEffect(() => {
         if (!hasToken) {
-            sessionStorage.removeItem(AUTH_SESSION_KEY);
+            clearAuthCredentials();
             return;
         }
         if (error) {
-            clearItem("auth_token");
-            sessionStorage.removeItem(AUTH_SESSION_KEY);
-            dispatch({ type: "LOGOUT" });
+            if (isAuthGraphQLError(error)) {
+                clearAuthCredentials();
+                dispatch({ type: "LOGOUT" });
+            }
             return;
         }
-        if (!loading && data?.getMe?.userId) {
+        if (loading || error) return;
+        if (data?.getMe?.userId) {
             dispatch({ type: "HYDRATEUSER", payload: data.getMe });
+            return;
+        }
+        if (data && !data.getMe?.userId) {
+            clearAuthCredentials();
+            dispatch({ type: "LOGOUT" });
         }
     }, [data, loading, error, hasToken]);
 

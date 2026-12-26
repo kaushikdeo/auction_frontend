@@ -2,7 +2,7 @@ import React, { memo, useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ConfigProvider } from 'antd';
 import { useAuthContext } from '../../hooks/useAuthContext';
-import { clearItem } from '../../utils/localStore';
+import { clearAuthCredentials } from '../../utils/authStorage';
 import Constants from '../../Constants';
 import './fantasy-afl.scss';
 import { HUB_TABS } from './fantasyHelpers';
@@ -43,7 +43,7 @@ const FantasyAppShell = ({
       : user?.user?.email || '';
 
   const handleLogout = () => {
-    clearItem('auth_token');
+    clearAuthCredentials();
     dispatch({ type: 'LOGOUT', payload: { user: null } });
     navigate('/');
     setAccessOpen(false);
@@ -74,7 +74,8 @@ const FantasyAppShell = ({
 
   const goTab = (id) => {
     if (id === 'admin') {
-      navigate(slug ? `/fantasy/${slug}/admin` : '/fantasy/new');
+      if (slug) navigate(`/fantasy/${slug}/admin`);
+      else navigate('/fantasy');
       return;
     }
     if (id === 'tournaments') {
@@ -93,12 +94,10 @@ const FantasyAppShell = ({
 
   let tabButtons = tabs;
   if (!tabButtons.length) {
-    tabButtons = slug
-      ? []
-      : [
-          ['tournaments', 'Tournaments'],
-          ['admin', 'Organiser'],
-        ];
+    tabButtons = slug ? [] : [['tournaments', 'Tournaments']];
+    if (showOrganiserTab) {
+      tabButtons = [...tabButtons, ['admin', 'Organiser']];
+    }
   }
   if (showOrganiserTab && slug && !tabButtons.some(([id]) => id === 'admin')) {
     tabButtons = [...tabButtons, ['admin', 'Organiser']];
@@ -176,7 +175,7 @@ const FantasyAppShell = ({
             <div className="eyebrow">Aryavarta resident access</div>
             <h2>{displayName ? `Welcome back, ${displayName}` : 'Join the Fan League'}</h2>
             <p className="note">
-              Use your auction account to play every Aryavarta league. Only your display name is shown on
+              Use your Fantasy Hammer account to play every published league. Only your display name is shown on
               leaderboards.
             </p>
             <div className="actions">

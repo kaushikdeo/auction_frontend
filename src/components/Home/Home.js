@@ -7,10 +7,10 @@ import './Home.scss';
 
 const Home = () => {
   const navigate = useNavigate();
-  const { user } = useAuthContext();
+  const { user, authLoading } = useAuthContext();
 
   useEffect(() => {
-    if (!user?.user) return;
+    if (authLoading || !user?.user) return;
     if (user.currentRole === Constants.Auctioneer) {
       navigate('/auctioneerDashboard', { replace: true });
     } else if (user.currentRole === Constants.Player) {
@@ -20,11 +20,11 @@ const Home = () => {
     } else if (user.currentRole === Constants.Fantasy) {
       navigate('/fantasy', { replace: true });
     } else {
-      navigate('/role', { replace: true });
+      navigate('/fantasy', { replace: true });
     }
-  }, [user, navigate]);
+  }, [user, authLoading, navigate]);
 
-  if (user?.user) {
+  if (authLoading || user?.user) {
     return <LoadingPage />;
   }
 
@@ -32,8 +32,11 @@ const Home = () => {
     <div className="home-landing">
       <div className="home-landing-card">
         <h1>Fantasy Hammer</h1>
-        <p>Executive auction engine for leagues, live floors, and season play.</p>
+        <p>Executive auction engine for leagues, live floors, and fantasy prediction play.</p>
         <Link to="/login">Sign in</Link>
+        <Link to="/register" className="home-landing-secondary">
+          Register
+        </Link>
       </div>
     </div>
   );

@@ -37,6 +37,8 @@ Rows resolve against auctioneer **connections** (then `searchUsers` by email). M
 
 Uses backend `excel_upload` with `auctioneer_userId` and **target bucket** on Connections (defaults to `PoolA`). Wizard **Default connection bucket** only labels imports when you use Connections; Master upload is not on the wizard.
 
+`uploads/` is gitignored. `server.ts` creates that directory on boot and again in the multer destination callback. Without it, Render returns Express HTML `Internal Server Error` (`ENOENT` opening `uploads/<file>`).
+
 **Template:** Connections page → **Download template** → `connections-master-template.xlsx` (sheet `Master`, two header rows, sample row). Generator: `src/utils/downloadConnectionsMasterTemplate.js`.
 
 | Col | Field | Notes |

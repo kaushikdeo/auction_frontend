@@ -1,12 +1,14 @@
 import React, { useEffect } from "react";
 import { LockOutlined, UserOutlined, EyeInvisibleOutlined, EyeTwoTone } from '@ant-design/icons';
 import { Button, Checkbox, Form, Input } from 'antd';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { authReturnPath } from '../../utils/authRedirect';
 import { LOGIN } from "../../graphql/mutations/userMutations";
 import { useMutation } from '@apollo/client';
-import { setItem } from "../../utils/localStore";
+import { setItem, getItem } from "../../utils/localStore";
 import { useAuthContext } from "../../hooks/useAuthContext";
 import { toast } from "react-toastify";
+import LoadingPage from "../UtilityComponents/LoadingPage";
 import './Auth.scss';
 
 const loginErrorMessage = (error) => {
@@ -20,7 +22,9 @@ const loginErrorMessage = (error) => {
 
 const Login = () => {
   const navigate = useNavigate();
-  const { user, dispatch } = useAuthContext();
+  const location = useLocation();
+  const { user, dispatch, authLoading } = useAuthContext();
+  const hasToken = Boolean(getItem("auth_token"));
   const [loginUser, { data, loading, error }] = useMutation(LOGIN, {
     onError: (err) => {
       toast.error(loginErrorMessage(err));
@@ -38,21 +42,25 @@ const Login = () => {
 
   useEffect(() => {
     if (user?.user) {
-      navigate("/");
+      navigate(authReturnPath(location), { replace: true });
     }
-  }, [user])
+  }, [user, navigate, location]);
 
   useEffect(() => {
     if (!error && !loading && data && data.loginUser && data.loginUser.token) {
       setItem(data.loginUser.token, "auth_token")
       dispatch({ type: 'LOGIN', payload: { user: data.loginUser.userData } })
       if (data.loginUser.requiresPasswordChange) {
-        navigate("/change-password", { replace: true });
+        navigate("/change-password", { replace: true, state: location.state });
       } else {
-        navigate("/");
+        navigate(authReturnPath(location), { replace: true });
       }
     }
-  }, [data, error, loading, dispatch, navigate]);
+  }, [data, error, loading, dispatch, navigate, location]);
+
+  if (hasToken && (authLoading || user?.user)) {
+    return <LoadingPage />;
+  }
 
   return (
     <div className="auth-container">
@@ -103,7 +111,7 @@ const Login = () => {
         
         <div className="auth-footer">
           <span>New to the league?</span>
-          <Link to="/register">Apply for access</Link>
+          <Link to="/register" state={location.state}>Apply for access</Link>
         </div>
       </div>
     </div>

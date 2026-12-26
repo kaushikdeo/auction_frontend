@@ -269,13 +269,12 @@ const FantasyAdmin = () => {
       </FantasyAppShell>
     );
   }
-  if (!state.isAdmin) {
+  if (!state.canOrganise) {
     return (
-      <FantasyAppShell slug={slug} leagues={leagues} tabs={adminTabs} activeTab="admin">
+      <FantasyAppShell slug={slug} leagues={leagues} tabs={HUB_TABS} activeTab="overview">
         <Motion className="content">
           <Motion className="alert">
-            Fantasy organiser access requires the same auction account that promoted or created this
-            league.
+            Organiser tools are only for admins of leagues promoted from an auction you ran.
           </Motion>
           <Btn onClick={() => navigate(`/fantasy/${slug}`)}>Back to league</Btn>
         </Motion>
@@ -327,7 +326,7 @@ const FantasyAdmin = () => {
     }) || [];
 
   return (
-    <FantasyAppShell slug={slug} leagues={leagues} tabs={adminTabs} activeTab="admin">
+    <FantasyAppShell slug={slug} leagues={leagues} tabs={adminTabs} activeTab="admin" showOrganiserTab>
       <Motion className="content admin-organiser">
         <div className="section-head">
           <div>

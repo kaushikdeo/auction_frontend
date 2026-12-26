@@ -32,7 +32,11 @@ async function selectRole(page, roleTitle) {
 }
 
 async function logoutViaStorage(page) {
-  await page.evaluate(() => localStorage.removeItem('auth_token'));
+  await page.evaluate(() => {
+    localStorage.removeItem('auth_token');
+    localStorage.removeItem('auth_session');
+    sessionStorage.removeItem('auth_session');
+  });
 }
 
 const AUCTIONEER_EMAIL = process.env.AUDIT_AUCTIONEER_EMAIL || 'kaushikmdeo@gmail.com';

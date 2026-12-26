@@ -2,7 +2,7 @@ import React, { memo, useState } from "react";
 import { Layout } from "antd";
 import { useNavigate } from "react-router-dom";
 import { useAuthContext } from "../../hooks/useAuthContext";
-import { clearItem } from "../../utils/localStore";
+import { clearAuthCredentials } from "../../utils/authStorage";
 import "./AuctioneerDashboard.scss";
 
 const { Content } = Layout;
@@ -15,7 +15,7 @@ const AuctioneerLayout = ({ activeNav, title, subtitle, children }) => {
   const { user, dispatch } = useAuthContext();
 
   const handleLogout = () => {
-    clearItem("auth_token");
+    clearAuthCredentials();
     dispatch({ type: "LOGOUT", payload: { user: null } });
     navigate("/");
   };

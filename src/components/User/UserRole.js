@@ -81,7 +81,7 @@ const UserRole = () => {
             </div>
             <div className="content-wrapper">
               <h3>Fantasy League</h3>
-              <p className="role-desc">Season and match predictions, leaderboards, and organiser tools.</p>
+              <p className="role-desc">Play every published league with one account. Auction role not required.</p>
             </div>
             <div className="hover-indicator"></div>
           </div>

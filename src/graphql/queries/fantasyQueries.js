@@ -26,6 +26,7 @@ export const FANTASY_LEAGUES = gql`
       kickoffDate
       participantCount
       isAdmin
+      canOrganise
     }
   }
 `;
@@ -34,6 +35,7 @@ export const FANTASY_LEAGUE_STATE = gql`
   query FantasyLeagueState($slug: String!) {
     fantasyLeagueState(slug: $slug) {
       isAdmin
+      canOrganise
       fanCount
       seasonVoters
       serverTime

@@ -5,14 +5,14 @@ import LogoutIcon from '@mui/icons-material/Logout';
 import GroupsIcon from '@mui/icons-material/Groups';
 import { useNavigate } from "react-router-dom";
 import { useAuthContext } from "../../hooks/useAuthContext";
-import { clearItem } from "../../utils/localStore";
+import { clearAuthCredentials } from "../../utils/authStorage";
 
 const PlayerSidebar = () => {
     const navigate = useNavigate();
     const { dispatch } = useAuthContext();
 
     const handleLogout = () => {
-        clearItem("auth_token");
+        clearAuthCredentials();
         dispatch({ type: 'LOGOUT', payload: { user: null } });
         navigate("/");
     }

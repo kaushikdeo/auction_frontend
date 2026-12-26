@@ -6,6 +6,7 @@ import { useAuthContext } from "../../hooks/useAuthContext";
 import GavelIcon from '@mui/icons-material/Gavel';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import GroupsIcon from '@mui/icons-material/Groups';
+import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 
 const UserRole = () => {
 
@@ -21,6 +22,9 @@ const UserRole = () => {
     } else if(i === 2) {
       dispatch({type: 'UPDATEROLE', payload: Constants.Viewer})
       navigate("/");
+    } else if (i === 3) {
+      dispatch({type: 'UPDATEROLE', payload: Constants.Fantasy})
+      navigate("/fantasy");
     } else {
       dispatch({type: 'UPDATEROLE', payload: Constants.Player})
       navigate("/");
@@ -67,6 +71,17 @@ const UserRole = () => {
             <div className="content-wrapper">
               <h3>Viewer</h3>
               <p className="role-desc">Monitor auction progress and analyze team compositions.</p> 
+            </div>
+            <div className="hover-indicator"></div>
+          </div>
+
+          <div className="role-card" onClick={() => handleRoleSelect(3)}>
+            <div className="icon-wrapper">
+              <EmojiEventsIcon className="role-icon" />
+            </div>
+            <div className="content-wrapper">
+              <h3>Fantasy League</h3>
+              <p className="role-desc">Season and match predictions, leaderboards, and organiser tools.</p>
             </div>
             <div className="hover-indicator"></div>
           </div>

@@ -1,0 +1,178 @@
+/* Aryavarta Fantasy League v3 design tokens & layout — from Interactive Demo */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900;950&display=swap");
+.afl-root{--bg:#071320;--bg2:#0b1e2c;--surface:#132736;--surface2:#173447;--border:#315363;--ink:#f7fbff;--muted:#bbd1df;--lime:#d9fe69;--teal:#56e7c0;--cyan:#6fd8ff;--gold:#ffcc70;--red:#ff9d9e;--radius:18px}
+/* Reset global main.css `.card` carousel styles (fixed 350px height) inside fantasy shell */
+.afl-root .card{display:block;position:relative;flex-direction:unset;align-items:stretch;justify-content:flex-start;height:auto;width:auto;min-width:0;max-width:none;box-shadow:none;transform:none;font-family:inherit;text-align:left;}
+.afl-root .card:hover{transform:none;box-shadow:none;}
+.afl-root .poll{display:block;position:relative;height:auto;width:100%;min-width:0;max-width:none;flex:none;}
+*{box-sizing:border-box}html{scroll-behavior:smooth}.afl-root{margin:0;color:var(--ink);font:14px/1.54 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;background:radial-gradient(circle at 86% 4%,#154c51aa 0,transparent 27%),radial-gradient(circle at 0 40%,#143f56bb 0,transparent 35%),linear-gradient(145deg,#0a1e30,#06121d 65%);min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.48;cursor:not-allowed}a{color:var(--cyan)}.afl-root .wrap{width:min(1140px,calc(100% - 32px));margin:0 auto}.afl-root .top{position:sticky;top:0;z-index:10;background:#081624ef;border-bottom:1px solid #2d4c60;backdrop-filter:blur(14px)}.topline{padding:9px 0;display:flex;justify-content:space-between;align-items:center;gap:13px}.brand{display:flex;align-items:center;gap:11px;min-width:0}.afl-root .logo{width:54px;height:54px;object-fit:contain;background:white;padding:3px;border-radius:12px}.brand strong{font-size:20px;line-height:1.04;display:block;font-weight:950;letter-spacing:-.5px}.brand small{display:block;text-transform:uppercase;color:var(--lime);font-size:10px;letter-spacing:2px;margin-top:5px;font-weight:800}.right{display:flex;gap:8px;align-items:center}.btn{border:1px solid #55758b;border-radius:12px;padding:10px 15px;background:#25485e;color:var(--ink);font-weight:800;text-decoration:none;transition:transform .1s,background .1s}.btn:hover{background:#376076}.btn.primary{color:#0a1e23;background:var(--lime);border-color:var(--lime)}.btn.tertiary{background:transparent}.btn.small{padding:7px 10px;font-size:12px}.btn.red{color:#ffe6df;border-color:#8a565d}.btn:focus-visible,.tab:focus-visible,.control:focus{outline:2px solid var(--lime);outline-offset:2px}.tabs{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding:0 0 9px}.tabs::-webkit-scrollbar{display:none}.tab{white-space:nowrap;background:transparent;border:1px solid transparent;color:#c4d2dc;padding:9px 13px;border-radius:12px;font-weight:850;font-size:12px}.tab.active{background:var(--lime);color:#08202a}.select{background:#142d40;border:1px solid #507086;color:#fff;border-radius:12px;padding:10px;font-weight:750;max-width:240px}.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:15px;margin-top:19px}.panel{background:linear-gradient(148deg,#183849,#102433);border:1px solid #315669;border-radius:22px;padding:21px}.feature{background:radial-gradient(circle at 100% 0%,#47c6ae39,transparent 48%),linear-gradient(147deg,#1a3849,#0a2538)}.eyebrow{font-size:11px;letter-spacing:1.8px;font-weight:900;color:var(--lime);text-transform:uppercase}.hero h1{font-size:clamp(36px,5.7vw,62px);line-height:1.03;margin:12px 0;letter-spacing:-2px}.hero h1 span,.lime{color:var(--lime)}.hero p{color:#c9dce9;max-width:610px;font-size:14px}.pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:17px}.pill,.status{font-size:11px;font-weight:800;border-radius:100px;padding:5px 9px;border:1px solid #51718a;background:#244559;color:#cfe9f6}.pill.hot{background:#344c30;border-color:#68864c;color:#e4ffad}.status.live{background:#375a33;color:var(--lime);border-color:#73935a}.status.locked{background:#4c4133;border-color:#917149;color:#ffe3ac}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}.stat{background:#214457;border:1px solid #3d6277;border-radius:14px;padding:13px}.stat b{font-size:29px;display:block;line-height:1;color:var(--lime)}.stat span{font-size:12px;color:#c7d9e5}.content{padding:25px 0 65px}.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:16px}.section-head h2{font-size:24px;line-height:1.15;margin:0}.section-head p{margin:0;color:var(--muted);font-size:12px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.card{background:linear-gradient(145deg,#162e40,#102638);border:1px solid #345569;border-radius:18px;padding:18px}.card h3{margin:0 0 8px;font-size:18px;line-height:1.2}.card p{color:var(--muted);font-size:13px;margin:5px 0 10px}.card.highlight{border-color:#79b876;background:linear-gradient(135deg,#26464a,#15332f)}.callout{background:#233c44;border:1px solid #5b8377;padding:14px 16px;color:#e0fff2;border-radius:14px;margin:12px 0}.note{color:var(--muted);font-size:12px}.break{height:1px;background:#36556c;margin:14px 0}.field{display:block;font-size:12px;color:#d8eaf1;font-weight:800;margin:12px 0 5px}.control{display:block;background:#091e2e;color:#f5fbff;border:1px solid #587b8f;border-radius:12px;padding:11px 12px;width:100%;min-height:44px}.control::placeholder{color:#869fb3}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.foot{padding:23px 0 27px;border-top:1px solid #345265;color:#a6bfcd}.footflex{display:flex;gap:14px;align-items:center}.foot img{width:45px;height:44px;object-fit:contain;border-radius:8px;background:#fff;padding:2px}.foot small{display:block}.tour-card{min-height:220px;display:flex;flex-direction:column;justify-content:space-between}.tour-title{font-size:22px;font-weight:950;letter-spacing:-.5px}.tour-ed{color:var(--lime);font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:1.3px}.tour-card:hover{border-color:#81bc97}.tablewrap{overflow-x:auto;border:1px solid #2e566c;border-radius:17px}.tablewrap table{border-collapse:collapse;width:100%;min-width:570px;background:#0f2637}th,td{text-align:left;padding:11px;border-bottom:1px solid #2f5064;font-size:12px}th{background:#244557;text-transform:uppercase;color:var(--lime);letter-spacing:.9px;font-size:10px}tr:last-child td{border:0}tr.me{background:#294a51}.rank{font-size:18px;color:var(--lime);font-weight:950}.match{background:linear-gradient(140deg,#1a3b4d,#0f283b);border:1px solid #3e6479;border-radius:17px;padding:17px}.match.highlight{border-color:var(--lime)}.versus{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:19px;font-weight:950}.versus span{flex:1}.versus span:last-child{text-align:right}.vs{font-size:11px;color:#93b1c6;font-weight:800}.matchmeta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.timeline{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:14px}.poll{background:#173548;border:1px solid #396278;border-radius:15px;padding:15px}.poll h3{font-size:14px;margin:0 0 11px}.barrow{margin:10px 0}.barhead{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:12px}.barhead strong{color:var(--lime)}.track{width:100%;height:9px;background:#0a2436;border-radius:99px;overflow:hidden;margin-top:6px}.track i{display:block;height:100%;background:linear-gradient(90deg,#33d8cc,var(--lime));border-radius:99px}.sub{font-size:12px;color:var(--cyan);font-weight:900}.person{display:inline-block;border:1px solid #3b6478;background:#244356;border-radius:8px;padding:5px 8px;margin:3px;font-size:11px}.team{background:#163244;border:1px solid #365b6c;padding:14px;border-radius:16px}.team h3{margin:0 0 5px}.roster{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}.roster .person{margin:0}.empty{border:1px dashed #557484;padding:25px 18px;border-radius:16px;text-align:center;color:#bed5e1}.bigNo{font-size:32px;font-weight:1000;color:var(--lime)}.scoregrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.scorechip{background:#24485a;border:1px solid #3e6a7d;border-radius:12px;text-align:center;padding:10px 4px}.scorechip b{display:block;color:var(--lime);font-size:21px}.scorechip span{font-size:10px;color:#d0e3eb}.pillrow{display:flex;gap:6px;flex-wrap:wrap}.modbg{position:fixed;inset:0;background:#030c14e9;display:grid;place-items:center;z-index:30;padding:14px;overflow:auto}.modal{background:#132d3f;border:1px solid #5d7c91;border-radius:21px;padding:23px;width:min(560px,100%);max-height:95vh;overflow-y:auto}.modal h2{margin:0 0 11px}.modal .x{float:right;background:#28475a;color:#fff;border:0;border-radius:10px;font-size:24px;width:34px;height:34px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:40;padding:12px 20px;background:#284f61;color:white;border:1px solid #7e9fb0;border-radius:13px;max-width:90vw;box-shadow:0 15px 40px #000a}.admin-panel{border:1px solid #3d6275;padding:18px;background:#143043;border-radius:18px;margin:15px 0}.admin-panel h3{margin:0 0 9px}.admin-panel p{color:var(--muted);font-size:12px}.admin-top{display:flex;gap:7px;flex-wrap:wrap}.admin-top .btn{font-size:12px}.bad{color:var(--red)}.good{color:var(--lime)}.small{font-size:12px}.rule{margin:9px 0;padding:8px 0;border-bottom:1px solid #2e5166}.rule:last-child{border:0}.alert{background:#453936;color:#fff0d7;border:1px solid #a6824c;padding:12px;border-radius:12px}.demo{background:#344a32;color:#effdc3;text-align:center;padding:9px;border-bottom:1px solid #69814a;font-size:12px;font-weight:800}code{color:#d9fe69;overflow-wrap:anywhere}.checkbox{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:#e3ecf1;margin:13px 0}.checkbox input{margin-top:3px}.loading{color:var(--muted);padding:40px;text-align:center}
+@media(max-width:840px){.hero{grid-template-columns:1fr}.grid3,.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.brand strong{font-size:17px}}
+@media(max-width:560px){.wrap{width:min(100% - 24px,1140px)}.brand strong{font-size:15px}.brand small{font-size:8px;letter-spacing:1px}.afl-root .logo{width:43px;height:43px}.right{gap:5px}.right .btn{font-size:11px;padding:7px}.hero h1{font-size:39px}.hero{margin-top:12px}.panel{padding:17px}.grid2,.grid3,.grid4,.cols{grid-template-columns:1fr}.scoregrid{grid-template-columns:repeat(3,1fr)}.section-head{align-items:start;flex-direction:column;gap:5px}.select{max-width:135px;font-size:11px}.tab{padding:7px 11px;font-size:11px}.tour-card{min-height:160px}.versus{font-size:16px}}
+
+/* Season 6 fan-engagement experience */
+.demo-controls{display:flex;justify-content:center;gap:8px;margin-top:7px}.demo-controls button{border:1px solid #98b05a;background:#334d38;color:#dbeaba;border-radius:8px;padding:4px 10px;font-size:11px;font-weight:900}.demo-controls button.chosen{background:#e4ff9c;color:#1e3926}
+
+.leaderboard-table .earned{color:var(--lime)}
+
+.spotlight{margin-bottom:15px;background:linear-gradient(110deg,#193b40,#123b49 55%,#112b3c);border-color:#6d9986}
+.mine-label{color:#091d2a;background:var(--lime);font-size:9px;font-weight:900;border-radius:4px;padding:2px 4px;margin-left:5px}
+.barrow.myvote{background:#2a4f47;padding:7px;border-radius:9px;outline:1px solid #6c9f76}
+.barrow.myvote .track i{background:linear-gradient(90deg,#f2b663,var(--lime))}
+.personal-pulse{font-size:11px;background:#2d5048;color:#e8f7df;border-radius:9px;padding:8px 10px;margin-top:10px}
+.rank-stamp{font-size:52px;line-height:1;font-weight:1000;color:var(--lime);margin:14px 0}
+.ranking-spark{width:100%;height:96px;display:block;margin:15px auto 7px;border-radius:9px;background:#0b2837}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0}
+.compare-grid>div{padding:12px;background:#22485a;border:1px solid #3f6372;border-radius:12px}
+.compare-grid span,.compare-grid b{display:block}.compare-grid b{font-size:18px}
+.stats-flow{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}.stats-flow span{background:#234b50;border:1px solid #41696c;border-radius:9px;padding:6px 9px;font-size:12px}
+tr[data-rival-id]{cursor:pointer}tr[data-rival-id]:hover{background:#294851}tr.rival-row{background:#343d56}
+.recap-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.score-recap{padding:12px;background:#173c3e;border:1px solid #5b8c71;border-radius:12px;margin:10px 0}.recap-chip{font-size:10px;border-radius:8px;padding:6px 8px;background:#334452}.recap-chip.hit{background:#375b39;color:#eaffbf}.recap-chip.miss{color:#d2bfc4;background:#453f49}
+.pulse-details{margin:12px 0;padding:12px;border:1px solid #497181;border-radius:12px}.pulse-details summary{cursor:pointer;font-weight:800;color:var(--cyan)}
+@media(max-width:560px){.leaderboard-table{min-width:0!important}.leaderboard-table th:nth-child(n+5),.leaderboard-table td:nth-child(n+5){display:none}.leaderboard-table th,.leaderboard-table td{padding:9px 6px;font-size:11px}.leaderboard-table td:nth-child(2){max-width:115px;overflow-wrap:anywhere}.rank-stamp{font-size:43px}.stats-flow{display:grid;grid-template-columns:1fr}.compare-grid b{font-size:15px}}
+.afl-root .ant-input,.afl-root .ant-input-number{background:#091e2e!important;color:#f5fbff!important;border-color:#587b8f!important;}
+.afl-root .ant-select.control,.afl-root .ant-select.fantasy-control{width:100%;padding:0;border:none!important;background:transparent!important;min-height:0;border-radius:0;display:block;}
+.afl-root .ant-select .ant-select-selector{border:1px solid #587b8f!important;border-radius:12px!important;background:#091e2e!important;color:#f5fbff!important;min-height:44px!important;padding:4px 36px 4px 12px!important;box-shadow:none!important;align-items:center;}
+.afl-root .ant-select:not(.ant-select-disabled):hover .ant-select-selector{border-color:#6f94a8!important;}
+.afl-root .ant-select-focused:not(.ant-select-disabled) .ant-select-selector,.afl-root .ant-select-open .ant-select-selector{border-color:var(--lime)!important;box-shadow:0 0 0 2px rgba(217,254,105,.12)!important;}
+.afl-root .ant-select-disabled .ant-select-selector{opacity:.55;background:#0a1926!important;}
+.afl-root .ant-select .ant-select-arrow,.afl-root .ant-select .ant-select-clear{color:#9ec5d9!important;inset-inline-end:12px;}
+.afl-root .ant-select .ant-select-arrow{font-size:11px;}
+.afl-root .ant-picker.control{width:100%;padding:0;border:none!important;background:transparent!important;min-height:0;}
+.afl-root .ant-picker{border:1px solid #587b8f!important;border-radius:12px!important;background:#091e2e!important;color:#f5fbff!important;min-height:44px!important;padding:4px 12px!important;width:100%;}
+.afl-root .ant-picker:hover{border-color:#6f94a8!important;}
+.afl-root .ant-picker-focused{border-color:var(--lime)!important;box-shadow:0 0 0 2px rgba(217,254,105,.12)!important;}
+.afl-root .ant-picker-suffix,.afl-root .ant-picker-clear{color:#9ec5d9!important;}
+.afl-select-popup.ant-select-dropdown{background:#0d2436!important;border:1px solid #587b8f;border-radius:12px;padding:4px;}
+.afl-select-popup .ant-select-item{border-radius:8px;color:#f5fbff;}
+.afl-select-popup .ant-select-item-option-active{background:#26464a!important;}
+.afl-select-popup .ant-select-item-option-selected:not(.ant-select-item-option-disabled){background:#2a4f47!important;color:#e4ffad!important;font-weight:700;}
+.afl-picker-popup.ant-picker-dropdown .ant-picker-panel-container{background:#0d2436!important;border:1px solid #587b8f;border-radius:12px;}
+.afl-picker-popup .ant-picker-cell-in-view{color:#f5fbff;}
+.afl-picker-popup .ant-picker-header,.afl-picker-popup .ant-picker-content th{color:#bbd1df;}
+.afl-root .ant-form-item-label>label{color:#d8eaf1!important;}
+.afl-root .ant-table{background:#0f2637;color:#f7fbff;}
+.afl-root .ant-table-thead>tr>th{background:#244557!important;color:#d9fe69!important;}
+.afl-root{width:100%;min-height:100vh;min-height:100dvh;isolation:isolate;display:flex;flex-direction:column;}
+.afl-root>main.wrap{flex:1 0 auto;}
+.afl-root>footer.foot{flex-shrink:0;margin-top:auto;}
+.afl-root .brand{margin:0;}
+.afl-root h1,.afl-root h2,.afl-root h3{color:var(--ink);}
+.afl-root .card h3,.afl-root .admin-panel h3,.afl-root .panel h3{color:var(--ink);}
+.afl-root .meta{color:var(--muted);font-size:13px;}
+.afl-root .ant-btn-primary:not(:disabled){background:var(--lime)!important;border-color:var(--lime)!important;color:#0a1e23!important;font-weight:800;}
+.afl-root .ant-btn-default:not(:disabled){background:#25485e!important;border-color:#55758b!important;color:var(--ink)!important;}
+.afl-root .ant-btn-dangerous{border-color:#8a565d!important;color:#ffe6df!important;background:transparent!important;}
+.afl-root .ant-select-selection-placeholder{color:#869fb3!important;}
+.afl-root .ant-select-selection-item{color:#f5fbff!important;}
+.afl-root .ant-picker-input>input{color:#f5fbff!important;}
+.afl-root .ant-checkbox-wrapper{color:#e3ecf1;}
+.afl-root .ant-form-item-required::before{color:#ff9d9e!important;}
+.afl-root .fantasy-form .ant-form-item{margin-bottom:14px;}
+.afl-root .admin-panel .team .person{display:inline-block;margin:2px 4px 2px 0;}
+.afl-root .ant-spin{color:var(--lime);}
+.afl-root th,.afl-root td{text-align:left;padding:11px;border-bottom:1px solid #2f5064;font-size:12px;color:var(--ink);}
+.afl-root th{background:#244557;text-transform:uppercase;color:var(--lime);letter-spacing:.9px;font-size:10px;}
+.afl-root .ant-picker-dropdown,.afl-root .ant-select-dropdown{z-index:1200;}
+.afl-root .admin-organiser{display:flex;flex-direction:column;gap:16px;}
+.afl-root .admin-organiser .section-head{align-items:flex-start;gap:8px;margin-bottom:4px;}
+.afl-root .admin-organiser .section-head h2{margin:4px 0 0;}
+.afl-root .admin-organiser .section-head>p{margin:6px 0 0;max-width:52rem;}
+.afl-root .admin-organiser .admin-panel{margin:0;}
+.afl-root .admin-organiser .admin-panel>h3{margin:0 0 10px;font-size:18px;font-weight:800;line-height:1.25;}
+.afl-root .admin-organiser .admin-panel>p.note{margin:0 0 12px;max-width:52rem;}
+.afl-root .admin-organiser .pillrow{margin:0 0 12px;}
+.afl-root .admin-organiser .admin-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;}
+.afl-root .admin-organiser .admin-actions .btn{margin:0;}
+.afl-root .admin-organiser .admin-callout{margin:0 0 12px;max-width:52rem;}
+.afl-root .admin-organiser .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;}
+.afl-root .admin-organiser .admin-form{max-width:720px;}
+.afl-root .admin-organiser .publish-form{max-width:100%;}
+.afl-root .admin-organiser .publish-form .cols{max-width:720px;}
+.afl-root .admin-squads-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:13px;margin:14px 0 16px;}
+.afl-root .admin-squads-grid .team{min-height:0;}
+.afl-root .admin-squads-grid .team h4{font-size:16px;margin:4px 0 6px;font-weight:800;color:var(--ink);}
+.afl-root .admin-squads-grid .roster{display:flex;flex-wrap:wrap;gap:5px;}
+.afl-root .admin-organiser .roster-import,.afl-root .admin-panel textarea.control{min-height:120px;resize:vertical;max-width:720px;}
+.afl-root .admin-panel .ant-input-textarea textarea{background:#091e2e!important;color:#f5fbff!important;border-color:#587b8f!important;}
+.afl-root .admin-organiser .fantasy-form .ant-form-item{margin-bottom:12px;}
+.afl-root .admin-organiser .fantasy-form .ant-form-item-label{padding-bottom:4px;}
+.afl-root .admin-organiser .fantasy-form .ant-form-item-label>label{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);height:auto;}
+.afl-root .admin-organiser .fantasy-form .ant-select,.afl-root .admin-organiser .fantasy-form .ant-input{width:100%;}
+.afl-root .admin-organiser .fantasy-form .ant-input{background:#091e2e!important;border-color:#587b8f!important;color:#f5fbff!important;min-height:44px!important;}
+.afl-root .admin-organiser .fantasy-form button.btn[type='submit']{margin-top:4px;}
+.afl-root .admin-organiser button.btn.red:disabled{opacity:.42;border-color:#4a5560;color:#8fa0ad;background:#1a2835;}
+.afl-root .admin-organiser button.btn.red:not(:disabled){border-color:#e8a0a8;}
+.afl-root .admin-organiser button.btn.primary:disabled{opacity:1;background:#3d4f3a!important;border-color:#3d4f3a!important;color:#6e7f6b!important;cursor:not-allowed;}
+.afl-root .audit-log{background:#091e2e;border:1px solid #2d4c60;border-radius:10px;padding:12px;font-size:12px;line-height:1.5;max-height:320px;overflow:auto;color:var(--ink);white-space:pre-wrap;}
+@media(max-width:720px){.afl-root .admin-organiser .cols{grid-template-columns:1fr;}}
+.afl-root .season-layout{display:flex;flex-direction:column;gap:15px;}
+.afl-root .season-layout>.section-head{margin-bottom:0;align-items:flex-end;}
+.afl-root .season-layout>.section-head>p{max-width:min(420px,42%);margin:0;text-align:right;line-height:1.45;color:var(--muted);}
+.afl-root .season-top{align-items:stretch;}
+.afl-root .season-top>.card{display:flex;flex-direction:column;}
+.afl-root .season-challenge h3{margin:6px 0 8px;}
+.afl-root .season-challenge .season-lead{margin:0 0 10px;max-width:28rem;}
+.afl-root .season-stats{margin:0 0 4px;}
+.afl-root .season-challenge .break{height:1px;background:#2d4c60;margin:12px 0;}
+.afl-root .season-schedule{margin:9px 0 0;}
+.afl-root .season-ballot-card h3{margin:0 0 12px;}
+.afl-root .season-ballot-card .season-form{flex:1;}
+.afl-root .season-empty{min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 16px;line-height:1.55;}
+.afl-root .season-fan-pulse{margin-top:0!important;overflow:visible;}
+.afl-root .season-pulse-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:0 0 14px;width:100%;}
+.afl-root .season-pulse-head-main{flex:1;min-width:200px;}
+.afl-root .season-pulse-head h2{margin:4px 0 0;font-size:24px;line-height:1.15;}
+.afl-root .season-pulse-head .eyebrow{display:block;margin:0 0 4px;}
+.afl-root .season-pulse-head .submissions-count{margin:0;color:var(--muted);font-size:12px;white-space:nowrap;}
+.afl-root .season-poll-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;width:100%;align-items:start;grid-auto-rows:min-content;}
+.afl-root .season-poll-grid .season-poll-item{width:100%;min-width:0;margin:0;box-sizing:border-box;}
+.afl-root .season-poll-grid .poll h3{line-height:1.35;}
+.afl-root .season-poll-grid .poll .note{margin:0;line-height:1.45;}
+.afl-root .season-rollcall{margin-top:0!important;align-items:stretch;}
+.afl-root .season-rollcall .card h3{margin:0 0 8px;}
+.afl-root .season-rollcall .note{margin:0 0 10px;}
+.afl-root .season-form .ant-form-item{margin-bottom:12px;}
+.afl-root .season-form .ant-select,.afl-root .season-form .ant-select-selector{width:100%!important;}
+.afl-root .season-checkbox .ant-form-item-control-input{min-height:auto;}
+.afl-root .season-checkbox{margin-bottom:8px;}
+@media(max-width:900px){.afl-root .season-layout>.section-head{flex-direction:column;align-items:flex-start;gap:8px;}.afl-root .season-layout>.section-head>p{max-width:none;text-align:left;}}
+@media(max-width:640px){.afl-root .season-poll-grid{grid-template-columns:1fr;}}
+.afl-root .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:start;}
+.afl-root .season-top.grid2{align-items:stretch;}
+.afl-root .publish-match-empty{display:flex;flex-direction:column;gap:12px;}
+.afl-root .dugout-layout{display:flex;flex-direction:column;gap:15px;}
+.afl-root .dugout-top{align-items:stretch;}
+.afl-root .dugout-awards{margin-top:0;}
+.afl-root .dugout-award-stats{margin-top:14px;}
+.afl-root .dugout-awards-note{margin-top:12px;margin-bottom:0;}
+.afl-root .match-centre-layout{display:flex;flex-direction:column;gap:15px;}
+.afl-root .hub-section-head{align-items:flex-end;}
+.afl-root .hub-section-head .section-head-main{flex:1;min-width:0;}
+.afl-root .hub-section-head .section-head-sub{margin:8px 0 0;max-width:36rem;line-height:1.45;}
+.afl-root .hub-section-head .section-head-aside{flex-shrink:0;margin-bottom:4px;}
+.afl-root .hub-section-head .section-head-aside-text{margin:0;max-width:min(420px,42%);text-align:right;line-height:1.45;color:var(--muted);}
+.afl-root .match-centre-empty{min-height:140px;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px 20px;}
+.afl-root .match-centre-grid{align-items:start;}
+.afl-root article.match{display:block;width:100%;min-width:0;box-sizing:border-box;}
+.afl-root article.match .matchmeta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
+.afl-root article.match .timeline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;}
+.afl-root article.match .match-form{margin-top:14px;}
+.afl-root article.match .match-closed-note{margin-top:12px;}
+.afl-root article.match a{color:var(--cyan);font-size:13px;}
+@media(max-width:900px){.afl-root .hub-section-head{align-items:flex-start;flex-wrap:wrap;}.afl-root .hub-section-head .section-head-aside{align-self:flex-start;margin-top:8px;}.afl-root .hub-section-head .section-head-aside-text{max-width:none;text-align:left;}}
+.fantasy-promote-modal-wrap .ant-modal-content{border:1px solid #2d4c60;box-shadow:0 24px 80px #000000aa;}
+.fantasy-promote-modal-wrap .ant-modal-header{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #2d4c60;}
+.fantasy-promote-modal-wrap .ant-modal-title{font-weight:800;letter-spacing:-.3px;}
+.fantasy-promote-modal-wrap .promote-sub{color:#bbd1df;margin:0 0 16px;line-height:1.5;}
+.fantasy-promote-modal-wrap .fantasy-form .ant-form-item-label>label{color:#d8eaf1!important;font-size:12px;text-transform:uppercase;letter-spacing:.5px;}
+.fantasy-promote-modal-wrap .ant-input,.fantasy-promote-modal-wrap .ant-picker{width:100%;background:#091e2e!important;border-color:#587b8f!important;color:#f7fbff!important;}
+.fantasy-promote-modal-wrap .ant-input::placeholder,.fantasy-promote-modal-wrap .ant-picker input::placeholder{color:#8fa8b8!important;opacity:1;}
+.fantasy-promote-modal-wrap .ant-picker-input>input{color:#f7fbff!important;}
+.fantasy-promote-modal-wrap .ant-picker-suffix,.fantasy-promote-modal-wrap .ant-picker-clear{color:#bbd1df!important;}
+.fantasy-promote-modal-wrap .promote-linked-box{margin-bottom:16px;padding:14px;border-radius:12px;border:1px solid #5b8c71;background:#173c3e;}
+.fantasy-promote-modal-wrap .promote-linked-box strong{color:#f7fbff;display:block;margin-bottom:6px;}
+.fantasy-promote-modal-wrap .promote-linked-box .note{color:#bbd1df;margin:0 0 12px;font-size:13px;line-height:1.45;}
+.fantasy-promote-modal-wrap .promote-actions{margin-top:8px;display:flex;flex-direction:column;gap:10px;}
+.fantasy-promote-modal-wrap .btn{width:100%;justify-content:center;}
+.fantasy-promote-modal-wrap .ant-btn-primary{background:#d9fe69!important;border-color:#d9fe69!important;color:#0a1e23!important;font-weight:800;}
+.fantasy-promote-modal-wrap .ant-btn-dangerous{background:#3d1f28!important;border-color:#a44d5c!important;color:#ffd6dc!important;}

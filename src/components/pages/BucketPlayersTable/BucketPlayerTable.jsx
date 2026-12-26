@@ -75,7 +75,7 @@ const BucketPlayerTable = ({
           placeholder="Search"
           onChange={onSearchChange}
         />
-        <div style={{ overflowY: "scroll" }} className="playertableContainer">
+        <div style={{ overflowY: "scroll" }} className="playertableContainer auction-mui-table">
           <TableContainer component={Paper}>
             <Table
               stickyHeader
@@ -93,6 +93,14 @@ const BucketPlayerTable = ({
                   <TableCell align="left">
                     <h6><b>Player Type</b></h6>
                   </TableCell>
+                  <TableCell align="right">
+                    <h6><b>Action</b></h6>
+                  </TableCell>
+                  {!isRandomSelection ? (
+                    <TableCell align="right">
+                      <h6><b>Select</b></h6>
+                    </TableCell>
+                  ) : null}
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -101,8 +109,8 @@ const BucketPlayerTable = ({
                     key={row.playerId}
                     sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
                   >
-                    <TableCell component="th" scope="row">
-                      <Avatar sx={{ bgcolor: "rebeccapurple" }}>{`${
+                    <TableCell component="td" align="center">
+                      <Avatar>{`${
                         row.playerName.split(" ")[0].split("")[0]
                       }${row.playerName.split(" ")[1].split("")[0]}`}</Avatar>
                     </TableCell>

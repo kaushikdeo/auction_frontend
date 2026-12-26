@@ -19,7 +19,7 @@ const PlayerSidebar = () => {
 
     return (
         <div className="sidebar">
-            <div className="top"><span className="logo">Fantasy Hammer</span></div>
+            <div className="top"><span className="sidebar-brand">Fantasy Hammer</span></div>
             <div className="center">
                 <div className="menu-group">
                     <span className="title">MAIN</span>
@@ -37,6 +37,16 @@ const PlayerSidebar = () => {
                         <li onClick={() => navigate("/playerDashboard")}>
                             <GroupsIcon className="icon"/>
                             <span>My Teams</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div className="menu-group">
+                    <span className="title">FANTASY</span>
+                    <ul>
+                        <li onClick={() => navigate('/fantasy')}>
+                            <GroupsIcon className="icon"/>
+                            <span>Fantasy League</span>
                         </li>
                     </ul>
                 </div>

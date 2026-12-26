@@ -1,0 +1,109 @@
+// Auction app only — import from auction MUI table components (not Fantasy).
+$auction-table-bg: #18181b;
+$auction-table-head: #27272a;
+$auction-table-border: #3f3f46;
+$auction-table-text: #f4f4f5;
+$auction-table-muted: #a1a1aa;
+
+.auction-mui-table {
+  background-color: $auction-table-bg;
+  border: 1px solid #27272a;
+  border-radius: 4px;
+
+  .MuiPaper-root {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    color: $auction-table-text !important;
+  }
+
+  .MuiTable-root {
+    background-color: transparent !important;
+  }
+
+  .MuiTableCell-root {
+    border-bottom: 1px solid #27272a !important;
+    color: $auction-table-muted !important;
+    padding: 12px 16px;
+    background-color: transparent !important;
+  }
+
+  .MuiTableCell-head,
+  .MuiTableCell-stickyHeader {
+    background-color: $auction-table-head !important;
+    color: $auction-table-text !important;
+    font-weight: 600 !important;
+    border-bottom: 1px solid $auction-table-border !important;
+    z-index: 2;
+  }
+
+  .MuiTableBody-root {
+    .MuiTableCell-root,
+    th.MuiTableCell-root,
+    td.MuiTableCell-root {
+      background-color: transparent !important;
+      color: $auction-table-text !important;
+    }
+
+    .MuiTableRow-root:nth-of-type(even) {
+      background-color: rgba(255, 255, 255, 0.02);
+    }
+
+    .MuiTableRow-root:hover {
+      background-color: rgba(255, 255, 255, 0.04) !important;
+    }
+  }
+
+  .tableCellStyle {
+    font-size: 13px !important;
+    color: $auction-table-text !important;
+  }
+
+  .MuiButton-contained {
+    background-color: #27272a;
+    color: $auction-table-text;
+    box-shadow: none;
+    border: 1px solid #27272a;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    min-height: 40px;
+    min-width: 44px;
+
+    &:hover {
+      background-color: #059669;
+      border-color: #059669;
+      color: #fff;
+    }
+  }
+
+  .MuiAvatar-root {
+    background-color: #3f3f46 !important;
+    color: $auction-table-text !important;
+  }
+}
+
+.auction-captain-tables {
+  @extend .auction-mui-table;
+
+  .MuiTableContainer-root {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border: 1px solid $auction-table-border;
+    border-radius: 6px;
+    height: 450px;
+    overflow-y: auto;
+
+    &::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    &::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: $auction-table-border;
+      border-radius: 3px;
+    }
+  }
+}

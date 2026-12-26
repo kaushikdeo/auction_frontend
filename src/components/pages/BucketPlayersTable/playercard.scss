@@ -65,16 +65,11 @@ button.primary.ghost {
 	padding: 7px;
 }
 
-.playertableContainer {
+.card-container .playertableContainer,
+.card-container .playertable {
     background-color: #231E39;
-    -ms-overflow-style: none; /* for Internet Explorer, Edge */
-    scrollbar-width: none; /* for Firefox */
-    overflow-y: hidden;
-}
-.playertable{
-    background-color: #231E39;
-    -ms-overflow-style: none; /* for Internet Explorer, Edge */
-    scrollbar-width: none; /* for Firefox */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
     overflow-y: hidden;
 }
 

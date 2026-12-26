@@ -18,6 +18,7 @@ const PlayerDashboard = () => {
     const [auctionedPlayer] = useState(null);
     const [currentUserData, setCurrentUserData] = useState(null);
     const [fetchedAuction, setFetchedAuctions] = useState([]);
+    const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
     useEffect(() => {
         if (!playerAuctionLoading && !playerAuctionError && playerAuctionData && playerAuctionData.getPlayerAuctions && playerAuctionData.getPlayerAuctions.length) {
@@ -69,7 +70,10 @@ const PlayerDashboard = () => {
     if (loggedInUserLoading) return <LoadingPage />;
 
     return (
-        <div className="player-dashboard-container">
+        <div className={`player-dashboard-container${mobileNavOpen ? ' nav-open' : ''}`}>
+            {mobileNavOpen ? (
+                <button type="button" className="mobile-nav-backdrop" aria-label="Close menu" onClick={() => setMobileNavOpen(false)} />
+            ) : null}
             <PlayerSidebar />
             <div className="dashboard-content">
                 {currentUserData ? (
@@ -125,6 +129,18 @@ const PlayerDashboard = () => {
                         </Modal>}
 
                         <header className="dashboard-header">
+                            <button
+                                type="button"
+                                className="mobile-nav-toggle"
+                                aria-label="Open menu"
+                                onClick={() => setMobileNavOpen(true)}
+                            >
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                                    <line x1="4" y1="6" x2="20" y2="6" />
+                                    <line x1="4" y1="12" x2="20" y2="12" />
+                                    <line x1="4" y1="18" x2="20" y2="18" />
+                                </svg>
+                            </button>
                             <h1>Player Dashboard</h1>
                             <div className="welcome-text">
                                 Welcome, <span>{currentUserData.firstName} {currentUserData.lastName}</span>

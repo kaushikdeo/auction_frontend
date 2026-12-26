@@ -52,14 +52,16 @@ const UnallocatedplayerTable = ({selectPlayer, isRandomSelection, currentAuction
             <div>
                 <span className="title">{`Unsold Player Bucket (${allUnsoldPlayersData.length})`}</span>
                 <Input prefix={<UserOutlined style={{ color: 'rgba(0,0,0,.25)' }} />} className="searchInputStyle" placeholder="Search" onChange={onSearchChange} />
-                 <div style={{overflowY: "scroll"}} className="playertableContainer">
+                 <div style={{overflowY: "scroll"}} className="playertableContainer auction-mui-table">
                 <TableContainer component={Paper}>
                     <Table stickyHeader sx={{ minWidth: 650 }} aria-label="simple table">
                         <TableHead>
                         <TableRow>
-                            <TableCell><h6>Player Name</h6></TableCell>
+                            <TableCell><h6>Player Icon</h6></TableCell>
                             <TableCell align="left"><h6>Player Name</h6></TableCell>
                             <TableCell align="left"><h6>Player Type</h6></TableCell>
+                            <TableCell align="right"><h6>Action</h6></TableCell>
+                            {!isRandomSelection ? <TableCell align="right"><h6>Select</h6></TableCell> : null}
                         </TableRow>
                         </TableHead>
                         <TableBody>
@@ -68,8 +70,8 @@ const UnallocatedplayerTable = ({selectPlayer, isRandomSelection, currentAuction
                             key={row.playerId}
                             sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
                             >
-                            <TableCell component="th" scope="row">
-                                <Avatar sx={{ bgcolor: "rebeccapurple" }}>{`${row.playerName.split(" ")[0].split("")[0]}${row.playerName.split(" ")[1].split("")[0]}`}</Avatar>
+                            <TableCell component="td" align="center">
+                                <Avatar>{`${row.playerName.split(" ")[0].split("")[0]}${row.playerName.split(" ")[1].split("")[0]}`}</Avatar>
                             </TableCell>
                             <TableCell className="tableCellStyle" align="left"><b>{row.playerName}</b></TableCell>
                             <TableCell className="tableCellStyle" align="left">{row.playerType}</TableCell>

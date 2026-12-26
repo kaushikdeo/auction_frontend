@@ -16,6 +16,10 @@ import PlayerDashboard from "../PlayerComponents/PlayerDashboard";
 import ViewerAuctionList from "../ViewerComponents/ViewerAuctionList";
 import ViewerSingleAuction from "../ViewerComponents/ViewerSingleAuction";
 import PlayerConnections from "../Auctions/PlayerConnections";
+import FantasyLeagueList from "../Fantasy/FantasyLeagueList";
+import FantasyCreateLeague from "../Fantasy/FantasyCreateLeague";
+import FantasyLeagueHub from "../Fantasy/FantasyLeagueHub";
+import FantasyAdmin from "../Fantasy/FantasyAdmin";
 const Navigation = () => {
   return (
     <Routes>
@@ -39,6 +43,10 @@ const Navigation = () => {
         <Route path="/connections" element={<PlayerConnections />} />
         <Route path="/viewerAuctionList" element={<ViewerAuctionList />} />
         <Route path="/viewerAuction/:auctionId" element={<ViewerSingleAuction />} />
+        <Route path="/fantasy" element={<FantasyLeagueList />} />
+        <Route path="/fantasy/new" element={<FantasyCreateLeague />} />
+        <Route path="/fantasy/:slug/admin" element={<FantasyAdmin />} />
+        <Route path="/fantasy/:slug" element={<FantasyLeagueHub />} />
       </Route>
     </Routes>
   );

@@ -34,4 +34,44 @@ $text-secondary: #a1a1aa; // Zinc 400
             font-weight: 500;
         }
     }
+
+    @media (max-width: 768px) {
+        .sidebar {
+            display: none;
+        }
+
+        .homeContainer {
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+
+        .widgets {
+            padding: 12px;
+            gap: 16px;
+        }
+
+        .navbar {
+            display: none;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .auction-live-floor .playerDetailsWidget {
+        flex-direction: column;
+        min-height: auto;
+    }
+
+    .auction-live-floor .playerDetailsWidget .left,
+    .auction-live-floor .playerDetailsWidget .right {
+        flex: none;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .auction-live-floor .teamDetailsPanel {
+        max-height: 280px;
+        overflow-x: auto;
+    }
 }

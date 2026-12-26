@@ -24,12 +24,19 @@ $primary-color: #f59e0b; // Amber 500 (Muted Gold)
         padding: 0 24px;
         border-bottom: 1px solid $border-color;
         
-        .logo {
+        .sidebar-brand {
             font-size: 16px;
             font-weight: 700;
             color: $primary-color;
             text-transform: uppercase;
             letter-spacing: 0.05em;
+            display: block;
+            width: auto;
+            height: auto;
+            background: transparent;
+            padding: 0;
+            border-radius: 0;
+            object-fit: unset;
         }
     }
 

@@ -180,6 +180,7 @@ const ExpandableTable = ({handleRevertBuy, teamCalc, intialRows, currentAuction,
     };
   })
   return (
+    <div className="auction-mui-table">
     <TableContainer component={Paper}>
       <Table aria-label="collapsible table">
         <TableHead>
@@ -200,6 +201,7 @@ const ExpandableTable = ({handleRevertBuy, teamCalc, intialRows, currentAuction,
         </TableBody>
       </Table>
     </TableContainer>
+    </div>
   );
 }
 

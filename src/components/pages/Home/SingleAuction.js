@@ -501,7 +501,7 @@ const SingleAuction = () => {
     console.log("ALL TEAMS DATA", allTeamsData);
   }, [currentBid, currentAuction, selectedPlayer]);
   return (
-    <div className="home">
+    <div className="home auction-live-floor">
       {currentAuction ? (
         <>
           <AuctionPlayerDrawer

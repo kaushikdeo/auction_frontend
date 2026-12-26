@@ -5,6 +5,7 @@ import { createClient } from 'graphql-ws';
 import { setContext } from '@apollo/client/link/context';
 import { getItem } from '../../utils/localStore';
 import { getGraphqlHttpUrl, getGraphqlWsUrl } from '../../utils/apiConfig';
+import { fantasyCacheTypePolicies } from '../../components/Fantasy/fantasyApollo';
 
 const httpLink = createHttpLink({
     uri: getGraphqlHttpUrl(),
@@ -44,5 +45,7 @@ const authLink = setContext((_, { headers }) => {
 
 export const apolloClient = new ApolloClient({
     link: splitLink,
-    cache: new InMemoryCache(),
+    cache: new InMemoryCache({
+      typePolicies: fantasyCacheTypePolicies,
+    }),
 });

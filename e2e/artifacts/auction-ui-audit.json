@@ -1,0 +1,1213 @@
+{
+  "visits": [
+    {
+      "path": "/",
+      "name": "home",
+      "role": "public",
+      "viewport": "1440",
+      "shot": "e2e/artifacts/screenshots/auction-audit/public-home-1440.png",
+      "url": "http://localhost:3000/login",
+      "dom": {
+        "hOverflow": false,
+        "stuckLoading": false,
+        "reactOverlay": false,
+        "brokenImgs": 0,
+        "tinyButtons": 0,
+        "innerOverflows": [],
+        "hasAuthShell": true,
+        "hasAuctioneerShell": false,
+        "hasPlayerShell": false,
+        "hasViewerShell": false,
+        "hasRoleShell": false,
+        "placeholderOnly": false
+      }
+    },
+    {
+      "path": "/login",
+      "name": "login",
+      "role": "public",
+      "viewport": "1440",
+      "shot": "e2e/artifacts/screenshots/auction-audit/public-login-1440.png",
+      "url": "http://localhost:3000/login",
+      "dom": {
+        "hOverflow": false,
+        "stuckLoading": false,
+        "reactOverlay": false,
+        "brokenImgs": 0,
+        "tinyButtons": 0,
+        "innerOverflows": [],
+        "hasAuthShell": true,
+        "hasAuctioneerShell": false,
+        "hasPlayerShell": false,
+        "hasViewerShell": false,
+        "hasRoleShell": false,
+        "placeholderOnly": false
+      }
+    },
+    {
+      "path": "/register",
+      "name": "register",
+      "role": "public",
+      "viewport": "1440",
+      "shot": "e2e/artifacts/screenshots/auction-audit/public-register-1440.png",
+      "url": "http://localhost:3000/register",
+      "dom": {
+        "hOverflow": false,
+        "stuckLoading": false,
+        "reactOverlay": false,
+        "brokenImgs": 0,
+        "tinyButtons": 0,
+        "innerOverflows": [],
+        "hasAuthShell": true,
+        "hasAuctioneerShell": false,
+        "hasPlayerShell": false,
+        "hasViewerShell": false,
+        "hasRoleShell": false,
+        "placeholderOnly": false
+      }
+    },
+    {
+      "path": "/",
+      "name": "home",
+      "role": "public",
+      "viewport": "390",
+      "shot": "e2e/artifacts/screenshots/auction-audit/public-home-390.png",
+      "url": "http://localhost:3000/login",
+      "dom": {
+        "hOverflow": false,
+        "stuckLoading": false,
+        "reactOverlay": false,
+        "brokenImgs": 0,
+        "tinyButtons": 0,
+        "innerOverflows": [
+          {
+            "tag": "form",
+            "class": "ant-form ant-form-vertical css-dev-only-do-not-override-p7e5j5 auth-form",
+            "sw": 320,
+            "cw": 308
+          },
+          {
+            "tag": "div",
+            "class": "ant-form-item css-dev-only-do-not-override-p7e5j5",
+            "sw": 320,
+            "cw": 308
+          },
+          {
+            "tag": "div",
+            "class": "ant-form-item css-dev-only-do-not-override-p7e5j5",
+            "sw": 320,
+            "cw": 308
+          },
+          {
+            "tag": "div",
+            "class": "ant-form-item css-dev-only-do-not-override-p7e5j5",
+            "sw": 320,
+            "cw": 308
+          }
+        ],
+        "hasAuthShell": true,
+        "hasAuctioneerShell": false,
+        "hasPlayerShell": false,
+        "hasViewerShell": false,
+        "hasRoleShell": false,
+        "placeholderOnly": false
+      }
+    },
+    {
+      "path": "/login",
+      "name": "login",
+      "role": "public",
+      "viewport": "390",
+      "shot": "e2e/artifacts/screenshots/auction-audit/public-login-390.png",
+      "url": "http://localhost:3000/login",
+      "dom": {
+        "hOverflow": false,
+        "stuckLoading": false,
+        "reactOverlay": false,
+        "brokenImgs": 0,
+        "tinyButtons": 0,
+        "innerOverflows": [
+          {
+            "tag": "form",
+            "class": "ant-form ant-form-vertical css-dev-only-do-not-override-p7e5j5 auth-form",
+            "sw": 320,
+            "cw": 308
+          },
+          {
+            "tag": "div",
+            "class": "ant-form-item css-dev-only-do-not-override-p7e5j5",
+            "sw": 320,
+            "cw": 308
+          },
+          {
+            "tag": "div",
+            "class": "ant-form-item css-dev-only-do-not-override-p7e5j5",
+            "sw": 320,
+            "cw": 308
+          },
+          {
+            "tag": "div",
+            "class": "ant-form-item css-dev-only-do-not-override-p7e5j5",
+            "sw": 320,
+            "cw": 308
+          }
+        ],
+        "hasAuthShell": true,
+        "hasAuctioneerShell": false,
+        "hasPlayerShell": false,
+        "hasViewerShell": false,
+        "hasRoleShell": false,
+        "placeholderOnly": false
+      }
+    },
+    {
+      "path": "/register",
+      "name": "register",
+      "role": "public",
+      "viewport": "390",
+      "shot": "e2e/artifacts/screenshots/auction-audit/public-register-390.png",
+      "url": "http://localhost:3000/register",
+      "dom": {
+        "hOverflow": false,
+        "stuckLoading": false,
+        "reactOverlay": false,
+        "brokenImgs": 0,
+        "tinyButtons": 0,
+        "innerOverflows": [
+          {
+            "tag": "form",
+            "class": "ant-form ant-form-vertical css-dev-only-do-not-override-p7e5j5 auth-form",
+            "sw": 320,
+            "cw": 308
+          },
+          {
+            "tag": "div",
+            "class": "ant-form-item css-dev-only-do-not-override-p7e5j5",
+            "sw": 320,
+            "cw": 308
+          },
+          {
+            "tag": "div",
+            "class": "ant-form-item css-dev-only-do-not-override-p7e5j5",
+            "sw": 320,
+            "cw": 308
+          },
+          {
+            "tag": "div",
+            "class": "ant-form-item css-dev-only-do-not-override-p7e5j5",
+            "sw": 320,
+            "cw": 308
+          },
+          {
+            "tag": "div",
+            "class": "register-grid",
+            "sw": 320,
+            "cw": 308
+          }
+        ],
+        "hasAuthShell": true,
+        "hasAuctioneerShell": false,
+        "hasPlayerShell": false,
+        "hasViewerShell": false,
+        "hasRoleShell": false,
+        "placeholderOnly": false
+      }
+    },
+    {
+      "path": "/auctioneerDashboard",
+      "name": "logged-out-guard",
+      "role": "public",
+      "viewport": "1440",
+      "shot": "e2e/artifacts/screenshots/auction-audit/public-logged-out-guard-1440.png",
+      "url": "http://localhost:3000/login",
+      "dom": {
+        "hOverflow": false,
+        "stuckLoading": false,
+        "reactOverlay": false,
+        "brokenImgs": 0,
+        "tinyButtons": 0,
+        "innerOverflows": [],
+        "hasAuthShell": true,
+        "hasAuctioneerShell": false,
+        "hasPlayerShell": false,
+        "hasViewerShell": false,
+        "hasRoleShell": false,
+        "placeholderOnly": false
+      }
+    },
+    {
+      "path": "/role",
+      "name": "role-picker",
+      "role": "auctioneer",
+      "viewport": "1440",
+      "shot": "e2e/artifacts/screenshots/auction-audit/auctioneer-role-picker-1440.png",
+      "url": "http://localhost:3000/role",
+      "dom": {
+        "hOverflow": false,
+        "stuckLoading": false,
+        "reactOverlay": false,
+        "brokenImgs": 0,
+        "tinyButtons": 0,
+        "innerOverflows": [],
+        "hasAuthShell": false,
+        "hasAuctioneerShell": false,
+        "hasPlayerShell": false,
+        "hasViewerShell": false,
+        "hasRoleShell": true,
+        "placeholderOnly": false
+      }
+    },
+    {
+      "path": "/dashboard",
+      "name": "dashboard-alias",
+      "role": "auctioneer",
+      "viewport": "1440",
+      "shot": "e2e/artifacts/screenshots/auction-audit/auctioneer-dashboard-alias-1440.png",
+      "url": "http://localhost:3000/dashboard",
+      "dom": {
+        "hOverflow": false,
+        "stuckLoading": false,
+        "reactOverlay": false,
+        "brokenImgs": 0,
+        "tinyButtons": 0,
+        "innerOverflows": [],
+        "hasAuthShell": false,
+        "hasAuctioneerShell": false,
+        "hasPlayerShell": false,
+        "hasViewerShell": false,
+        "hasRoleShell": true,
+        "placeholderOnly": false
+      }
+    },
+    {
+      "path": "/auctioneerDashboard",
+      "name": "auctioneer-dashboard",
+      "role": "auctioneer",
+      "viewport": "1440",
+      "shot": "e2e/artifacts/screenshots/auction-audit/auctioneer-auctioneer-dashboard-1440.png",
+      "url": "http://localhost:3000/auctioneerDashboard",
+      "dom": {
+        "hOverflow": false,
+        "stuckLoading": false,
+        "reactOverlay": false,
+        "brokenImgs": 2,
+        "tinyButtons": 0,
+        "innerOverflows": [],
+        "hasAuthShell": false,
+        "hasAuctioneerShell": true,
+        "hasPlayerShell": false,
+        "hasViewerShell": false,
+        "hasRoleShell": false,
+        "placeholderOnly": false
+      }
+    },
+    {
+      "path": "/connections",
+      "name": "connections",
+      "role": "auctioneer",
+      "viewport": "1440",
+      "shot": "e2e/artifacts/screenshots/auction-audit/auctioneer-connections-1440.png",
+      "url": "http://localhost:3000/connections",
+      "dom": {
+        "hOverflow": false,
+        "stuckLoading": false,
+        "reactOverlay": false,
+        "brokenImgs": 0,
+        "tinyButtons": 0,
+        "innerOverflows": [],
+        "hasAuthShell": false,
+        "hasAuctioneerShell": true,
+        "hasPlayerShell": false,
+        "hasViewerShell": false,
+        "hasRoleShell": false,
+        "placeholderOnly": false
+      }
+    },
+    {
+      "path": "/newAuction",
+      "name": "new-auction-step1",
+      "role": "auctioneer",
+      "viewport": "1440",
+      "shot": "e2e/artifacts/screenshots/auction-audit/auctioneer-new-auction-step1-1440.png",
+      "url": "http://localhost:3000/newAuction",
+      "dom": {
+        "hOverflow": false,
+        "stuckLoading": false,
+        "reactOverlay": false,
+        "brokenImgs": 0,
+        "tinyButtons": 1,
+        "innerOverflows": [
+          {
+            "tag": "div",
+            "class": "ant-steps-item-container",
+            "sw": 10141,
+            "cw": 277
+          },
+          {
+            "tag": "div",
+            "class": "ant-steps-item-content",
+            "sw": 10109,
+            "cw": 110
+          },
+          {
+            "tag": "div",
+            "class": "ant-steps-item-title",
+            "sw": 10109,
+            "cw": 110
+          },
+          {
+            "tag": "div",
+            "class": "ant-steps-item-container",
+            "sw": 10096,
+            "cw": 277
+          },
+          {
+            "tag": "div",
+            "class": "ant-steps-item-container",
+            "sw": 10101,
+            "cw": 277
+          }
+        ],
+        "hasAuthShell": false,
+        "hasAuctioneerShell": true,
+        "hasPlayerShell": false,
+        "hasViewerShell": false,
+        "hasRoleShell": false,
+        "placeholderOnly": false
+      }
+    },
+    {
+      "path": "/additionalAuctioneerInfo",
+      "name": "auctioneer-profile",
+      "role": "auctioneer",
+      "viewport": "1440",
+      "shot": "e2e/artifacts/screenshots/auction-audit/auctioneer-auctioneer-profile-1440.png",
+      "url": "http://localhost:3000/additionalAuctioneerInfo",
+      "dom": {
+        "hOverflow": false,
+        "stuckLoading": false,
+        "reactOverlay": false,
+        "brokenImgs": 0,
+        "tinyButtons": 0,
+        "innerOverflows": [],
+        "hasAuthShell": false,
+        "hasAuctioneerShell": true,
+        "hasPlayerShell": false,
+        "hasViewerShell": false,
+        "hasRoleShell": false,
+        "placeholderOnly": false
+      }
+    },
+    {
+      "path": "/additionalPlayerInfo",
+      "name": "player-info-stub",
+      "role": "auctioneer",
+      "viewport": "1440",
+      "shot": "e2e/artifacts/screenshots/auction-audit/auctioneer-player-info-stub-1440.png",
+      "url": "http://localhost:3000/additionalPlayerInfo",
+      "dom": {
+        "hOverflow": false,
+        "stuckLoading": false,
+        "reactOverlay": false,
+        "brokenImgs": 0,
+        "tinyButtons": 0,
+        "innerOverflows": [],
+        "hasAuthShell": false,
+        "hasAuctioneerShell": false,
+        "hasPlayerShell": false,
+        "hasViewerShell": false,
+        "hasRoleShell": false,
+        "placeholderOnly": false
+      }
+    },
+    {
+      "path": "/change-password",
+      "name": "change-password",
+      "role": "auctioneer",
+      "viewport": "1440",
+      "shot": "e2e/artifacts/screenshots/auction-audit/auctioneer-change-password-1440.png",
+      "url": "http://localhost:3000/role",
+      "dom": {
+        "hOverflow": false,
+        "stuckLoading": false,
+        "reactOverlay": false,
+        "brokenImgs": 0,
+        "tinyButtons": 0,
+        "innerOverflows": [],
+        "hasAuthShell": false,
+        "hasAuctioneerShell": false,
+        "hasPlayerShell": false,
+        "hasViewerShell": false,
+        "hasRoleShell": true,
+        "placeholderOnly": false
+      }
+    },
+    {
+      "path": "/role",
+      "name": "role-picker",
+      "role": "auctioneer",
+      "viewport": "390",
+      "shot": "e2e/artifacts/screenshots/auction-audit/auctioneer-role-picker-390.png",
+      "url": "http://localhost:3000/role",
+      "dom": {
+        "hOverflow": false,
+        "stuckLoading": false,
+        "reactOverlay": false,
+        "brokenImgs": 0,
+        "tinyButtons": 0,
+        "innerOverflows": [],
+        "hasAuthShell": false,
+        "hasAuctioneerShell": false,
+        "hasPlayerShell": false,
+        "hasViewerShell": false,
+        "hasRoleShell": true,
+        "placeholderOnly": false
+      }
+    },
+    {
+      "path": "/dashboard",
+      "name": "dashboard-alias",
+      "role": "auctioneer",
+      "viewport": "390",
+      "shot": "e2e/artifacts/screenshots/auction-audit/auctioneer-dashboard-alias-390.png",
+      "url": "http://localhost:3000/dashboard",
+      "dom": {
+        "hOverflow": false,
+        "stuckLoading": false,
+        "reactOverlay": false,
+        "brokenImgs": 0,
+        "tinyButtons": 0,
+        "innerOverflows": [],
+        "hasAuthShell": false,
+        "hasAuctioneerShell": false,
+        "hasPlayerShell": false,
+        "hasViewerShell": false,
+        "hasRoleShell": true,
+        "placeholderOnly": false
+      }
+    },
+    {
+      "path": "/auctioneerDashboard",
+      "name": "auctioneer-dashboard",
+      "role": "auctioneer",
+      "viewport": "390",
+      "shot": "e2e/artifacts/screenshots/auction-audit/auctioneer-auctioneer-dashboard-390.png",
+      "url": "http://localhost:3000/auctioneerDashboard",
+      "dom": {
+        "hOverflow": false,
+        "stuckLoading": false,
+        "reactOverlay": false,
+        "brokenImgs": 2,
+        "tinyButtons": 0,
+        "innerOverflows": [],
+        "hasAuthShell": false,
+        "hasAuctioneerShell": true,
+        "hasPlayerShell": false,
+        "hasViewerShell": false,
+        "hasRoleShell": false,
+        "placeholderOnly": false
+      }
+    },
+    {
+      "path": "/connections",
+      "name": "connections",
+      "role": "auctioneer",
+      "viewport": "390",
+      "shot": "e2e/artifacts/screenshots/auction-audit/auctioneer-connections-390.png",
+      "url": "http://localhost:3000/connections",
+      "dom": {
+        "hOverflow": true,
+        "stuckLoading": false,
+        "reactOverlay": false,
+        "brokenImgs": 0,
+        "tinyButtons": 0,
+        "innerOverflows": [
+          {
+            "tag": "html",
+            "class": "",
+            "sw": 719,
+            "cw": 390
+          },
+          {
+            "tag": "body",
+            "class": "",
+            "sw": 719,
+            "cw": 390
+          },
+          {
+            "tag": "div",
+            "class": "",
+            "sw": 719,
+            "cw": 390
+          },
+          {
+            "tag": "main",
+            "class": "ant-layout-content auctioneer-dashboard css-dev-only-do-not-override-p7e5j5",
+            "sw": 719,
+            "cw": 390
+          }
+        ],
+        "hasAuthShell": false,
+        "hasAuctioneerShell": true,
+        "hasPlayerShell": false,
+        "hasViewerShell": false,
+        "hasRoleShell": false,
+        "placeholderOnly": false
+      }
+    },
+    {
+      "path": "/newAuction",
+      "name": "new-auction-step1",
+      "role": "auctioneer",
+      "viewport": "390",
+      "shot": "e2e/artifacts/screenshots/auction-audit/auctioneer-new-auction-step1-390.png",
+      "url": "http://localhost:3000/newAuction",
+      "dom": {
+        "hOverflow": false,
+        "stuckLoading": false,
+        "reactOverlay": false,
+        "brokenImgs": 0,
+        "tinyButtons": 1,
+        "innerOverflows": [],
+        "hasAuthShell": false,
+        "hasAuctioneerShell": true,
+        "hasPlayerShell": false,
+        "hasViewerShell": false,
+        "hasRoleShell": false,
+        "placeholderOnly": false
+      }
+    },
+    {
+      "path": "/additionalAuctioneerInfo",
+      "name": "auctioneer-profile",
+      "role": "auctioneer",
+      "viewport": "390",
+      "shot": "e2e/artifacts/screenshots/auction-audit/auctioneer-auctioneer-profile-390.png",
+      "url": "http://localhost:3000/additionalAuctioneerInfo",
+      "dom": {
+        "hOverflow": false,
+        "stuckLoading": false,
+        "reactOverlay": false,
+        "brokenImgs": 0,
+        "tinyButtons": 0,
+        "innerOverflows": [
+          {
+            "tag": "form",
+            "class": "ant-form ant-form-vertical css-dev-only-do-not-override-p7e5j5",
+            "sw": 304,
+            "cw": 292
+          },
+          {
+            "tag": "div",
+            "class": "ant-form-item css-dev-only-do-not-override-p7e5j5",
+            "sw": 304,
+            "cw": 292
+          },
+          {
+            "tag": "div",
+            "class": "ant-form-item css-dev-only-do-not-override-p7e5j5",
+            "sw": 304,
+            "cw": 292
+          },
+          {
+            "tag": "div",
+            "class": "ant-form-item css-dev-only-do-not-override-p7e5j5",
+            "sw": 304,
+            "cw": 292
+          },
+          {
+            "tag": "div",
+            "class": "ant-form-item css-dev-only-do-not-override-p7e5j5",
+            "sw": 304,
+            "cw": 292
+          }
+        ],
+        "hasAuthShell": false,
+        "hasAuctioneerShell": true,
+        "hasPlayerShell": false,
+        "hasViewerShell": false,
+        "hasRoleShell": false,
+        "placeholderOnly": false
+      }
+    },
+    {
+      "path": "/additionalPlayerInfo",
+      "name": "player-info-stub",
+      "role": "auctioneer",
+      "viewport": "390",
+      "shot": "e2e/artifacts/screenshots/auction-audit/auctioneer-player-info-stub-390.png",
+      "url": "http://localhost:3000/additionalPlayerInfo",
+      "dom": {
+        "hOverflow": false,
+        "stuckLoading": false,
+        "reactOverlay": false,
+        "brokenImgs": 0,
+        "tinyButtons": 0,
+        "innerOverflows": [
+          {
+            "tag": "form",
+            "class": "ant-form ant-form-vertical css-dev-only-do-not-override-p7e5j5",
+            "sw": 288,
+            "cw": 276
+          },
+          {
+            "tag": "div",
+            "class": "ant-form-item css-dev-only-do-not-override-p7e5j5",
+            "sw": 288,
+            "cw": 276
+          },
+          {
+            "tag": "div",
+            "class": "ant-form-item css-dev-only-do-not-override-p7e5j5",
+            "sw": 288,
+            "cw": 276
+          },
+          {
+            "tag": "div",
+            "class": "ant-form-item css-dev-only-do-not-override-p7e5j5",
+            "sw": 288,
+            "cw": 276
+          },
+          {
+            "tag": "div",
+            "class": "ant-form-item css-dev-only-do-not-override-p7e5j5",
+            "sw": 288,
+            "cw": 276
+          }
+        ],
+        "hasAuthShell": false,
+        "hasAuctioneerShell": false,
+        "hasPlayerShell": false,
+        "hasViewerShell": false,
+        "hasRoleShell": false,
+        "placeholderOnly": false
+      }
+    },
+    {
+      "path": "/change-password",
+      "name": "change-password",
+      "role": "auctioneer",
+      "viewport": "390",
+      "shot": "e2e/artifacts/screenshots/auction-audit/auctioneer-change-password-390.png",
+      "url": "http://localhost:3000/auctioneerDashboard",
+      "dom": {
+        "hOverflow": false,
+        "stuckLoading": false,
+        "reactOverlay": false,
+        "brokenImgs": 2,
+        "tinyButtons": 0,
+        "innerOverflows": [],
+        "hasAuthShell": false,
+        "hasAuctioneerShell": true,
+        "hasPlayerShell": false,
+        "hasViewerShell": false,
+        "hasRoleShell": false,
+        "placeholderOnly": false
+      }
+    },
+    {
+      "path": "/newAuction",
+      "name": "new-auction-step2-empty",
+      "role": "auctioneer",
+      "viewport": "1440",
+      "shot": "e2e/artifacts/screenshots/auction-audit/auctioneer-new-auction-step2-empty-1440.png",
+      "url": "http://localhost:3000/newAuction",
+      "dom": {
+        "hOverflow": false,
+        "stuckLoading": false,
+        "reactOverlay": false,
+        "brokenImgs": 0,
+        "tinyButtons": 1,
+        "innerOverflows": [
+          {
+            "tag": "div",
+            "class": "ant-steps-item-container",
+            "sw": 10141,
+            "cw": 277
+          },
+          {
+            "tag": "div",
+            "class": "ant-steps-item-content",
+            "sw": 10109,
+            "cw": 110
+          },
+          {
+            "tag": "div",
+            "class": "ant-steps-item-title",
+            "sw": 10109,
+            "cw": 110
+          },
+          {
+            "tag": "div",
+            "class": "ant-steps-item-container",
+            "sw": 10096,
+            "cw": 277
+          },
+          {
+            "tag": "div",
+            "class": "ant-steps-item-container",
+            "sw": 10101,
+            "cw": 277
+          }
+        ],
+        "hasAuthShell": false,
+        "hasAuctioneerShell": true,
+        "hasPlayerShell": false,
+        "hasViewerShell": false,
+        "hasRoleShell": false,
+        "placeholderOnly": false
+      }
+    },
+    {
+      "path": "/auctioneerDashboard",
+      "name": "configure-auction-modal",
+      "role": "auctioneer",
+      "viewport": "1440",
+      "shot": "e2e/artifacts/screenshots/auction-audit/auctioneer-configure-auction-modal-1440.png",
+      "url": "http://localhost:3000/auctioneerDashboard",
+      "dom": {
+        "hOverflow": false,
+        "stuckLoading": false,
+        "reactOverlay": false,
+        "brokenImgs": 2,
+        "tinyButtons": 0,
+        "innerOverflows": [],
+        "hasAuthShell": false,
+        "hasAuctioneerShell": true,
+        "hasPlayerShell": false,
+        "hasViewerShell": false,
+        "hasRoleShell": false,
+        "placeholderOnly": false
+      }
+    },
+    {
+      "path": "/auction/0f82ea9f-d32e-4468-a8e7-9b9bacc50649",
+      "name": "auctioneer-live-0f82ea9f",
+      "role": "auctioneer",
+      "viewport": "1440",
+      "shot": "e2e/artifacts/screenshots/auction-audit/auctioneer-auctioneer-live-0f82ea9f-1440.png",
+      "url": "http://localhost:3000/auction/0f82ea9f-d32e-4468-a8e7-9b9bacc50649",
+      "dom": {
+        "hOverflow": false,
+        "stuckLoading": false,
+        "reactOverlay": false,
+        "brokenImgs": 0,
+        "tinyButtons": 11,
+        "innerOverflows": [
+          {
+            "tag": "div",
+            "class": "homeContainer",
+            "sw": 1464,
+            "cw": 1190
+          },
+          {
+            "tag": "div",
+            "class": "widgets",
+            "sw": 1464,
+            "cw": 1190
+          },
+          {
+            "tag": "div",
+            "class": "auctionDetailsWidget",
+            "sw": 1432,
+            "cw": 1126
+          }
+        ],
+        "hasAuthShell": false,
+        "hasAuctioneerShell": false,
+        "hasPlayerShell": false,
+        "hasViewerShell": false,
+        "hasRoleShell": false,
+        "placeholderOnly": false
+      }
+    },
+    {
+      "path": "/auction/0f82ea9f-d32e-4468-a8e7-9b9bacc50649",
+      "name": "auctioneer-live-0f82ea9f",
+      "role": "auctioneer",
+      "viewport": "390",
+      "shot": "e2e/artifacts/screenshots/auction-audit/auctioneer-auctioneer-live-0f82ea9f-390.png",
+      "url": "http://localhost:3000/auction/0f82ea9f-d32e-4468-a8e7-9b9bacc50649",
+      "dom": {
+        "hOverflow": false,
+        "stuckLoading": false,
+        "reactOverlay": false,
+        "brokenImgs": 0,
+        "tinyButtons": 9,
+        "innerOverflows": [
+          {
+            "tag": "div",
+            "class": "homeContainer",
+            "sw": 1464,
+            "cw": 140
+          },
+          {
+            "tag": "div",
+            "class": "navbar",
+            "sw": 299,
+            "cw": 138
+          },
+          {
+            "tag": "div",
+            "class": "wrapper",
+            "sw": 299,
+            "cw": 138
+          },
+          {
+            "tag": "div",
+            "class": "widgets",
+            "sw": 1464,
+            "cw": 140
+          }
+        ],
+        "hasAuthShell": false,
+        "hasAuctioneerShell": false,
+        "hasPlayerShell": false,
+        "hasViewerShell": false,
+        "hasRoleShell": false,
+        "placeholderOnly": false
+      }
+    },
+    {
+      "path": "/playerDashboard",
+      "name": "captain-dashboard",
+      "role": "captain",
+      "viewport": "1440",
+      "shot": "e2e/artifacts/screenshots/auction-audit/captain-captain-dashboard-1440.png",
+      "url": "http://localhost:3000/playerDashboard",
+      "dom": {
+        "hOverflow": false,
+        "stuckLoading": false,
+        "reactOverlay": false,
+        "brokenImgs": 0,
+        "tinyButtons": 0,
+        "innerOverflows": [],
+        "hasAuthShell": false,
+        "hasAuctioneerShell": false,
+        "hasPlayerShell": true,
+        "hasViewerShell": false,
+        "hasRoleShell": false,
+        "placeholderOnly": false
+      }
+    },
+    {
+      "path": "/playerauction/0f82ea9f-d32e-4468-a8e7-9b9bacc50649",
+      "name": "captain-live-floor",
+      "role": "captain",
+      "viewport": "1440",
+      "shot": "e2e/artifacts/screenshots/auction-audit/captain-captain-live-floor-1440.png",
+      "url": "http://localhost:3000/playerauction/0f82ea9f-d32e-4468-a8e7-9b9bacc50649",
+      "dom": {
+        "hOverflow": false,
+        "stuckLoading": false,
+        "reactOverlay": false,
+        "brokenImgs": 0,
+        "tinyButtons": 37,
+        "innerOverflows": [
+          {
+            "tag": "div",
+            "class": "widgets",
+            "sw": 1360,
+            "cw": 1344
+          },
+          {
+            "tag": "div",
+            "class": "current-bid-details-container",
+            "sw": 435,
+            "cw": 427
+          },
+          {
+            "tag": "div",
+            "class": "MuiTabs-scroller MuiTabs-hideScrollbar MuiTabs-scrollableX css-69z67c-MuiTabs-sc",
+            "sw": 628,
+            "cw": 347
+          },
+          {
+            "tag": "div",
+            "class": "MuiTabs-flexContainer css-heg063-MuiTabs-flexContainer",
+            "sw": 628,
+            "cw": 347
+          }
+        ],
+        "hasAuthShell": false,
+        "hasAuctioneerShell": false,
+        "hasPlayerShell": false,
+        "hasViewerShell": false,
+        "hasRoleShell": false,
+        "placeholderOnly": false
+      }
+    },
+    {
+      "path": "/playerDashboard",
+      "name": "captain-dashboard",
+      "role": "captain",
+      "viewport": "390",
+      "shot": "e2e/artifacts/screenshots/auction-audit/captain-captain-dashboard-390.png",
+      "url": "http://localhost:3000/playerDashboard",
+      "dom": {
+        "hOverflow": false,
+        "stuckLoading": false,
+        "reactOverlay": false,
+        "brokenImgs": 0,
+        "tinyButtons": 0,
+        "innerOverflows": [
+          {
+            "tag": "div",
+            "class": "dashboard-content",
+            "sw": 368,
+            "cw": 140
+          },
+          {
+            "tag": "header",
+            "class": "dashboard-header",
+            "sw": 220,
+            "cw": 108
+          },
+          {
+            "tag": "main",
+            "class": "dashboard-main",
+            "sw": 352,
+            "cw": 108
+          }
+        ],
+        "hasAuthShell": false,
+        "hasAuctioneerShell": false,
+        "hasPlayerShell": true,
+        "hasViewerShell": false,
+        "hasRoleShell": false,
+        "placeholderOnly": false
+      }
+    },
+    {
+      "path": "/playerauction/0f82ea9f-d32e-4468-a8e7-9b9bacc50649",
+      "name": "captain-live-floor",
+      "role": "captain",
+      "viewport": "390",
+      "shot": "e2e/artifacts/screenshots/auction-audit/captain-captain-live-floor-390.png",
+      "url": "http://localhost:3000/playerauction/0f82ea9f-d32e-4468-a8e7-9b9bacc50649",
+      "dom": {
+        "hOverflow": false,
+        "stuckLoading": false,
+        "reactOverlay": false,
+        "brokenImgs": 0,
+        "tinyButtons": 0,
+        "innerOverflows": [
+          {
+            "tag": "div",
+            "class": "widgets",
+            "sw": 310,
+            "cw": 294
+          },
+          {
+            "tag": "div",
+            "class": "current-bid-details-container",
+            "sw": 302,
+            "cw": 294
+          },
+          {
+            "tag": "div",
+            "class": "MuiTabs-scroller MuiTabs-hideScrollbar MuiTabs-scrollableX css-69z67c-MuiTabs-sc",
+            "sw": 628,
+            "cw": 294
+          },
+          {
+            "tag": "div",
+            "class": "MuiTabs-flexContainer css-heg063-MuiTabs-flexContainer",
+            "sw": 628,
+            "cw": 294
+          },
+          {
+            "tag": "div",
+            "class": "MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation1 MuiTableCo",
+            "sw": 315,
+            "cw": 294
+          }
+        ],
+        "hasAuthShell": false,
+        "hasAuctioneerShell": false,
+        "hasPlayerShell": false,
+        "hasViewerShell": false,
+        "hasRoleShell": false,
+        "placeholderOnly": false
+      }
+    }
+  ],
+  "findings": [
+    {
+      "severity": "medium",
+      "page": "home",
+      "title": "Inner content overflow",
+      "detail": "form.ant-form ant-form-vertical css-dev-only-do-not-override-p7e5j5 auth-form 320/308; div.ant-form-item css-dev-only-do-not-override-p7e5j5 320/308; div.ant-form-item css-dev-only-do-not-override-p7e5j5 320/308; div.ant-form-item css-dev-only-do-not-override-p7e5j5 320/308",
+      "selector": null,
+      "shot": null
+    },
+    {
+      "severity": "medium",
+      "page": "login",
+      "title": "Inner content overflow",
+      "detail": "form.ant-form ant-form-vertical css-dev-only-do-not-override-p7e5j5 auth-form 320/308; div.ant-form-item css-dev-only-do-not-override-p7e5j5 320/308; div.ant-form-item css-dev-only-do-not-override-p7e5j5 320/308; div.ant-form-item css-dev-only-do-not-override-p7e5j5 320/308",
+      "selector": null,
+      "shot": null
+    },
+    {
+      "severity": "medium",
+      "page": "register",
+      "title": "Inner content overflow",
+      "detail": "form.ant-form ant-form-vertical css-dev-only-do-not-override-p7e5j5 auth-form 320/308; div.ant-form-item css-dev-only-do-not-override-p7e5j5 320/308; div.ant-form-item css-dev-only-do-not-override-p7e5j5 320/308; div.ant-form-item css-dev-only-do-not-override-p7e5j5 320/308; div.register-grid 320/308",
+      "selector": null,
+      "shot": null
+    },
+    {
+      "severity": "medium",
+      "page": "auctioneer-dashboard",
+      "title": "Broken images",
+      "detail": "2 image(s) failed to load.",
+      "selector": "img",
+      "shot": null
+    },
+    {
+      "severity": "medium",
+      "page": "new-auction-step1",
+      "title": "Inner content overflow",
+      "detail": "div.ant-steps-item-container 10141/277; div.ant-steps-item-content 10109/110; div.ant-steps-item-title 10109/110; div.ant-steps-item-container 10096/277; div.ant-steps-item-container 10101/277",
+      "selector": null,
+      "shot": null
+    },
+    {
+      "severity": "medium",
+      "page": "auctioneer-dashboard",
+      "title": "Broken images",
+      "detail": "2 image(s) failed to load.",
+      "selector": "img",
+      "shot": null
+    },
+    {
+      "severity": "high",
+      "page": "connections",
+      "title": "Horizontal page overflow",
+      "detail": "Document scrollWidth exceeds viewport.",
+      "selector": null,
+      "shot": null
+    },
+    {
+      "severity": "medium",
+      "page": "connections",
+      "title": "Inner content overflow",
+      "detail": "html. 719/390; body. 719/390; div. 719/390; main.ant-layout-content auctioneer-dashboard css-dev-only-do-not-override-p7e5j5 719/390",
+      "selector": null,
+      "shot": null
+    },
+    {
+      "severity": "medium",
+      "page": "auctioneer-profile",
+      "title": "Inner content overflow",
+      "detail": "form.ant-form ant-form-vertical css-dev-only-do-not-override-p7e5j5 304/292; div.ant-form-item css-dev-only-do-not-override-p7e5j5 304/292; div.ant-form-item css-dev-only-do-not-override-p7e5j5 304/292; div.ant-form-item css-dev-only-do-not-override-p7e5j5 304/292; div.ant-form-item css-dev-only-do-not-override-p7e5j5 304/292",
+      "selector": null,
+      "shot": null
+    },
+    {
+      "severity": "medium",
+      "page": "player-info-stub",
+      "title": "Inner content overflow",
+      "detail": "form.ant-form ant-form-vertical css-dev-only-do-not-override-p7e5j5 288/276; div.ant-form-item css-dev-only-do-not-override-p7e5j5 288/276; div.ant-form-item css-dev-only-do-not-override-p7e5j5 288/276; div.ant-form-item css-dev-only-do-not-override-p7e5j5 288/276; div.ant-form-item css-dev-only-do-not-override-p7e5j5 288/276",
+      "selector": null,
+      "shot": null
+    },
+    {
+      "severity": "medium",
+      "page": "change-password",
+      "title": "Broken images",
+      "detail": "2 image(s) failed to load.",
+      "selector": "img",
+      "shot": null
+    },
+    {
+      "severity": "medium",
+      "page": "new-auction-step2-empty",
+      "title": "Inner content overflow",
+      "detail": "div.ant-steps-item-container 10141/277; div.ant-steps-item-content 10109/110; div.ant-steps-item-title 10109/110; div.ant-steps-item-container 10096/277; div.ant-steps-item-container 10101/277",
+      "selector": null,
+      "shot": null
+    },
+    {
+      "severity": "medium",
+      "page": "configure-auction-modal",
+      "title": "Broken images",
+      "detail": "2 image(s) failed to load.",
+      "selector": "img",
+      "shot": null
+    },
+    {
+      "severity": "low",
+      "page": "auctioneer-live-0f82ea9f",
+      "title": "Small tap targets",
+      "detail": "11 buttons/links under 32×28px.",
+      "selector": "button",
+      "shot": null
+    },
+    {
+      "severity": "medium",
+      "page": "auctioneer-live-0f82ea9f",
+      "title": "Inner content overflow",
+      "detail": "div.homeContainer 1464/1190; div.widgets 1464/1190; div.auctionDetailsWidget 1432/1126",
+      "selector": null,
+      "shot": null
+    },
+    {
+      "severity": "low",
+      "page": "auctioneer-live-0f82ea9f",
+      "title": "Small tap targets",
+      "detail": "9 buttons/links under 32×28px.",
+      "selector": "button",
+      "shot": null
+    },
+    {
+      "severity": "medium",
+      "page": "auctioneer-live-0f82ea9f",
+      "title": "Inner content overflow",
+      "detail": "div.homeContainer 1464/140; div.navbar 299/138; div.wrapper 299/138; div.widgets 1464/140",
+      "selector": null,
+      "shot": null
+    },
+    {
+      "severity": "low",
+      "page": "captain-live-floor",
+      "title": "Small tap targets",
+      "detail": "37 buttons/links under 32×28px.",
+      "selector": "button",
+      "shot": null
+    },
+    {
+      "severity": "medium",
+      "page": "captain-live-floor",
+      "title": "Inner content overflow",
+      "detail": "div.widgets 1360/1344; div.current-bid-details-container 435/427; div.MuiTabs-scroller MuiTabs-hideScrollbar MuiTabs-scrollableX css-69z67c-MuiTabs-sc 628/347; div.MuiTabs-flexContainer css-heg063-MuiTabs-flexContainer 628/347",
+      "selector": null,
+      "shot": null
+    },
+    {
+      "severity": "medium",
+      "page": "captain-dashboard",
+      "title": "Inner content overflow",
+      "detail": "div.dashboard-content 368/140; header.dashboard-header 220/108; main.dashboard-main 352/108",
+      "selector": null,
+      "shot": null
+    },
+    {
+      "severity": "medium",
+      "page": "captain-live-floor",
+      "title": "Inner content overflow",
+      "detail": "div.widgets 310/294; div.current-bid-details-container 302/294; div.MuiTabs-scroller MuiTabs-hideScrollbar MuiTabs-scrollableX css-69z67c-MuiTabs-sc 628/294; div.MuiTabs-flexContainer css-heg063-MuiTabs-flexContainer 628/294; div.MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation1 MuiTableCo 315/294",
+      "selector": null,
+      "shot": null
+    },
+    {
+      "severity": "info",
+      "page": "viewer-list",
+      "title": "Viewer audit skipped",
+      "detail": "Test user 3fh@gmail.com not in DB",
+      "selector": null,
+      "shot": null
+    }
+  ]
+}

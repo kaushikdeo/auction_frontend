@@ -172,7 +172,15 @@
   font-weight: 500;
 }
 
+.connections-table-panel {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 .connections-table {
+  overflow-x: auto;
+  max-width: 100%;
+
   .ant-table {
     background: transparent;
     color: #ddd;

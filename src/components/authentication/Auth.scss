@@ -47,10 +47,16 @@ $color-error: #ef4444;
 .auth-card {
   width: 100%;
   max-width: 440px;
+  box-sizing: border-box;
   background-color: rgba($color-charcoal-light, 0.95);
   border: 1px solid $color-border;
   border-radius: 8px; // Sharp, professional corners, not too rounded
   padding: 40px;
+
+  @media (max-width: 430px) {
+    padding: 24px 16px;
+    margin: 0 8px;
+  }
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(8px);
   position: relative;

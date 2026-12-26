@@ -36,7 +36,7 @@ const TeamsTable = ({handleRevertBuy, teamCalc, currentBid, selectedPlayer, curr
     }
   })
   return (
-    <div className="teamsTableWrapper">
+    <div className="teamsTableWrapper auction-mui-table">
       <ExpandableTable handleRevertBuy={handleRevertBuy} teamCalc={teamCalc} intialRows={rows} currentAuction={currentAuction} currentBid={currentBid} selectedPlayer={selectedPlayer}/>
     </div>
   )

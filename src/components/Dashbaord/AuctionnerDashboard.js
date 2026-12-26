@@ -8,6 +8,8 @@ import { GET_LOGGED_IN_USER } from '../../graphql/queries/userQueries';
 import dayjs from 'dayjs';
 import Modal from '../UtilityComponents/ModalComponent';
 import AuctioneerLayout from './AuctioneerLayout';
+import PromoteFantasyModal from '../Fantasy/PromoteFantasyModal';
+import { getSportThumbnail } from '../../utils/sportImage';
 import './AuctioneerDashboard.scss'
 
 const AuctionnerDashboard = () => {
@@ -15,6 +17,7 @@ const AuctionnerDashboard = () => {
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const [configModalOpen, setConfigModalOpen] = useState(false);
     const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+    const [promoteAuction, setPromoteAuction] = useState(null);
     const [auctionPendingDelete, setAuctionPendingDelete] = useState(null);
     const [selectedAuction, setSelectedAuction] = useState(null);
     const [selectedViewers, setSelectedViewers] = useState([]);
@@ -137,7 +140,16 @@ const AuctionnerDashboard = () => {
                     <div className="auction-card-actions">
                         <button
                             type="button"
-                            className="configure-button"
+                            className="promote-fantasy-button"
+                            onClick={(e) => { e.stopPropagation(); setPromoteAuction(auc); }}
+                            aria-label="Promote to fantasy league"
+                            title="Promote to Fantasy League"
+                        >
+                            <span className="promote-fantasy-label">Fantasy</span>
+                        </button>
+                        <button
+                            type="button"
+                            className="configure-auction-button"
                             onClick={(e) => handleConfigureAuction(e, auc)}
                             aria-label="Configure auction"
                         >
@@ -163,11 +175,17 @@ const AuctionnerDashboard = () => {
                     </div>
                     <div className="auction-card-body">
                         <div className="auction-icon">
-                            <img
-                                className='auction-icon-img'
-                                alt={auc.sportName}
-                                src={auc.sportName && auc.sportName.includes("Cricket") ? "https://res.cloudinary.com/dfrmnqtwi/image/upload/v1735954806/ol3wjmj7k9oexbgql1hj.jpg" : ""}
-                            />
+                            {getSportThumbnail(auc.sportName) ? (
+                              <img
+                                className="auction-icon-img"
+                                alt={auc.sportName || 'Sport'}
+                                src={getSportThumbnail(auc.sportName)}
+                              />
+                            ) : (
+                              <span className="auction-icon-fallback" aria-hidden>
+                                {(auc.sportName || 'A').slice(0, 1).toUpperCase()}
+                              </span>
+                            )}
                         </div>
                         <h3 className='auction-title'>{auc.auctionName}</h3>
                     </div>
@@ -326,6 +344,12 @@ const AuctionnerDashboard = () => {
                     </div>
                 </div>
             </Modal>
+
+            <PromoteFantasyModal
+                auction={promoteAuction}
+                open={Boolean(promoteAuction)}
+                onClose={() => setPromoteAuction(null)}
+            />
         </AuctioneerLayout>
     );
 };

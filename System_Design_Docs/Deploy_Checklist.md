@@ -16,9 +16,13 @@ cd auction_frontend && npm run verify:local && npm run test:audit
 ## Render (`auction_backend`)
 
 1. Wake or recreate the web service; root `render.yaml` defines build/start.
-2. Dashboard env (required by `src/config/index.ts`): `SERVER_PORT` (4000), `JWT_SECRET`, `MONGO_*`, `REDIS_*`.
-3. Confirm `GET https://<host>/health` → `{"health":"OK"}`.
-4. Confirm `POST https://<host>/graphql` with `{ __typename }`.
+2. Build must install devDependencies: `npm install --include=dev && npm run compile`. Production `npm install` skips `typescript` and `@types/*`.
+3. Start: `node ./dist/server.js`.
+4. Dashboard env (required by `src/config/index.ts`): `SERVER_PORT` (4000), `JWT_SECRET`, `MONGO_*`, `REDIS_*`.
+5. Confirm `GET https://<host>/health` → `{"health":"OK"}`.
+6. Confirm `POST https://<host>/graphql` with `{ __typename }`.
+
+See `auction_backend/System_Design_Docs/Render_TypeScript_Build.md`.
 
 ## Netlify (`auction_frontend`)
 

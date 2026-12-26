@@ -22,9 +22,11 @@ Restart `npm start` after editing `.env`.
 
 Copy `.env.example` → `.env` (gitignored). Required keys are validated in `src/config/index.ts`:
 
-`SERVER_PORT`, `JWT_SECRET`, `MONGO_*`, `REDIS_*`.
+`SERVER_PORT`, `JWT_SECRET`, `REDIS_*`. Mongo uses `MONGODB_URI`, or `MONGO_HOST` / `MONGO_USERNAME` / `MONGO_PASSWORD` when the full URI is unset.
 
 HTTP listen port uses `config.SERVER_PORT` in `src/server.ts`.
+
+Mongo URI: `src/config/mongoUri.ts` (`getMongoUri`). See `auction_backend/System_Design_Docs/Mongo_Connection.md`.
 
 ## Playwright audit
 

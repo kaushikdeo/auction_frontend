@@ -33,6 +33,7 @@ Issues log: `e2e/artifacts/fantasy-ui-issues.json`
 - Round 1 tab: demo parity — challenge card + schedule/cutoff, ballot form with final confirm, Fan Pulse eyebrow, roll-call + shared picks row
 - Organiser desk: AFL demo parity — access panel, branding, Round 1 calendar (`updateFantasySchedule`), Steps 1–5, audit modal, `admin-organiser` layout (720px forms, `cols` grid, AFL `.btn` CTAs)
 - Match centre: demo header (subtitle under title, **Refresh results** top-right), empty dashed state, match cards with timeline / published recap / sealed ballot / labelled prediction form + confirm checkbox / score-recap chips; `hub-section-head` alignment responsive breakpoints
+- Fantasy header **Auctions** returns to the auction app (`FantasyAppShell`)
 
 Run fantasy only: `npx playwright test e2e/fantasy-ui-audit.spec.js`
 

@@ -3,18 +3,14 @@ import './auctionDetails.scss'
 import BoughtPlayersTable from "../BucketPlayersTable/BoughtPlayersTable";
 import BucketPlayerTable from "../BucketPlayersTable/BucketPlayerTable";
 import UnallocatedplayerTable from "../BucketPlayersTable/UnallocatedplayerTable";
-import { Divider } from "antd";
-import { UserDeleteOutlined } from "@ant-design/icons"
-
 const AuctionDetails = ({selectPlayer, isRandomSelection, boughtPlayers, currentAuction, showDrawer, handleDrawerSelectedPlayer, handleRevertBuy}) => {
-    console.log("askjxnakjsnxkjasx", currentAuction.teams.length);
     return (
         <div className="auctionDetailsWidget">
         <div className="right">
             <div className="featuredRight">
             <BucketPlayerTable selectPlayer={selectPlayer} isRandomSelection={isRandomSelection} currentAuction={currentAuction} boughtPlayers={boughtPlayers} showDrawer={showDrawer} currentPlayers={currentAuction.players} handleDrawerSelectedPlayer={handleDrawerSelectedPlayer}/>
             </div>
-            <Divider variant="dashed" style={{ borderColor: '#059669', color: '#a1a1aa' }} dashed><UserDeleteOutlined /></Divider>
+            <hr className="bucketDivider" />
             <div className="featuredRight">
             <UnallocatedplayerTable selectPlayer={selectPlayer} isRandomSelection={isRandomSelection} currentAuction={currentAuction} boughtPlayers={boughtPlayers} showDrawer={showDrawer} currentPlayers={currentAuction.players} handleDrawerSelectedPlayer={handleDrawerSelectedPlayer}/>
             </div>

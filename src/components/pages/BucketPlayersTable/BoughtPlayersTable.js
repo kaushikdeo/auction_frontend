@@ -55,7 +55,7 @@ const BoughtPlayersTable = ({ currentAuction, handleRevertBuy }) => {
           <TableContainer component={Paper}>
             <Table
               stickyHeader
-              sx={{ minWidth: 650 }}
+              sx={{ minWidth: '100%' }}
               aria-label="simple table"
             >
               <TableHead>

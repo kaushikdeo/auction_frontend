@@ -79,7 +79,7 @@ const BucketPlayerTable = ({
           <TableContainer component={Paper}>
             <Table
               stickyHeader
-              sx={{ minWidth: 650 }}
+              sx={{ minWidth: '100%' }}
               aria-label="simple table"
             >
               <TableHead>
@@ -150,12 +150,19 @@ const BucketPlayerTable = ({
     return (
       <div>
         <span className="title">{`Player Bucket (${finalUniquePlayersData.length})`}</span>
-        <Input
+        {initialFinalUniquePlayersData.length ? (
+          <Input
             prefix={<UserOutlined style={{ color: 'rgba(0,0,0,.25)' }} />}
-          className="searchInputStyle"
-          placeholder="Search"
-          onChange={onSearchChange}
-        />
+            className="searchInputStyle"
+            placeholder="Search"
+            onChange={onSearchChange}
+          />
+        ) : null}
+        <p className="bucketEmptyState">
+          {initialFinalUniquePlayersData.length
+            ? "No players match that search."
+            : "No players left in the pool."}
+        </p>
       </div>
     );
   }

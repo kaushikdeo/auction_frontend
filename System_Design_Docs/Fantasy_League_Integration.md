@@ -31,6 +31,8 @@ Fans may `joinFantasyLeague` while `status: draft` (membership only). Round 1 ba
 
 **Auth:** Fantasy routes use the same auction JWT (`auth_token` on GraphQL). **Organiser** tab and `/admin` require `adminUserIds` on the league (set on promote/create). Wrong `/fantasy/:slug` URLs redirect via `useFantasyLeagueCatalog` to a valid tournament.
 
+**Auctions exit:** `FantasyAppShell` header **Auctions** leaves the fantasy entity. Auctioneer → `/auctioneerDashboard`, captain → `/playerDashboard`, viewer → `/viewerAuctionList`. Role `fantasy` (or unset) → `/role`, because `/` would redirect fantasy role back to `/fantasy`.
+
 **Apollo cache:** `fantasyApollo.js` — `typePolicies` replace (no deep merge) for `fantasyLeagueState`, `myFantasyEntry`, `fantasyLeagues`; `cache-and-network` on state/entry; **`network-only`** on `fantasyLeagues` in `useFantasyLeagueCatalog` so deleted/wrong slugs do not linger. Organiser tab only when `fantasyLeagueState.isAdmin` is true. `refetchFantasyLeagueData` after organiser mutations and promote/delete.
 
 ## Scoring

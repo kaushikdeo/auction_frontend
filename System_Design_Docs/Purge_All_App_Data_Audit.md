@@ -30,7 +30,15 @@ Path: [`auction_backend/scripts/purge-all-app-data.ts`](../../auction_backend/sc
 
 **Indexes** on the three collections remain (empty collections).
 
+**Script gap:** fantasy collections in `auction_app` (`fantasy_league`, `fantasy_team`, `fantasy_player`, membership, predictions, matches, points, follows, cheers, audit) are not deleted by `purge-all-app-data.ts`. A complete wipe must `deleteMany` those collections as well.
+
 **Not touched by script:** Other databases on the same Mongo cluster, other Redis DB indices (only connected DB flushed), MongoDB Atlas backups (until they rotate), Sentry/history, Netlify/Render deploy config, git repos, [`Fantasy_league`](../../Fantasy_league) (separate app).
+
+---
+
+## Live wipe 2026-12-26
+
+Local `auction_app` and Redis were cleared by hand. All 16 `auction_app` collections, including fantasy, went to 0 documents. Redis went from 2 keys to 0. Uploads and other localhost Mongo databases were left intact. Atlas `auction_app` behind `auctions-backend.onrender.com` was not wiped. A later `registerUser` `E11000` for `kaushikmdeo@gmail.com` matched production, not local Mongo. Details: [`auction_backend/System_Design_Docs/Database_Data_Clear.md`](../../auction_backend/System_Design_Docs/Database_Data_Clear.md).
 
 ---
 

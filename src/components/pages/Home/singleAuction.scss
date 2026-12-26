@@ -68,6 +68,11 @@ $text-secondary: #a1a1aa; // Zinc 400
         flex: none;
         width: 100%;
         min-width: 0;
+        min-height: 0;
+    }
+
+    .auction-live-floor .playerDetailsWidget .right {
+        min-height: 160px;
     }
 
     .auction-live-floor .teamDetailsPanel {

@@ -11,7 +11,9 @@ npm run test:audit        # full crawl + live auction
 
 Shared layout: `src/components/Dashbaord/AuctioneerLayout.jsx`
 
-Nav: Auctions, New Auction, Connections, Profile, Logout.
+Nav: Auctions, New Auction, Connections, Fantasy League, Profile, Logout.
+
+Fantasy shell (`FantasyAppShell`) header **Auctions** returns to the current auction role dashboard, or `/role` when `currentRole` is `fantasy`.
 
 Used by:
 - `AuctionnerDashboard` (`activeNav="auctions"`)

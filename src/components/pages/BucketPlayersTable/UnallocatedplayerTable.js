@@ -54,7 +54,7 @@ const UnallocatedplayerTable = ({selectPlayer, isRandomSelection, currentAuction
                 <Input prefix={<UserOutlined style={{ color: 'rgba(0,0,0,.25)' }} />} className="searchInputStyle" placeholder="Search" onChange={onSearchChange} />
                  <div style={{overflowY: "scroll"}} className="playertableContainer auction-mui-table">
                 <TableContainer component={Paper}>
-                    <Table stickyHeader sx={{ minWidth: 650 }} aria-label="simple table">
+                    <Table stickyHeader sx={{ minWidth: '100%' }} aria-label="simple table">
                         <TableHead>
                         <TableRow>
                             <TableCell><h6>Player Icon</h6></TableCell>
@@ -89,7 +89,14 @@ const UnallocatedplayerTable = ({selectPlayer, isRandomSelection, currentAuction
         return (
             <div>
                 <span className="title">{`Unsold Player Bucket (${allUnsoldPlayersData.length})`}</span>
-                <Input prefix={<UserOutlined style={{ color: 'rgba(0,0,0,.25)' }} />} className="searchInputStyle" placeholder="Search" onChange={onSearchChange} />
+                {allUnsoldPlayersInitialData.length ? (
+                    <Input prefix={<UserOutlined style={{ color: 'rgba(0,0,0,.25)' }} />} className="searchInputStyle" placeholder="Search" onChange={onSearchChange} />
+                ) : null}
+                <p className="bucketEmptyState">
+                    {allUnsoldPlayersInitialData.length
+                        ? "No unsold players match that search."
+                        : "No unsold players."}
+                </p>
             </div>
         )
     }

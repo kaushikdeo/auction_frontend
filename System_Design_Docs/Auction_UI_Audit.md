@@ -39,6 +39,8 @@ cd auction_frontend && npm run test:auction-ui-audit
 
 Fantasy league UI remains under `.afl-root`; auction tables under `.auction-mui-table` / `.auction-captain-tables`.
 
+Fantasy `.right` is scoped to `.afl-root .right`. Unscoped `.right { align-items: center }` collapsed the live-floor pool panels after dashboard navigation. See [Auction_Pool_Panel_Layout.md](./Auction_Pool_Panel_Layout.md).
+
 Captain E2E default: `dhanaraj@gmail.com`.
 
 Evidence: `e2e/artifacts/screenshots/auction-audit/`

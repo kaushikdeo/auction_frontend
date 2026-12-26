@@ -7,7 +7,7 @@ import "./AuctioneerDashboard.scss";
 
 const { Content } = Layout;
 
-/** @typedef {"auctions"|"newAuction"|"connections"|"profile"} AuctioneerNavKey */
+/** @typedef {"auctions"|"newAuction"|"connections"|"profile"|"fantasy"} AuctioneerNavKey */
 
 /** @param {{ activeNav: AuctioneerNavKey, title: string, subtitle?: string, children: import('react').ReactNode }} props */
 const AuctioneerLayout = ({ activeNav, title, subtitle, children }) => {
@@ -73,6 +73,9 @@ const AuctioneerLayout = ({ activeNav, title, subtitle, children }) => {
               <path d="M16 3.13a4 4 0 0 1 0 7.75" />
             </svg>
             <span>Connections</span>
+          </button>
+          <button type="button" className={navItemClass("fantasy")} onClick={() => navigate("/fantasy")}>
+            <span>Fantasy League</span>
           </button>
           <button
             type="button"

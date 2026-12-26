@@ -42,6 +42,16 @@ const PlayerSidebar = () => {
                 </div>
 
                 <div className="menu-group">
+                    <span className="title">FANTASY</span>
+                    <ul>
+                        <li onClick={() => navigate('/fantasy')}>
+                            <GroupsIcon className="icon"/>
+                            <span>Fantasy League</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div className="menu-group">
                     <span className="title">ACCOUNT</span>
                     <ul>
                         <li onClick={handleLogout}>

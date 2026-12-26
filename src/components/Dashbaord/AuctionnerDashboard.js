@@ -8,6 +8,7 @@ import { GET_LOGGED_IN_USER } from '../../graphql/queries/userQueries';
 import dayjs from 'dayjs';
 import Modal from '../UtilityComponents/ModalComponent';
 import AuctioneerLayout from './AuctioneerLayout';
+import PromoteFantasyModal from '../Fantasy/PromoteFantasyModal';
 import './AuctioneerDashboard.scss'
 
 const AuctionnerDashboard = () => {
@@ -15,6 +16,7 @@ const AuctionnerDashboard = () => {
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const [configModalOpen, setConfigModalOpen] = useState(false);
     const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+    const [promoteAuction, setPromoteAuction] = useState(null);
     const [auctionPendingDelete, setAuctionPendingDelete] = useState(null);
     const [selectedAuction, setSelectedAuction] = useState(null);
     const [selectedViewers, setSelectedViewers] = useState([]);
@@ -135,6 +137,15 @@ const AuctionnerDashboard = () => {
                     onClick={() => handleSingleAuction(auc.auctionId)}
                 >
                     <div className="auction-card-actions">
+                        <button
+                            type="button"
+                            className="configure-button"
+                            onClick={(e) => { e.stopPropagation(); setPromoteAuction(auc); }}
+                            aria-label="Promote to fantasy league"
+                            title="Promote to Fantasy League"
+                        >
+                            <span style={{ fontSize: 11, fontWeight: 700 }}>FL</span>
+                        </button>
                         <button
                             type="button"
                             className="configure-button"
@@ -326,6 +337,12 @@ const AuctionnerDashboard = () => {
                     </div>
                 </div>
             </Modal>
+
+            <PromoteFantasyModal
+                auction={promoteAuction}
+                open={Boolean(promoteAuction)}
+                onClose={() => setPromoteAuction(null)}
+            />
         </AuctioneerLayout>
     );
 };

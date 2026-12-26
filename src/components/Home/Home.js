@@ -24,7 +24,9 @@ const Home = () => {
         } else if (loggedInUser && loggedInUser.currentRole === Constants.Viewer) {
           console.log("I am in Viewer")
           navigate('/viewerAuctionList');
-        } 
+        } else if (loggedInUser && loggedInUser.currentRole === Constants.Fantasy) {
+          navigate('/fantasy');
+        }
       } else {
         navigate('/role');
       }

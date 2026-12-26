@@ -29,4 +29,12 @@ async function logoutViaStorage(page) {
   await page.evaluate(() => localStorage.removeItem('auth_token'));
 }
 
-module.exports = { login, selectRole, logoutViaStorage };
+const AUCTIONEER_EMAIL = process.env.AUDIT_AUCTIONEER_EMAIL || 'kaushikmdeo@gmail.com';
+const AUCTIONEER_PASSWORD = process.env.AUDIT_AUCTIONEER_PASSWORD || 'Kaushik@123';
+
+async function loginAsAuctioneer(page) {
+  await login(page, AUCTIONEER_EMAIL, AUCTIONEER_PASSWORD);
+  await dismissDevOverlay(page);
+}
+
+module.exports = { login, loginAsAuctioneer, selectRole, logoutViaStorage, dismissDevOverlay };

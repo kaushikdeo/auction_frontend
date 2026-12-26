@@ -9,8 +9,9 @@ $accent-green: #059669; // Emerald 600
 $accent-gold: #b45309; // Amber 700
 
 .playertableContainer.auction-mui-table {
-    overflow-y: scroll;
+    overflow: auto;
     height: 450px;
+    max-width: 100%;
     display: block;
 
     &::-webkit-scrollbar {
@@ -35,6 +36,9 @@ $accent-gold: #b45309; // Amber 700
 .searchInputStyle {
     margin-bottom: 15px;
     margin-top: 15px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
     background-color: $bg-secondary;
     border: 1px solid $border-color;
     border-radius: 6px;
@@ -67,6 +71,19 @@ $accent-gold: #b45309; // Amber 700
     letter-spacing: 0.05em;
     display: block;
     margin-bottom: 12px;
+    width: 100%;
+    text-align: left;
+}
+
+.bucketEmptyState {
+    margin: 8px 0 4px;
+    padding: 18px 14px;
+    border: 1px dashed $border-color;
+    border-radius: 6px;
+    color: $text-secondary;
+    font-size: 13px;
+    line-height: 1.45;
+    text-align: left;
 }
 
 // Auction Calc Styles

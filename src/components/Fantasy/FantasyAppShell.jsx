@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ConfigProvider } from 'antd';
 import { useAuthContext } from '../../hooks/useAuthContext';
 import { clearItem } from '../../utils/localStore';
+import Constants from '../../Constants';
 import './fantasy-afl.scss';
 import { HUB_TABS } from './fantasyHelpers';
 import { fantasyAntTheme } from './fantasyAntTheme';
@@ -54,6 +55,23 @@ const FantasyAppShell = ({
     else if (v !== slug) navigate(`/fantasy/${v}`);
   };
 
+  const goAuctions = () => {
+    const role = user?.currentRole;
+    if (role === Constants.Auctioneer) {
+      navigate('/auctioneerDashboard');
+      return;
+    }
+    if (role === Constants.Player) {
+      navigate('/playerDashboard');
+      return;
+    }
+    if (role === Constants.Viewer) {
+      navigate('/viewerAuctionList');
+      return;
+    }
+    navigate('/role');
+  };
+
   const goTab = (id) => {
     if (id === 'admin') {
       navigate(slug ? `/fantasy/${slug}/admin` : '/fantasy/new');
@@ -102,6 +120,9 @@ const FantasyAppShell = ({
               </div>
             </div>
             <div className="right">
+              <button type="button" className="btn small" onClick={goAuctions} aria-label="Back to auctions">
+                Auctions
+              </button>
               <select className="select" aria-label="Choose a tournament" value={slug || ''} onChange={onPickLeague}>
                 <option value="">All tournaments</option>
                 {leagues.map((t) => (

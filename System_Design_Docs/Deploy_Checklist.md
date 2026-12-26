@@ -18,7 +18,7 @@ cd auction_frontend && npm run verify:local && npm run test:audit
 1. Wake or recreate the web service; root `render.yaml` defines build/start.
 2. Build must install devDependencies: `npm install --include=dev && npm run compile`. Production `npm install` skips `typescript` and `@types/*`.
 3. Start: `node ./dist/server.js`.
-4. Dashboard env (required by `src/config/index.ts`): `SERVER_PORT` (4000), `JWT_SECRET`, `MONGO_*`, `REDIS_*`.
+4. Dashboard env (required by `src/config/index.ts`): `SERVER_PORT` (4000), `JWT_SECRET`, `REDIS_*`, plus `MONGODB_URI` or `MONGO_HOST` / `MONGO_USERNAME` / `MONGO_PASSWORD`.
 5. Confirm `GET https://<host>/health` → `{"health":"OK"}`.
 6. Confirm `POST https://<host>/graphql` with `{ __typename }`.
 
@@ -29,6 +29,7 @@ See `auction_backend/System_Design_Docs/Render_TypeScript_Build.md`.
 1. Build: `npm run build` (see `netlify.toml`).
 2. API URLs: committed `.env.production` or Netlify env vars (`REACT_APP_GRAPHQL_HTTP_URL`, `REACT_APP_GRAPHQL_WS_URL`, `REACT_APP_API_BASE_URL`).
 3. Redeploy after URL changes (CRA bakes env at build time).
+4. Custom domain `fantasyhammer.com`: GoDaddy DNS must point at Netlify. See [Custom_Domain_Fantasyhammer.md](./Custom_Domain_Fantasyhammer.md).
 
 ## GitHub Actions (audit)
 

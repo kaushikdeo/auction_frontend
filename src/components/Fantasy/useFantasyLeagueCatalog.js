@@ -1,8 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@apollo/client';
 import { FANTASY_LEAGUES } from '../../graphql/queries/fantasyQueries';
 import { fantasyListQueryOptions } from './fantasyApollo';
+import { useFantasyLiveRefresh } from './useFantasyLive';
 
 /**
  * Loads fantasy league list (with canOrganise for promoted league admins).
@@ -10,14 +11,17 @@ import { fantasyListQueryOptions } from './fantasyApollo';
  */
 export function useFantasyLeagueCatalog(slug) {
   const navigate = useNavigate();
-  const { data: listData, loading: listLoading } = useQuery(FANTASY_LEAGUES, {
+  const { data: listData, loading: listLoading, refetch } = useQuery(FANTASY_LEAGUES, {
     ...fantasyListQueryOptions,
     fetchPolicy: 'network-only',
   });
-  const leagues = listData?.fantasyLeagues ?? [];
+  const leagues = useMemo(() => listData?.fantasyLeagues ?? [], [listData]);
   const listLeague = leagues.find((l) => l.slug === slug);
-  const catalogReady = Boolean(listData) && !listLoading;
+  const awaitingList = listLoading && !listData;
+  const catalogReady = Boolean(listData);
   const slugReady = catalogReady && (leagues.length === 0 || Boolean(listLeague));
+
+  useFantasyLiveRefresh(catalogReady, refetch);
 
   useEffect(() => {
     if (!catalogReady || !leagues.length || listLeague) return;
@@ -30,7 +34,7 @@ export function useFantasyLeagueCatalog(slug) {
   return {
     leagues,
     listLeague,
-    listLoading,
+    listLoading: awaitingList,
     catalogReady,
     slugReady,
     isAdminForSlug: Boolean(listLeague?.isAdmin),

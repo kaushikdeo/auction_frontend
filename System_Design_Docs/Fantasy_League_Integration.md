@@ -29,6 +29,8 @@ Promoted roster is stored immediately and the league is set to **`status: open`*
 
 Fans may `joinFantasyLeague` while `status: draft` (membership only). Round 1 ballots require organiser **Reveal & open Round 1** (`status: open`) and `seasonOpensAt` ≤ now.
 
+**Counts:** `fanCount` is memberships (registered fans). Round 1 “ballots” is `FantasySeasonPrediction` rows. The leaderboard lists only fans with a sealed Round 1 ballot, a match ballot, or scored points — joining alone does not add a standings row.
+
 **Auth:** Fantasy routes use the shared platform JWT (`auth_token` on GraphQL). Catalog and hub queries require sign-in. Published leagues (`open` / `live` / `completed`) are visible to **any** signed-in user; `draft` leagues only to `adminUserIds`. Join and ballots do not require auction membership or a specific `currentRole`. **Organiser** tab and `/admin` require league admin. See `System_Design_Docs/Public_Fantasy_Access.md`.
 
 **Session:** User profile and `currentRole` persist in `localStorage` (`auth_session`) with the token so sign-in survives browser restarts (`src/utils/authStorage.js`, `AuthContext.js`).

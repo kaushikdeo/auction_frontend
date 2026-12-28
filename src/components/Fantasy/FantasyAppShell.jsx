@@ -10,6 +10,19 @@ import { fantasyAntTheme } from './fantasyAntTheme';
 
 const HUB_TAB_IDS = new Set(HUB_TABS.map(([id]) => id));
 
+const SHORT_TAB = {
+  tournaments: 'Leagues',
+  overview: 'Overview',
+  season: 'Round 1',
+  dugout: 'Dugout',
+  matches: 'Matches',
+  squads: 'Squads',
+  board: 'Board',
+  pulse: 'Pulse',
+  rules: 'Rules',
+  admin: 'Organiser',
+};
+
 const LOGO = `${process.env.PUBLIC_URL}/satranji-boys-official-logo.webp`;
 
 const FantasyAppShell = ({
@@ -25,7 +38,6 @@ const FantasyAppShell = ({
   const navigate = useNavigate();
   const { user, dispatch } = useAuthContext();
   const [accessOpen, setAccessOpen] = useState(false);
-
   useEffect(() => {
     const prev = document.body.style.background;
     const prevHtml = document.documentElement.style.background;
@@ -36,6 +48,15 @@ const FantasyAppShell = ({
       document.documentElement.style.background = prevHtml;
     };
   }, []);
+
+  useEffect(() => {
+    if (!accessOpen) return undefined;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [accessOpen]);
 
   const displayName =
     user?.user?.firstName && user?.user?.lastName
@@ -143,7 +164,8 @@ const FantasyAppShell = ({
                 className={`tab ${activeTab === id ? 'active' : ''}`}
                 onClick={() => goTab(id)}
               >
-                {name}
+                <span className="tab-full">{name}</span>
+                <span className="tab-short">{SHORT_TAB[id] || name}</span>
               </button>
             ))}
           </nav>
@@ -168,12 +190,18 @@ const FantasyAppShell = ({
       </footer>
       {accessOpen ? (
         <div className="modbg" onClick={() => setAccessOpen(false)} role="presentation">
-          <div className="modal" onClick={(e) => e.stopPropagation()} role="dialog">
+          <div
+            className="modal"
+            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="afl-access-title"
+          >
             <button type="button" className="x" aria-label="Close" onClick={() => setAccessOpen(false)}>
               ×
             </button>
             <div className="eyebrow">Aryavarta resident access</div>
-            <h2>{displayName ? `Welcome back, ${displayName}` : 'Join the Fan League'}</h2>
+            <h2 id="afl-access-title">{displayName ? `Welcome back, ${displayName}` : 'Join the Fan League'}</h2>
             <p className="note">
               Use your Fantasy Hammer account to play every published league. Only your display name is shown on
               leaderboards.

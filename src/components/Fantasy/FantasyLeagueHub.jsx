@@ -12,6 +12,7 @@ import {
 } from '../../graphql/mutations/fantasyMutations';
 import { HUB_TABS } from './fantasyHelpers';
 import { useFantasyLeagueCatalog } from './useFantasyLeagueCatalog';
+import { useFantasyLiveRefresh } from './useFantasyLive';
 import {
   fantasyStateQueryOptions,
   fantasyEntryQueryOptions,
@@ -75,12 +76,16 @@ const FantasyLeagueHub = () => {
   });
 
   const state = data?.fantasyLeagueState;
+  const refreshAll = useCallback(async () => {
+    await Promise.all([refetch(), refetchMe()]);
+  }, [refetch, refetchMe]);
+
+  useFantasyLiveRefresh(Boolean(slugReady && slug), refreshAll);
 
   useEffect(() => {
     if (!slugReady || !slug) return;
-    refetch();
-    refetchMe();
-  }, [slug, slugReady]); // eslint-disable-line react-hooks/exhaustive-deps -- refetch when tournament changes
+    refreshAll();
+  }, [slug, slugReady, tab, refreshAll]);
 
   useEffect(() => {
     if (listLoading || stateLoading || state) return;
@@ -104,21 +109,18 @@ const FantasyLeagueHub = () => {
     }
   }, [stateError, listLoading, stateLoading, state, leagues, slug, navigate]);
 
-  const refreshAll = async () => {
-    await refetchFantasyLeagueData(client, slug);
-  };
   const [joinLeague] = useMutation(JOIN_FANTASY_LEAGUE);
   const [submitSeason] = useMutation(SUBMIT_FANTASY_SEASON);
   const [submitMatch] = useMutation(SUBMIT_FANTASY_MATCH);
   const [followFantasy] = useMutation(FOLLOW_FANTASY);
   const me = meData?.myFantasyEntry;
-  const loading = listLoading || (slugReady && stateLoading);
+  const loading = listLoading || (slugReady && stateLoading && !data);
 
   const ensureJoin = async () => {
     if (!me?.joined) {
       try {
         await joinLeague({ variables: { slug } });
-        await refreshAll();
+        await refetchFantasyLeagueData(client, slug);
         message.success('Joined league');
       } catch (e) {
         const msg = e.graphQLErrors?.[0]?.message || e.message;
@@ -134,7 +136,7 @@ const FantasyLeagueHub = () => {
       await ensureJoin();
       await submitSeason({ variables: { slug, input } });
       message.success('Round 1 ballot sealed');
-      await refreshAll();
+      await refetchFantasyLeagueData(client, slug);
     } catch (e) {
       message.error(e.message);
     }
@@ -146,7 +148,7 @@ const FantasyLeagueHub = () => {
       await ensureJoin();
       await submitMatch({ variables: { slug, input: { ...input, matchId } } });
       message.success('Match predictions sealed');
-      await refreshAll();
+      await refetchFantasyLeagueData(client, slug);
     } catch (e) {
       message.error(e.message);
     }
@@ -159,7 +161,7 @@ const FantasyLeagueHub = () => {
         variables: { slug, teamId: values.teamId, playerId: values.playerId || null },
       });
       message.success('Dugout saved');
-      await refreshAll();
+      await refetchFantasyLeagueData(client, slug);
     } catch (e) {
       message.error(e.message);
     }

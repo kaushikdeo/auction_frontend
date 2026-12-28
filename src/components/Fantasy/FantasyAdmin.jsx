@@ -6,6 +6,7 @@ import FantasySelect from './FantasySelect';
 import FantasyAppShell from './FantasyAppShell';
 import { FANTASY_LEAGUES, FANTASY_LEAGUE_STATE, FANTASY_AUDIT } from '../../graphql/queries/fantasyQueries';
 import { useFantasyLeagueCatalog } from './useFantasyLeagueCatalog';
+import { useFantasyLiveRefresh } from './useFantasyLive';
 import {
   fantasyStateQueryOptions,
   refetchFantasyLeagueData,
@@ -230,11 +231,12 @@ const FantasyAdmin = () => {
     skip: listLoading || !slugReady,
     ...fantasyStateQueryOptions,
   });
+  useFantasyLiveRefresh(Boolean(slugReady && slug), refetch);
   const [fetchAudit, { data: auditData, loading: auditLoading }] = useLazyQuery(FANTASY_AUDIT, {
     variables: { slug },
     fetchPolicy: 'network-only',
   });
-  const loading = listLoading || (slugReady && stateLoading);
+  const loading = listLoading || (slugReady && stateLoading && !data);
   const adminTabs = [...HUB_TABS, ['admin', 'Organiser']];
   const [importRoster] = useMutation(IMPORT_FANTASY_ROSTER);
   const [resyncRoster] = useMutation(RESYNC_FANTASY_ROSTER_FROM_AUCTION);

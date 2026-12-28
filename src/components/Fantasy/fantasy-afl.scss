@@ -176,3 +176,119 @@ tr[data-rival-id]{cursor:pointer}tr[data-rival-id]:hover{background:#294851}tr.r
 .fantasy-promote-modal-wrap .btn{width:100%;justify-content:center;}
 .fantasy-promote-modal-wrap .ant-btn-primary{background:#d9fe69!important;border-color:#d9fe69!important;color:#0a1e23!important;font-weight:800;}
 .fantasy-promote-modal-wrap .ant-btn-dangerous{background:#3d1f28!important;border-color:#a44d5c!important;color:#ffd6dc!important;}
+
+/* Isolate AFL chrome from Bootstrap 3 (.modal { display:none }, .btn, .panel) */
+.afl-root .modal{
+  display:block;
+  position:relative;
+  top:auto;
+  right:auto;
+  bottom:auto;
+  left:auto;
+  z-index:auto;
+  overflow-x:hidden;
+  overflow-y:auto;
+  outline:0;
+  background:#132d3f;
+  border:1px solid #5d7c91;
+  border-radius:21px;
+  padding:23px;
+  width:min(560px,100%);
+  max-height:min(95vh,100dvh - 24px);
+  margin:0;
+}
+.afl-root .btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  white-space:normal;
+  text-align:center;
+  line-height:1.2;
+}
+.afl-root .panel{margin-bottom:0;box-shadow:none;}
+.afl-root .modal .x{width:44px;height:44px;}
+.afl-root .ant-checkbox-inner{width:20px;height:20px;}
+.afl-root .season-checkbox .ant-checkbox-wrapper{min-height:44px;align-items:flex-start;}
+.afl-root .ant-input-number{width:100%;min-height:44px;}
+.afl-root .ant-input-number-input{min-height:42px;}
+.afl-root .top{padding-top:env(safe-area-inset-top);}
+.afl-root .foot{padding-bottom:calc(27px + env(safe-area-inset-bottom));}
+.afl-root .tabs{min-width:0;max-width:100%;-webkit-overflow-scrolling:touch;}
+.afl-root .tab-short{display:none;}
+.afl-root .card,.afl-root .panel,.afl-root .match,.afl-root .team,.afl-root .admin-panel{min-width:0;overflow-wrap:anywhere;}
+.afl-root .versus span{min-width:0;overflow-wrap:anywhere;}
+
+@media(max-width:720px){
+  .afl-root{overflow-x:clip;}
+  .afl-root .wrap{width:min(100% - 24px,1140px);}
+  .afl-root .topline{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"brand access" "league league";
+    align-items:center;
+    gap:8px;
+    padding:8px 0 6px;
+  }
+  .afl-root .brand{grid-area:brand;width:auto;min-width:0;}
+  .afl-root .brand strong{font-size:13px;letter-spacing:-.2px;white-space:normal;line-height:1.05;}
+  .afl-root .brand small{display:none;}
+  .afl-root .logo{width:36px;height:36px;}
+  .afl-root .right{display:contents;}
+  .afl-root .select{grid-area:league;width:100%;max-width:none;min-width:0;min-height:44px;font-size:16px;padding:10px 12px;}
+  .afl-root .right .btn{grid-area:access;min-height:40px;padding:8px 12px;font-size:13px;}
+  .afl-root .tabs{
+    display:flex;
+    flex-wrap:wrap;
+    overflow:visible;
+    gap:6px;
+    width:100%;
+    padding:0 0 8px;
+  }
+  .afl-root .tab{min-height:40px;padding:8px 10px;font-size:12px;}
+  .afl-root .tab-full{display:none;}
+  .afl-root .tab-short{display:inline;}
+  .afl-root .grid2,
+  .afl-root .grid3,
+  .afl-root .grid4,
+  .afl-root .cols,
+  .afl-root .season-poll-grid,
+  .afl-root .season-top.grid2,
+  .afl-root .dugout-top,
+  .afl-root .season-rollcall,
+  .afl-root .match-centre-grid,
+  .afl-root .admin-organiser .cols,
+  .afl-root .admin-squads-grid{
+    grid-template-columns:1fr;
+  }
+  .afl-root .season-stats.grid2{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .afl-root .hero{margin-top:12px;}
+  .afl-root .hero h1{font-size:clamp(28px,8.4vw,36px);letter-spacing:-1px;}
+  .afl-root .panel{padding:16px;}
+  .afl-root .section-head{align-items:flex-start;flex-direction:column;gap:6px;}
+  .afl-root .section-head h2{font-size:22px;}
+  .afl-root .btn{min-height:44px;}
+  .afl-root .btn.small{min-height:40px;padding:8px 12px;font-size:13px;}
+  .afl-root .control,
+  .afl-root .ant-input,
+  .afl-root .ant-input-number-input,
+  .afl-root .ant-select-selection-item,
+  .afl-root .ant-select-selection-placeholder,
+  .afl-root .ant-picker-input>input{
+    font-size:16px!important;
+  }
+  .afl-root .actions .btn{flex:1 1 auto;}
+  .afl-root .scoregrid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .afl-root .footflex{align-items:flex-start;}
+  .afl-root .foot small{line-height:1.45;}
+  .afl-root .modbg{align-items:end;padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom));}
+  .afl-root .modal{width:100%;border-radius:18px 18px 14px 14px;}
+  .afl-root .compare-grid{grid-template-columns:1fr;}
+  .afl-root .leaderboard-table{min-width:0!important;}
+  .afl-root .tablewrap table{min-width:0;}
+}
+
+@media(max-width:380px){
+  .afl-root .brand strong{font-size:14px;}
+  .afl-root .hero h1{font-size:28px;}
+  .afl-root .stat b{font-size:24px;}
+}

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useQuery } from '@apollo/client';
 import { useNavigate } from 'react-router-dom';
 import { Spin, message } from 'antd';
@@ -6,12 +6,16 @@ import FantasyAppShell from './FantasyAppShell';
 import { FANTASY_LEAGUES } from '../../graphql/queries/fantasyQueries';
 import { sectionHead, Motion } from './fantasyHelpers';
 import { fantasyListQueryOptions } from './fantasyApollo';
+import { useFantasyLiveRefresh } from './useFantasyLive';
 
 const FantasyLeagueList = () => {
   const navigate = useNavigate();
   const { data, loading, error, refetch } = useQuery(FANTASY_LEAGUES, fantasyListQueryOptions);
+  useFantasyLiveRefresh(Boolean(data), refetch);
 
-  if (error) message.error(error.message);
+  useEffect(() => {
+    if (error) message.error(error.message);
+  }, [error]);
 
   const leagues = data?.fantasyLeagues || [];
   const organiserLeagues = leagues.filter((l) => l.canOrganise);
@@ -20,7 +24,7 @@ const FantasyLeagueList = () => {
   return (
     <FantasyAppShell
       activeTab="tournaments"
-      loading={loading}
+      loading={loading && !data}
       leagues={leagues}
       showOrganiserTab={showOrganiserTab}
     >
@@ -40,7 +44,7 @@ const FantasyLeagueList = () => {
             Refresh
           </button>
         </Motion>
-        {loading ? <Spin /> : null}
+        {loading && !leagues.length ? <Spin /> : null}
         <Motion className="grid3">
           {leagues.map((t) => (
             <Motion className="card tour-card" key={t.leagueId}>

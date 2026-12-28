@@ -214,7 +214,7 @@ export const FantasySeasonTab = ({ state, me, onSeasonSubmit }) => {
             </div>
             <div>
               <Motion className="bigNo">{sp.count || 0}</Motion>
-              <Motion className="note">Residents in the contest</Motion>
+              <Motion className="note">Round 1 ballots</Motion>
             </div>
           </Motion>
           <Motion className="break" />
@@ -587,7 +587,10 @@ export const FantasyBoardTab = ({ state }) => {
   const rows = state.leaderboard || [];
   return (
     <Motion className="content">
-      {sectionHead('Fan standings · Your bragging rights', 'Points after every verified result.')}
+      {sectionHead(
+        'Fan standings · Your bragging rights',
+        'Fans who sealed a Round 1 ballot. Points update after each verified result.'
+      )}
       {!rows.length ? (
         <Motion className="card highlight">
           <Motion className="eyebrow">Waiting for the first official match result</Motion>
@@ -733,7 +736,7 @@ export const FantasyRulesTab = ({ state }) => {
               </strong>
             </Motion>
           ))}
-          <p className="note">Opens {t.auctionDate} · closes {fmtIst(t.seasonClosesAt)} IST.</p>
+          <p className="note">Opens {t.auctionDate} · closes {fmtIst(t.seasonClosesAt)}.</p>
         </Motion>
         <Motion className="card">
           <Motion className="eyebrow">Round 2 · Each match</Motion>

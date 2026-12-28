@@ -1,25 +1,32 @@
-# Fantasy League UI audit (Playwright)
+# Fantasy League UI audit
 
-Spec: `e2e/fantasy-ui-audit.spec.js`  
-Screenshots: `e2e/artifacts/screenshots/fantasy-*-1440.png`  
-Issues log: `e2e/artifacts/fantasy-ui-issues.json`
+Date: 27 Dec 2026  
+League under test: `fantasy-bf3496e3` (APL 6 Test Fantasy)  
+Frontend: `http://localhost:3001`  
+Viewports: 1440×900 desktop; 375×667, 390×844, 412×915 mobile
+
+Spec (desktop): `e2e/fantasy-ui-audit.spec.js`  
+Screenshots: `e2e/artifacts/screenshots/fantasy-*-1440.png`, `e2e/artifacts/screenshots/mobile/`
 
 ## Coverage
 
-| Route / tab | Screenshot |
+| Surface | Desktop | Mobile |
+| --- | --- | --- |
+| `/fantasy` list | Pass | Pass |
+| `/fantasy/new` create | Pass | Pass |
+| Hub Overview … Rules | Pass | Pass |
+| `/fantasy/:slug/admin` | Pass | Pass |
+| Fan access modal | Pass | Pass |
+
+## Findings before fix (mobile)
+
+| Issue | Impact |
 | --- | --- |
-| `/fantasy` | `fantasy-list-1440.png` |
-| `/fantasy/new` | `fantasy-create-1440.png` |
-| `/fantasy/:slug` Overview … Rules | `fantasy-overview-1440.png`, etc. |
-| `/fantasy/:slug/admin` | `fantasy-admin-1440.png` |
-
-## Automated checks
-
-- `.afl-root` present (AFL shell)
-- Inter font on shell
-- No horizontal overflow
-- Ink text, lime active tab, lime eyebrow
-- Create page uses `admin-panel`, lime primary button (not legacy `fantasy-panel` / Ant blue)
+| Bootstrap 3 `.modal { display: none }` hid Fan access | Overlay dimmed the page; dialog never appeared |
+| `.afl-root .grid2` overrode the 560px stack rule | Round 1, Dugout, Rules, Overview, Fan Pulse stayed two columns; labels wrapped one word per line |
+| Header brand, tournament select, and Fan access shared one row | Brand wrapped to four lines; select truncated to `APL 6 Test Fantas`; 16px page overflow |
+| Tab / header controls under 44px | Hard to tap |
+| Rules copy `fmtIst(...) IST` | Rendered `IST IST` |
 
 ## Fixes applied
 
@@ -34,20 +41,30 @@ Issues log: `e2e/artifacts/fantasy-ui-issues.json`
 - Organiser desk: AFL demo parity — access panel, branding, Round 1 calendar (`updateFantasySchedule`), Steps 1–5, audit modal, `admin-organiser` layout (720px forms, `cols` grid, AFL `.btn` CTAs)
 - Match centre: demo header (subtitle under title, **Refresh results** top-right), empty dashed state, match cards with timeline / published recap / sealed ballot / labelled prediction form + confirm checkbox / score-recap chips; `hub-section-head` alignment responsive breakpoints
 - Fantasy header **Auctions** returns to the auction app (`FantasyAppShell`)
+- Isolate AFL `.modal`, `.btn`, `.panel` from Bootstrap 3
+- Stack `.grid2` / `.grid3` / `.cols` / squad grids below 720px; keep Round 1 stat pair two-up
+- Mobile header: brand row, then full-width tournament select + Fan access
+- 44px tap targets on tabs, select, primary buttons, modal close
+- 16px form text to avoid iOS focus zoom
+- Safe-area padding on header and footer
+- Rules close time uses `fmtIst` once
 
-Run fantasy only: `npx playwright test e2e/fantasy-ui-audit.spec.js`
+## Recheck
 
-Full app UI pass (public, auctioneer, fantasy, live floor when auction exists): `npm run test:full-ui-audit`  
-Report: `e2e/artifacts/full-site-ui-issues.json` · screenshots: `e2e/artifacts/screenshots/full-*-1440.png`  
-Deep auction flow (create auction, sell, captain/viewer live): `npm run test:audit`
+- Horizontal overflow: 0 on list, create, hub tabs, admin at 375 / 390 / 412 and 1440
+- Mobile `.grid2`: single column (`351px` at 375)
+- Desktop `.grid2`: two columns (`563.5px 563.5px`)
+- Fan access modal `display: block` on mobile and desktop
+- Hub tabs, Round 1 form, Dugout, Match centre, Squads (8 teams), Leaderboard, Fan Pulse, Rules, Organiser desk exercised in browser at 375×667
 
-## HTML demo vs React (organiser Step 3)
+## Remaining product rules
 
-Reference: `Fantasy_league/.../public/app.js` admin panel.
+- Match centre stays empty until the organiser opens Step 3
+- Fan Pulse crowd polls stay locked until the signed-in fan seals a Round 1 ballot
 
-| Check | HTML file demo | React + API |
-| --- | --- | --- |
-| Round 1 closed | `season_locked_at` or `season_closes_at <= screenNow()` | `seasonBallotsOpen` false (lock or IST cutoff) |
-| Kickoff day | Demo `open-match` has **no** kickoff gate; `screenNow` fakes **2027-01-24** on “Match day” with seed kickoff **2027-01-24** | `kickoffDate` IST midnight + `openFantasyMatch` enforcement |
-| Step 3 UI | Form always visible when Round 1 closed; button disabled until closed / no active window | Same layout: form when Round 1 closed; **Select teams & open predictions** disabled until kickoff + gates |
-| Calendar | Auction **2026-12-27**, kickoff **2027-01-24** (APL Season 6 seed) | Use those dates for parity; **not** kickoff one year after auction |
+## Follow-up (28 Dec 2026)
+
+- Phone header is one compact row (brand + Fan access) plus a full-width league picker. Tabs wrap, so every label stays on screen.
+- League state, the signed-in entry, and the tournament list refetch every 12s while the tab is visible, and again when the window regains focus or the fan changes hub tabs. Background refetches no longer replace the page with the loading shell.
+
+Run desktop fantasy audit: `npx playwright test e2e/fantasy-ui-audit.spec.js`

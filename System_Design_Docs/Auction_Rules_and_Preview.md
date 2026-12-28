@@ -67,7 +67,7 @@ Preview tab (per team, same inputs):
 
 ## Preview tab content (UX)
 
-1. **Auction info** — name, venue, sport, schedule, stats toggle.
+1. **Auction info** — name, venue, sport, schedule (`formatAuctionDateTime` on controlled picker values), stats toggle.
 2. **Roster** — team count, pool size, captain list (note: captains pre-assigned at 0).
 3. **Squad size** — auction pool size (wizard pool minus captains), cap source (configured max vs fair split), **auction buys per team**, per-team table (total squad slots incl. captain + auction buys).
 4. **Rules & calculations** — purse, min bid, step, example max opening bid.

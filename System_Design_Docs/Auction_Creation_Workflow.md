@@ -20,6 +20,8 @@
 
 **Create Auction:** single validation pass before `addNewAuction` — required basics (including minimum bid and bid step &gt; 0), end after start, optional `walletBalDifference` (when set must be &lt; `bucketWalletBalance`), optional per-team initial wallet on Teams step (when set must be &gt; 0), ≥1 team, ≥1 player in pool (matches server expectations). Toast first error and do not call the mutation if invalid.
 
+**Schedule fields:** Step 0 `DatePicker` values are controlled dayjs objects in wizard state. Leaving Basic details and returning keeps the selected start/end. Create sends RFC 3339 ISO strings (`toAuctionDateTimeIso`) because GraphQL `DateTimeType` rejects Ant Design `YYYY-MM-DD HH:mm:ss` strings.
+
 ## Roster vs tournament pool
 
 | Action | Where | File / API |

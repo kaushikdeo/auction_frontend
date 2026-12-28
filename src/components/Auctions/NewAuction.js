@@ -12,7 +12,6 @@ import {
   Steps,
   Tooltip,
   DatePicker,
-  DatePickerProps,
   Dropdown,
   Switch,
   Alert,
@@ -34,7 +33,11 @@ import { useAuthContext } from "../../hooks/useAuthContext";
 import { parseTeamsExcel, downloadTeamsExcelTemplate } from "../../utils/parseTeamsExcel";
 import { parsePlayersExcel, downloadPlayersExcelTemplate } from "../../utils/parsePlayersExcel";
 import AuctioneerLayout from "../Dashbaord/AuctioneerLayout";
-import { validateNewAuctionCreate } from "../../utils/newAuctionValidation";
+import {
+  formatAuctionDateTime,
+  toAuctionDateTimeIso,
+  validateNewAuctionCreate,
+} from "../../utils/newAuctionValidation";
 import {
   computeAuctionPreview,
   isTeamWalletOverrideProvided,
@@ -240,12 +243,12 @@ const NewAuction = () => {
     setCurrentSelection(e);
   };
 
-  const onChangeStart = (value,dateString) => {
-    setStartDateTime(dateString)
+  const onChangeStart = (value) => {
+    setStartDateTime(value);
   };
 
-  const onChangeEnd = (value,dateString) => {
-    setEndDateTime(dateString)
+  const onChangeEnd = (value) => {
+    setEndDateTime(value);
   };
 
   const onStepChange = (value) => {
@@ -649,13 +652,6 @@ const NewAuction = () => {
   };
 
    
-  const onOkStart = (value) => {
-    console.log('onOk: ', value);
-  };
-
-  const onOkEnd = (value) => {
-    console.log('onOk: ', value);
-  };
 
   const addToBucket = (rec) => {
     let initialPlayerBucket = [...playerBucket];
@@ -795,8 +791,8 @@ const NewAuction = () => {
         variables: {
           newAuctionInput: {
             ...newAuction,
-            endTime: new Date(newAuction.endTime).toISOString(),
-            startTime: new Date(newAuction.startTime).toISOString(),
+            endTime: toAuctionDateTimeIso(newAuction.endTime),
+            startTime: toAuctionDateTimeIso(newAuction.startTime),
           },
         },
       });
@@ -985,8 +981,8 @@ const NewAuction = () => {
           <div className="inputContainerStyles">
           <div className="innerTitle"><h4>Auction Duration Details</h4></div>
           <div className="inputLineStyles">
-            <DatePicker className="datetimeInputStyles" placeholder="Start Date and Time" showTime onChange={onChangeStart} onOk={onOkStart} />
-            <DatePicker className="datetimeInputStyles" placeholder="End Date and Time" showTime onChange={onChangeEnd} onOk={onOkEnd} />
+            <DatePicker className="datetimeInputStyles" placeholder="Start Date and Time" showTime value={startDateTime} onChange={onChangeStart} />
+            <DatePicker className="datetimeInputStyles" placeholder="End Date and Time" showTime value={endDateTime} onChange={onChangeEnd} />
           </div>
           </div>
           <div className="button">
@@ -1256,7 +1252,7 @@ const NewAuction = () => {
             header={<strong>Auction</strong>}
             dataSource={[
               `${preview.auctionName || "—"} · ${preview.sportName || "—"} · ${preview.venueName || "—"}`,
-              `Schedule: ${preview.startDateTime || "—"} → ${preview.endDateTime || "—"}`,
+              `Schedule: ${formatAuctionDateTime(preview.startDateTime) || "—"} → ${formatAuctionDateTime(preview.endDateTime) || "—"}`,
               preview.connectionBucket
                 ? `Default connection bucket: ${preview.connectionBucket}`
                 : "Default connection bucket: —",

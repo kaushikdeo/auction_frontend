@@ -1,5 +1,37 @@
 import { isTeamWalletOverrideProvided } from "./auctionRulesPreview";
 
+export function parseAuctionDateTime(value) {
+  if (value == null || value === "") return null;
+  if (value instanceof Date) {
+    return Number.isNaN(value.getTime()) ? null : value;
+  }
+  if (typeof value?.toDate === "function") {
+    const parsed = value.toDate();
+    return parsed instanceof Date && !Number.isNaN(parsed.getTime()) ? parsed : null;
+  }
+  if (typeof value === "string") {
+    const normalized = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(:\d{2})?$/.test(value)
+      ? value.replace(" ", "T")
+      : value;
+    const parsed = new Date(normalized);
+    return Number.isNaN(parsed.getTime()) ? null : parsed;
+  }
+  const parsed = new Date(value);
+  return Number.isNaN(parsed.getTime()) ? null : parsed;
+}
+
+export function toAuctionDateTimeIso(value) {
+  const parsed = parseAuctionDateTime(value);
+  return parsed ? parsed.toISOString() : null;
+}
+
+export function formatAuctionDateTime(value) {
+  const parsed = parseAuctionDateTime(value);
+  if (!parsed) return "";
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${parsed.getFullYear()}-${pad(parsed.getMonth() + 1)}-${pad(parsed.getDate())} ${pad(parsed.getHours())}:${pad(parsed.getMinutes())}:${pad(parsed.getSeconds())}`;
+}
+
 export function validateNewAuctionCreate({
   auctionName,
   venueName,
@@ -72,9 +104,9 @@ export function validateNewAuctionCreate({
   if (!startDateTime || !endDateTime) {
     errors.push("Start and end date/time are required.");
   } else {
-    const start = new Date(startDateTime);
-    const end = new Date(endDateTime);
-    if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) {
+    const start = parseAuctionDateTime(startDateTime);
+    const end = parseAuctionDateTime(endDateTime);
+    if (!start || !end) {
       errors.push("Start and end date/time must be valid.");
     } else if (end <= start) {
       errors.push("End time must be after start time.");
